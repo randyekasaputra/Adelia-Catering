@@ -77,6 +77,12 @@
                 font-size: 8px;
                 padding: 1px 4px;
             }
+            .sidebar-collapsed .sidebar-group-label {
+                display: none;
+            }
+            .sidebar-collapsed .sidebar-group-divider {
+                display: block;
+            }
         }
     </style>
 </head>
@@ -116,12 +122,16 @@
         
         <!-- Navigation -->
         <nav class="flex-1 px-4 py-4 space-y-1 overflow-y-auto custom-scrollbar">
-            <a href="/admin/dashboard" class="sidebar-nav-link flex items-center px-4 py-3 rounded-xl font-medium text-sm sidebar-transition {{ request()->is('admin/dashboard') ? 'bg-orange-50 text-orange-650 font-bold' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}">
+            <!-- GROUP 1: OPERASIONAL -->
+            <div class="sidebar-group-label px-3 pt-1 pb-1.5 text-[10px] font-extrabold uppercase tracking-widest text-slate-400">
+                Operasional
+            </div>
+            <a href="/admin/dashboard" class="sidebar-nav-link flex items-center px-4 py-2.5 rounded-xl font-medium text-sm sidebar-transition {{ request()->is('admin/dashboard') ? 'bg-orange-50 text-orange-600 font-bold' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}" title="Dashboard">
                 <i class="fa-solid fa-chart-pie w-5 text-center text-base shrink-0 mr-3 {{ request()->is('admin/dashboard') ? 'text-orange-500' : 'text-slate-400' }}"></i>
                 <span class="sidebar-label-el sidebar-transition truncate">Dashboard</span>
             </a>
             
-            <a href="/admin/orders" class="sidebar-nav-link flex items-center px-4 py-3 rounded-xl font-medium text-sm sidebar-transition relative {{ request()->is('admin/orders*') ? 'bg-orange-50 text-orange-655 font-bold' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}">
+            <a href="/admin/orders" class="sidebar-nav-link flex items-center px-4 py-2.5 rounded-xl font-medium text-sm sidebar-transition relative {{ request()->is('admin/orders*') ? 'bg-orange-50 text-orange-600 font-bold' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}" title="Pesanan">
                 <i class="fa-solid fa-boxes-packing w-5 text-center text-base shrink-0 mr-3 {{ request()->is('admin/orders*') ? 'text-orange-500' : 'text-slate-400' }}"></i>
                 <span class="sidebar-label-el sidebar-transition truncate">Pesanan</span>
                 @php
@@ -132,27 +142,62 @@
                 @endif
             </a>
 
-            <a href="/admin/menus" class="sidebar-nav-link flex items-center px-4 py-3 rounded-xl font-medium text-sm sidebar-transition {{ request()->is('admin/menus*') ? 'bg-orange-50 text-orange-650 font-bold' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}">
-                <i class="fa-solid fa-fire-burner w-5 text-center text-base shrink-0 mr-3 {{ request()->is('admin/menus*') ? 'text-orange-500' : 'text-slate-400' }}"></i>
-                <span class="sidebar-label-el sidebar-transition truncate">Katalog Menu</span>
-            </a>
-
-            <a href="/admin/booking" class="sidebar-nav-link flex items-center px-4 py-3 rounded-xl font-medium text-sm sidebar-transition {{ request()->is('admin/booking*') ? 'bg-orange-50 text-orange-650 font-bold' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}">
+            <a href="/admin/booking" class="sidebar-nav-link flex items-center px-4 py-2.5 rounded-xl font-medium text-sm sidebar-transition {{ request()->is('admin/booking*') ? 'bg-orange-50 text-orange-600 font-bold' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}" title="Kalender Booking">
                 <i class="fa-solid fa-calendar-check w-5 text-center text-base shrink-0 mr-3 {{ request()->is('admin/booking*') ? 'text-orange-500' : 'text-slate-400' }}"></i>
                 <span class="sidebar-label-el sidebar-transition truncate">Kalender Booking</span>
             </a>
 
-            <a href="/admin/recommender" class="sidebar-nav-link flex items-center px-4 py-3 rounded-xl font-medium text-sm sidebar-transition {{ request()->is('admin/recommender*') ? 'bg-orange-50 text-orange-650 font-bold' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}">
+            <!-- GROUP 2: DATA MENU DAN PENJUALAN -->
+            <div class="sidebar-group-divider hidden my-2 border-t border-slate-100"></div>
+            <div class="sidebar-group-label px-3 pt-4 pb-1.5 text-[10px] font-extrabold uppercase tracking-widest text-slate-400">
+                Data Menu dan Penjualan
+            </div>
+            <a href="/admin/menus" class="sidebar-nav-link flex items-center px-4 py-2.5 rounded-xl font-medium text-sm sidebar-transition {{ request()->is('admin/menus*') ? 'bg-orange-50 text-orange-600 font-bold' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}" title="Katalog & Kategori Menu">
+                <i class="fa-solid fa-utensils w-5 text-center text-base shrink-0 mr-3 {{ request()->is('admin/menus*') ? 'text-orange-500' : 'text-slate-400' }}"></i>
+                <span class="sidebar-label-el sidebar-transition truncate">Katalog &amp; Kategori Menu</span>
+            </a>
+
+            <a href="/admin/hpp" class="sidebar-nav-link flex items-center px-4 py-2.5 rounded-xl font-medium text-sm sidebar-transition {{ request()->is('admin/hpp*') ? 'bg-orange-50 text-orange-600 font-bold' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}" title="Biaya Produksi & HPP">
+                <i class="fa-solid fa-coins w-5 text-center text-base shrink-0 mr-3 {{ request()->is('admin/hpp*') ? 'text-orange-500' : 'text-slate-400' }}"></i>
+                <span class="sidebar-label-el sidebar-transition truncate">Biaya Produksi &amp; HPP</span>
+            </a>
+
+            <a href="/admin/historical-sales" class="sidebar-nav-link flex items-center px-4 py-2.5 rounded-xl font-medium text-sm sidebar-transition {{ request()->is('admin/historical-sales*') ? 'bg-orange-50 text-orange-600 font-bold' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}" title="Data Transaksi">
+                <i class="fa-solid fa-file-csv w-5 text-center text-base shrink-0 mr-3 {{ request()->is('admin/historical-sales*') ? 'text-orange-500' : 'text-slate-400' }}"></i>
+                <span class="sidebar-label-el sidebar-transition truncate">Data Transaksi</span>
+            </a>
+
+            <!-- GROUP 3: OPTIMASI PAKET -->
+            <div class="sidebar-group-divider hidden my-2 border-t border-slate-100"></div>
+            <div class="sidebar-group-label px-3 pt-4 pb-1.5 text-[10px] font-extrabold uppercase tracking-widest text-slate-400">
+                Optimasi Paket
+            </div>
+            <a href="/admin/weights" class="sidebar-nav-link flex items-center px-4 py-2.5 rounded-xl font-medium text-sm sidebar-transition {{ request()->is('admin/weights*') ? 'bg-orange-50 text-orange-600 font-bold' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}" title="Bobot & Popularitas">
+                <i class="fa-solid fa-scale-balanced w-5 text-center text-base shrink-0 mr-3 {{ request()->is('admin/weights*') ? 'text-orange-500' : 'text-slate-400' }}"></i>
+                <span class="sidebar-label-el sidebar-transition truncate">Bobot &amp; Popularitas</span>
+            </a>
+
+            <a href="/admin/recommender" class="sidebar-nav-link flex items-center px-4 py-2.5 rounded-xl font-medium text-sm sidebar-transition {{ request()->is('admin/recommender*') ? 'bg-orange-50 text-orange-600 font-bold' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}" title="Asisten Budget Paket">
                 <i class="fa-solid fa-calculator w-5 text-center text-base shrink-0 mr-3 {{ request()->is('admin/recommender*') ? 'text-orange-500' : 'text-slate-400' }}"></i>
                 <span class="sidebar-label-el sidebar-transition truncate">Asisten Budget Paket</span>
             </a>
 
-            <a href="/admin/historical-sales" class="sidebar-nav-link flex items-center px-4 py-3 rounded-xl font-medium text-sm sidebar-transition {{ request()->is('admin/historical-sales*') ? 'bg-orange-50 text-orange-650 font-bold' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}">
-                <i class="fa-solid fa-file-csv w-5 text-center text-base shrink-0 mr-3 {{ request()->is('admin/historical-sales*') ? 'text-orange-500' : 'text-slate-400' }}"></i>
-                <span class="sidebar-label-el sidebar-transition truncate">Data Penjualan 3 Tahun</span>
+            <a href="/admin/algorithm-test" class="sidebar-nav-link flex items-center px-4 py-2.5 rounded-xl font-medium text-sm sidebar-transition {{ request()->is('admin/algorithm-test*') ? 'bg-orange-50 text-orange-600 font-bold' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}" title="Pengujian Algoritma">
+                <i class="fa-solid fa-flask-vial w-5 text-center text-base shrink-0 mr-3 {{ request()->is('admin/algorithm-test*') ? 'text-orange-500' : 'text-slate-400' }}"></i>
+                <span class="sidebar-label-el sidebar-transition truncate">Pengujian Algoritma</span>
             </a>
 
-            <a href="/admin/visitors" class="sidebar-nav-link flex items-center px-4 py-3 rounded-xl font-medium text-sm sidebar-transition {{ request()->is('admin/visitors*') ? 'bg-orange-50 text-orange-650 font-bold' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}">
+            <!-- GROUP 4: LAPORAN -->
+            <div class="sidebar-group-divider hidden my-2 border-t border-slate-100"></div>
+            <div class="sidebar-group-label px-3 pt-4 pb-1.5 text-[10px] font-extrabold uppercase tracking-widest text-slate-400">
+                Laporan
+            </div>
+            <a href="/admin/reports/sales" class="sidebar-nav-link flex items-center px-4 py-2.5 rounded-xl font-medium text-sm sidebar-transition {{ request()->is('admin/reports/sales*') ? 'bg-orange-50 text-orange-600 font-bold' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}" title="Statistik Penjualan">
+                <i class="fa-solid fa-chart-line w-5 text-center text-base shrink-0 mr-3 {{ request()->is('admin/reports/sales*') ? 'text-orange-500' : 'text-slate-400' }}"></i>
+                <span class="sidebar-label-el sidebar-transition truncate">Statistik Penjualan</span>
+            </a>
+
+            <a href="/admin/visitors" class="sidebar-nav-link flex items-center px-4 py-2.5 rounded-xl font-medium text-sm sidebar-transition {{ request()->is('admin/visitors*') ? 'bg-orange-50 text-orange-600 font-bold' : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900' }}" title="Pengunjung & Device">
                 <i class="fa-solid fa-users-viewfinder w-5 text-center text-base shrink-0 mr-3 {{ request()->is('admin/visitors*') ? 'text-orange-500' : 'text-slate-400' }}"></i>
                 <span class="sidebar-label-el sidebar-transition truncate">Pengunjung &amp; Device</span>
             </a>

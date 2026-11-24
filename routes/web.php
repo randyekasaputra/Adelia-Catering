@@ -10,6 +10,7 @@ Route::get('/menu', [FrontController::class, 'menu']);
 Route::get('/menu/{id}', [FrontController::class, 'menuDetail']);
 Route::get('/checkout', [FrontController::class, 'checkout']);
 Route::post('/checkout/process', [FrontController::class, 'processCheckout']);
+Route::post('/checkout/verify-payment', [FrontController::class, 'verifyPayment']);
 Route::get('/tracking', [FrontController::class, 'tracking'])->name('tracking');
 
 // Paket Menu Katering & Smart Optimizer
@@ -19,7 +20,7 @@ Route::post('/api/packages/optimize', [PackageController::class, 'optimize']);
 
 // Admin Routes
 Route::get('/admin/login', [AdminController::class, 'showLogin'])->name('login');
-Route::post('/admin/login', [AdminController::class, 'login']);
+Route::post('/admin/login', [AdminController::class, 'login'])->middleware('throttle:10,1');
 
 Route::middleware('auth')->prefix('admin')->group(function() {
     Route::get('/dashboard', [AdminController::class, 'dashboard']);
@@ -53,6 +54,22 @@ Route::middleware('auth')->prefix('admin')->group(function() {
     Route::post('/historical-sales/import', [AdminController::class, 'importHistoricalSales']);
     Route::post('/historical-sales/recalculate', [AdminController::class, 'recalculateWeights']);
     Route::delete('/historical-sales/truncate', [AdminController::class, 'truncateHistoricalSales']);
+
+    // Biaya Produksi & HPP
+    Route::get('/hpp', [AdminController::class, 'hppManagement']);
+    Route::post('/hpp/bulk-update', [AdminController::class, 'bulkUpdateHpp']);
+
+    // Bobot & Popularitas (Weighted Sum)
+    Route::get('/weights', [AdminController::class, 'weightsIndex']);
+    Route::post('/weights/recalculate', [AdminController::class, 'recalculateWeights']);
+
+    // Pengujian Algoritma (SMCKP + Dynamic Programming)
+    Route::get('/algorithm-test', [AdminController::class, 'algorithmTest']);
+    Route::post('/algorithm-test/run', [AdminController::class, 'runAlgorithmTest']);
+
+    // Laporan Statistik Penjualan
+    Route::get('/reports/sales', [AdminController::class, 'salesReport']);
+    Route::get('/reports/sales/export', [AdminController::class, 'exportSalesReport']);
 });
 
 // Public API: Calendar availability data

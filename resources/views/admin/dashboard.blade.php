@@ -307,15 +307,9 @@
                     </div>
                 </div>
                 
-                @if($o->status == 'pending')
-                    <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/10 text-amber-700 border border-amber-500/10 gap-1 shrink-0">
-                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span> Pending
-                    </span>
-                @else
-                    <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-600 border border-emerald-100/50 gap-0.5 shrink-0">
-                        <i class="fa-solid fa-check text-[9px]"></i> Selesai
-                    </span>
-                @endif
+                <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold border gap-1 shrink-0 {{ $o->status_badge_color }}">
+                    <i class="fa-solid {{ $o->status_icon }} text-[9px]"></i> {{ $o->status_label }}
+                </span>
             </div>
             
             <div class="flex items-center justify-between mt-1 text-[10px] font-medium">
@@ -354,15 +348,9 @@
                         </div>
                     </td>
                     <td class="px-6 py-4 text-center">
-                        @if($o->status == 'pending')
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/10 text-amber-700 border border-amber-500/10 gap-1">
-                                <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span> PENDING
-                            </span>
-                        @else
-                            <span class="inline-flex items-center px-2.5 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-600 border border-emerald-100/50 gap-1">
-                                <i class="fa-solid fa-check text-[9px]"></i> SELESAI
-                            </span>
-                        @endif
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded text-[10px] font-bold border gap-1 {{ $o->status_badge_color }}">
+                            <i class="fa-solid {{ $o->status_icon }} text-[9px]"></i> {{ strtoupper($o->status_label) }}
+                        </span>
                     </td>
                     <td class="px-6 py-4 text-right font-bold text-slate-800">
                         Rp {{ number_format($o->total_amount,0,',','.') }}

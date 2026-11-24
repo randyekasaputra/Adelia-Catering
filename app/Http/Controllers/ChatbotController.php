@@ -177,7 +177,7 @@ class ChatbotController extends Controller
                     . "👉 Cek [Katalog Menu Lengkap](/menu) untuk opsi satuan di bawah Rp " . number_format($budget, 0, ',', '.') . ", atau coba ketik **\"paket 25k\"**!";
             }
 
-            // Jalankan optimizer Dynamic Programming (MCKP) secara real-time
+            // Jalankan optimizer Dynamic Programming (SMCKP) secara real-time
             try {
                 $optimizer = new PackageOptimizerService();
                 $optResult = $optimizer->optimize($budget);
@@ -188,16 +188,28 @@ class ChatbotController extends Controller
                     $budgetFormatted = number_format($budget, 0, ',', '.');
                     $items = $optResult['items'];
 
-                    $reply = "🍱 **Rekomendasi Paket Hemat (Budget ≤ Rp {$budgetFormatted}):**\n\n"
-                        . "Berdasarkan analisis empiris penjualan 3 tahun, berikut kombinasi 5 hidangan paling disukai pelanggan:\n\n"
-                        . "• 🍚 **Karbohidrat:** {$items['karbohidrat']['name']}\n"
-                        . "• 🍗 **Lauk Utama:** {$items['lauk_utama']['name']}\n"
-                        . "• 🍳 **Pendamping:** {$items['lauk_pendamping']['name']}\n"
-                        . "• 🥗 **Sayuran:** {$items['sayur']['name']}\n"
-                        . "• 🥐 **Snack:** {$items['snack']['name']}\n\n"
+                    $catLabels = [
+                        'karbohidrat'     => '🍚 **Karbohidrat:**',
+                        'lauk_utama'      => '🍗 **Lauk Utama:**',
+                        'lauk_pendamping' => '🍳 **Pendamping:**',
+                        'sayur'           => '🥗 **Sayuran:**',
+                        'snack'           => '🥐 **Snack:**',
+                    ];
+                    $lines = [];
+                    foreach ($catLabels as $k => $lbl) {
+                        if (!empty($items[$k]) && empty($items[$k]['is_skipped'])) {
+                            $lines[] = "• {$lbl} {$items[$k]['name']}";
+                        }
+                    }
+                    $countSelected = count($lines);
+                    $utilDisplay = $optResult['average_utility'] ?? $optResult['average_popularity'];
+
+                    $reply = "🍱 **Rekomendasi Paket Optimal (Budget ≤ Rp {$budgetFormatted}):**\n\n"
+                        . "Berdasarkan optimasi SMCKP & Dynamic Programming, berikut kombinasi {$countSelected} hidangan terbaik:\n\n"
+                        . implode("\n", $lines) . "\n\n"
                         . "💰 **Total Harga:** **Rp {$total} / porsi**\n"
-                        . "🏷️ **Efisiensi:** Hemat Rp {$saving} dari batas budget\n"
-                        . "⭐ **Skor Kepuasan Pelanggan:** {$optResult['average_popularity']}%\n\n"
+                        . "🏷️ **Sisa Anggaran:** Rp {$saving}\n"
+                        . "⭐ **Nilai Utilitas:** {$utilDisplay} / 100\n\n"
                         . "👉 [Lihat Visual Foto & Pesan Paket Ini](/packages)!";
 
                     return $reply;

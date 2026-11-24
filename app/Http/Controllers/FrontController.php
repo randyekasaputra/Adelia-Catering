@@ -140,9 +140,11 @@ class FrontController extends Controller
 
             $item_details = [];
             foreach ($data['items'] as $item) {
+                $validMenuId = Menu::where('id', $item['id'])->exists() ? $item['id'] : null;
+
                 OrderItem::create([
                     'order_id'  => $order->id,
-                    'menu_id'   => $item['id'],
+                    'menu_id'   => $validMenuId,
                     'menu_name' => $item['name'],
                     'qty'       => $item['qty'],
                     'price'     => $item['price'],
@@ -213,6 +215,18 @@ class FrontController extends Controller
      *                  deny/expire/cancel → 'cancelled'
      */
     public function paymentNotification(Request $request) {
+        // Validasi eksplisit Signature Key SHA-512 resmi Midtrans (Mencegah pemalsuan webhook)
+        $orderId      = (string) $request->input('order_id', '');
+        $statusCode   = (string) $request->input('status_code', '');
+        $grossAmount  = (string) $request->input('gross_amount', '');
+        $signatureKey = (string) $request->input('signature_key', '');
+        $serverKey    = (string) config('midtrans.server_key', '');
+
+        $expectedSignature = hash('sha512', $orderId . $statusCode . $grossAmount . $serverKey);
+        if ($signatureKey === '' || !hash_equals($expectedSignature, $signatureKey)) {
+            return response()->json(['message' => 'Invalid signature'], 403);
+        }
+
         $notif = new Notification();
 
         $transaction        = $notif->transaction_status;
@@ -245,6 +259,53 @@ class FrontController extends Controller
         $order->save();
 
         return response()->json(['status' => 'OK']);
+    }
+
+    /**
+     * Verifikasi langsung status transaksi Midtrans dari callback onSuccess frontend
+     * (Berguna saat berjalan di localhost Laragon di mana webhook publik Midtrans belum terjangkau).
+     */
+    public function verifyPayment(Request $request)
+    {
+        $request->validate([
+            'order_id'          => 'required|integer',
+            'midtrans_order_id' => 'nullable|string|max:100',
+            'payment_type'      => 'nullable|string|max:50',
+        ]);
+
+        $order = Order::find($request->input('order_id'));
+        if (!$order) {
+            return response()->json(['success' => false, 'message' => 'Order not found'], 404);
+        }
+
+        $midtransOrderId = $request->input('midtrans_order_id');
+        if ($midtransOrderId) {
+            try {
+                $status = \Midtrans\Transaction::status($midtransOrderId);
+                $txStatus = $status->transaction_status ?? '';
+                $fraudStatus = $status->fraud_status ?? '';
+                $payType = $status->payment_type ?? $request->input('payment_type');
+
+                if ($txStatus === 'capture' || $txStatus === 'settlement') {
+                    if ($payType === 'credit_card' && $fraudStatus === 'challenge') {
+                        $order->status = 'pending';
+                    } else {
+                        $order->status = 'paid';
+                        if ($payType) {
+                            $order->payment_type = $payType;
+                        }
+                    }
+                    $order->save();
+                }
+            } catch (\Throwable $e) {
+                // Jika API Midtrans tidak terjangkau, jangan gagalkan redirect tracking
+            }
+        }
+
+        return response()->json([
+            'success' => true,
+            'status'  => $order->status,
+        ]);
     }
 
     /**

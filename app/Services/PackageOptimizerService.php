@@ -85,6 +85,11 @@ class PackageOptimizerService
         // 1. Ambil kandidat menu per kategori beserta nilai utilitas Weighted Sum (Popularitas + Keuntungan HPP)
         $candidates = $this->getCandidates($preference, $wPopularity, $wProfit);
 
+        // Mode Khusus Snack Box: Jika pelanggan HANYA memilih kategori 'snack'
+        if ($activeCategories === ['snack']) {
+            return $this->optimizeSnackBox($budget, $candidates['snack'], $wPopularity, $wProfit, $startTime);
+        }
+
         foreach ($activeCategories as $type) {
             if (empty($candidates[$type])) {
                 return [
@@ -423,6 +428,144 @@ class PackageOptimizerService
             'calories'         => 0,
             'component_type'   => $catName,
             'is_skipped'       => true,
+        ];
+    }
+
+    /**
+     * Mode Khusus Snack Box (0/1 Knapsack Dynamic Programming)
+     * Digunakan apabila pelanggan HANYA memilih kategori 'snack' (tanpa karbohidrat & lauk)
+     * untuk meracik beberapa variasi snack berbeda hingga mendekati batas anggaran.
+     */
+    private function optimizeSnackBox(int $budget, array $snacks, float $wPopularity, float $wProfit, float $startTime): array
+    {
+        if (empty($snacks)) {
+            return [
+                'success'   => false,
+                'algorithm' => 'Dynamic Programming (0/1 Knapsack Snack Box)',
+                'message'   => 'Katalog menu snack belum tersedia.',
+            ];
+        }
+
+        $minSnackPrice = min(array_column($snacks, 'price'));
+        if ($budget < $minSnackPrice) {
+            $executionTimeMs = round((microtime(true) - $startTime) * 1000, 2);
+            return [
+                'success'             => false,
+                'algorithm'           => 'Dynamic Programming (0/1 Knapsack Snack Box)',
+                'message'             => "Anggaran Rp " . number_format($budget, 0, ',', '.') . " belum mencukupi untuk memilih snack. Minimal anggaran adalah Rp " . number_format($minSnackPrice, 0, ',', '.') . ".",
+                'min_budget_required' => $minSnackPrice,
+                'execution_time_ms'   => $executionTimeMs,
+            ];
+        }
+
+        // Gunakan skala 100 rupiah jika semua harga kelipatan 100 agar DP tabel tetap sangat ringan (< 2 ms)
+        $allDiv100 = true;
+        foreach ($snacks as $s) {
+            if ($s['price'] % 100 !== 0) {
+                $allDiv100 = false;
+                break;
+            }
+        }
+        $scale = ($allDiv100 && $budget >= 1000) ? 100 : 1;
+        $cap = intdiv($budget, $scale);
+
+        // 1D 0/1 Knapsack DP dengan pelacakan item terpilih
+        $dpUtil = array_fill(0, $cap + 1, 0.0);
+        $dpChoice = array_fill(0, $cap + 1, []);
+
+        foreach ($snacks as $idx => $item) {
+            $w = (int) ceil($item['price'] / $scale);
+            if ($w <= 0 || $w > $cap) {
+                continue;
+            }
+            $u = (float) $item['utility_score'];
+
+            for ($c = $cap; $c >= $w; $c--) {
+                $candUtil = $dpUtil[$c - $w] + $u;
+                if ($candUtil > $dpUtil[$c]) {
+                    $dpUtil[$c] = $candUtil;
+                    $dpChoice[$c] = $dpChoice[$c - $w];
+                    $dpChoice[$c][] = $idx;
+                }
+            }
+        }
+
+        // Cari state dengan total utilitas maksimum (tie-breaker: biaya paling efisien)
+        $bestW = 0;
+        $bestUtil = -1.0;
+        for ($c = 0; $c <= $cap; $c++) {
+            if ($dpUtil[$c] > $bestUtil) {
+                $bestUtil = $dpUtil[$c];
+                $bestW = $c;
+            }
+        }
+
+        $selectedSnacks = [];
+        foreach ($dpChoice[$bestW] as $idx) {
+            $selectedSnacks[] = $snacks[$idx];
+        }
+
+        if (empty($selectedSnacks)) {
+            $executionTimeMs = round((microtime(true) - $startTime) * 1000, 2);
+            return [
+                'success'             => false,
+                'algorithm'           => 'Dynamic Programming (0/1 Knapsack Snack Box)',
+                'message'             => 'Tidak ditemukan kombinasi snack yang sesuai dengan anggaran.',
+                'min_budget_required' => $minSnackPrice,
+                'execution_time_ms'   => $executionTimeMs,
+            ];
+        }
+
+        $totalPrice = array_sum(array_column($selectedSnacks, 'price'));
+        $totalHpp = array_sum(array_column($selectedSnacks, 'hpp'));
+        $totalProfit = array_sum(array_column($selectedSnacks, 'profit'));
+        $profitMarginPercent = $totalPrice > 0 ? round(($totalProfit / $totalPrice) * 100, 1) : 0.0;
+        $totalCalories = array_sum(array_column($selectedSnacks, 'calories'));
+        $countSnacks = count($selectedSnacks);
+        $avgPopularity = round(array_sum(array_column($selectedSnacks, 'popularity_score')) / $countSnacks, 1);
+        $avgProfitScore = round(array_sum(array_column($selectedSnacks, 'profit_score')) / $countSnacks, 1);
+        $avgUtility = round($bestUtil / $countSnacks, 2);
+        $executionTimeMs = round((microtime(true) - $startTime) * 1000, 2);
+
+        $orderedItems = [
+            'karbohidrat'     => $this->createSkippedItemPlaceholder('karbohidrat'),
+            'lauk_utama'      => $this->createSkippedItemPlaceholder('lauk_utama'),
+            'lauk_pendamping' => $this->createSkippedItemPlaceholder('lauk_pendamping'),
+            'sayur'           => $this->createSkippedItemPlaceholder('sayur'),
+            'snack'           => $selectedSnacks[0],
+        ];
+
+        return [
+            'success'                   => true,
+            'mode'                      => 'snack_box',
+            'algorithm'                 => 'Dynamic Programming (0/1 Knapsack Snack Box)',
+            'model'                     => 'Selective Multiple-Choice / 0-1 Knapsack (Snack Box)',
+            'sdlc_methodology'          => 'Waterfall',
+            'budget'                    => $budget,
+            'total_price'               => $totalPrice,
+            'total_hpp'                 => $totalHpp,
+            'total_profit'              => $totalProfit,
+            'profit_margin_percent'     => $profitMarginPercent,
+            'remaining_budget'          => max(0, $budget - $totalPrice),
+            'is_overbudget'             => false,
+            'total_calories'            => $totalCalories,
+            'average_popularity'        => $avgPopularity,
+            'average_profit_score'      => $avgProfitScore,
+            'average_utility'           => $avgUtility,
+            'total_utility'             => round($bestUtil, 2),
+            'fitness_score'             => round($bestUtil, 2),
+            'weights'                   => [
+                'w_popularity' => $wPopularity,
+                'w_profit'     => $wProfit,
+            ],
+            'selected_categories_count' => 1,
+            'active_categories'         => ['snack'],
+            'skipped_categories'        => ['karbohidrat', 'lauk_utama', 'lauk_pendamping', 'sayur'],
+            'execution_time_ms'         => $executionTimeMs,
+            'dp_states_evaluated'       => $cap + 1,
+            'items'                     => $orderedItems,
+            'snack_box_items'           => $selectedSnacks,
+            'history_fitness'           => [round($bestUtil, 2)],
         ];
     }
 }

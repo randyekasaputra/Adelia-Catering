@@ -28,7 +28,7 @@
                 <div class="lg:col-span-5 space-y-5 sm:space-y-6 lg:pr-6 lg:border-r lg:border-slate-100 pb-6 lg:pb-0 border-b lg:border-b-0 border-slate-100">
                     <div>
                         <div class="flex items-baseline justify-between mb-2">
-                            <label for="budget-slider" class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-500">
+                            <label for="budget-input" class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-500">
                                 Anggaran / Porsi
                             </label>
                             <span id="budget-display" class="text-xl sm:text-2xl font-serif font-bold text-slate-900">
@@ -36,12 +36,21 @@
                             </span>
                         </div>
 
-                        <input type="range" id="budget-slider" min="15000" max="50000" step="1000" value="25000"
+                        <!-- Input Ketik Nominal Langsung -->
+                        <div class="relative mb-3">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none font-bold text-slate-400 text-xs sm:text-sm">Rp</span>
+                            <input type="number" id="budget-input" min="5000" max="100000" step="500" value="25000"
+                                class="w-full pl-10 pr-20 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:ring-2 focus:ring-primary/20 focus:border-primary text-sm font-bold text-slate-900 outline-none transition"
+                                placeholder="Ketik budget, misal: 25000">
+                            <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-[11px] font-medium text-slate-400">/ porsi</span>
+                        </div>
+
+                        <input type="range" id="budget-slider" min="5000" max="50000" step="1000" value="25000"
                             class="w-full h-2.5 bg-slate-100 rounded-lg appearance-none cursor-pointer accent-primary focus:outline-none">
 
                         <!-- Preset Chips: 3x2 Grid rapi di Mobile, flex wrap di Desktop -->
                         <div class="grid grid-cols-3 sm:flex sm:flex-wrap gap-2 mt-3">
-                            @foreach([15000 => '15rb', 20000 => '20rb', 25000 => '25rb', 30000 => '30rb', 35000 => '35rb', 45000 => '45rb'] as $val => $lbl)
+                            @foreach([10000 => '10rb', 15000 => '15rb', 20000 => '20rb', 25000 => '25rb', 30000 => '30rb', 35000 => '35rb'] as $val => $lbl)
                             <button type="button" onclick="setBudget({{ $val }}, true, this)"
                                 class="preset-btn px-3 py-2 sm:py-1.5 rounded-xl sm:rounded-full text-xs font-semibold transition-all text-center {{ $val === 25000 ? 'bg-slate-900 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200' }}">
                                 {{ $lbl }}
@@ -138,28 +147,8 @@
                             </div>
                         </div>
 
-                        <!-- Grid 5 Komponen Minimalis -->
+                        <!-- Grid Komponen Minimalis (Otomatis menyesuaikan mode SMCKP 5-hidangan atau Snack Box) -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3" id="res-items-grid">
-                            @php
-                                $slots = [
-                                    ['id' => 'karbo', 'label' => 'Karbohidrat'],
-                                    ['id' => 'lauk', 'label' => 'Lauk Utama'],
-                                    ['id' => 'pendamping', 'label' => 'Pendamping'],
-                                    ['id' => 'sayur', 'label' => 'Sayuran'],
-                                    ['id' => 'snack', 'label' => 'Snack / Kue'],
-                                ];
-                            @endphp
-                            @foreach($slots as $idx => $slot)
-                            <div class="bg-slate-50/70 rounded-2xl p-2.5 sm:p-3 border border-slate-100 flex items-center gap-3 transition-opacity {{ $idx === 4 ? 'sm:col-span-2' : '' }}">
-                                <img id="item-img-{{ $slot['id'] }}" src="/images/menu_extracted/page37_img03_333x333.jpeg" alt="{{ $slot['label'] }}"
-                                    class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-cover bg-white shrink-0 border border-slate-200/60">
-                                <div class="min-w-0 flex-1">
-                                    <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">{{ $slot['label'] }}</span>
-                                    <h5 id="item-name-{{ $slot['id'] }}" class="font-bold text-xs sm:text-sm text-slate-800 truncate">-</h5>
-                                    <span id="item-price-{{ $slot['id'] }}" class="text-xs font-semibold text-primary">Rp 0</span>
-                                </div>
-                            </div>
-                            @endforeach
                         </div>
 
                         <!-- Bottom Metrics & CTA -->
@@ -270,15 +259,24 @@
 <script>
     let currentOptimizedPackage = null;
     const budgetSlider = document.getElementById('budget-slider');
+    const budgetInput = document.getElementById('budget-input');
     const budgetDisplay = document.getElementById('budget-display');
 
     budgetSlider.addEventListener('input', function() {
-        setBudget(this.value, false);
+        setBudget(this.value, false, null, true);
     });
 
-    function setBudget(val, updateSlider = true, clickedBtn = null) {
-        val = parseInt(val);
-        if (updateSlider) budgetSlider.value = val;
+    budgetInput.addEventListener('input', function() {
+        const raw = parseInt(this.value);
+        if (!isNaN(raw)) {
+            setBudget(raw, true, null, false);
+        }
+    });
+
+    function setBudget(val, updateSlider = true, clickedBtn = null, updateInput = true) {
+        val = parseInt(val) || 25000;
+        if (updateSlider) budgetSlider.value = Math.min(50000, Math.max(5000, val));
+        if (updateInput && budgetInput) budgetInput.value = val;
         budgetDisplay.innerText = formatIDR(val);
 
         document.querySelectorAll('.preset-btn').forEach(btn => {
@@ -301,7 +299,16 @@
     }
 
     async function runOptimization(scrollOnMobile = false) {
-        const budget = parseInt(budgetSlider.value);
+        let budget = parseInt(budgetInput ? budgetInput.value : budgetSlider.value);
+        if (isNaN(budget) || budget < 5000) {
+            alert('Minimal anggaran adalah Rp 5.000 per porsi.');
+            if (budgetInput) budgetInput.focus();
+            return;
+        }
+        if (budget > 100000) {
+            budget = 100000;
+            setBudget(budget, true, null, true);
+        }
         const preference = document.getElementById('preference-select').value;
         const selectedCategories = Array.from(document.querySelectorAll('input[name="cust_smckp_cat"]:checked')).map(el => el.value);
         if (selectedCategories.length === 0) {
@@ -368,43 +375,73 @@
         document.getElementById('res-calories').innerText = `~${data.total_calories} kkal`;
         document.getElementById('res-exec-time').innerText = `${data.execution_time_ms} ms`;
 
-        const items = data.items;
-        setComponentVisual('karbo', items.karbohidrat);
-        setComponentVisual('lauk', items.lauk_utama);
-        setComponentVisual('pendamping', items.lauk_pendamping);
-        setComponentVisual('sayur', items.sayur);
-        setComponentVisual('snack', items.snack);
-    }
+        const grid = document.getElementById('res-items-grid');
+        const titleEl = document.getElementById('res-package-name');
+        grid.innerHTML = '';
 
-    function setComponentVisual(type, item) {
-        const nameEl = document.getElementById(`item-name-${type}`);
-        const priceEl = document.getElementById(`item-price-${type}`);
-        const imgEl = document.getElementById(`item-img-${type}`);
-        const cardEl = nameEl ? nameEl.closest('.rounded-2xl') : null;
+        // Mode Khusus Snack Box (jika hanya kategori Snack yang dipilih)
+        if (data.mode === 'snack_box' && Array.isArray(data.snack_box_items)) {
+            const count = data.snack_box_items.length;
+            titleEl.innerText = `Paket Snack Box Cerdas (${count} Macam Kue)`;
 
-        if (item.is_skipped) {
-            nameEl.innerText = 'Dilewati (Opsional)';
-            priceEl.innerText = 'Rp 0';
-            if (cardEl) cardEl.classList.add('opacity-45');
-        } else {
-            nameEl.innerText = item.name;
-            priceEl.innerText = formatIDR(item.price);
-            if (cardEl) cardEl.classList.remove('opacity-45');
+            data.snack_box_items.forEach((item, idx) => {
+                const isLastOdd = (count % 2 === 1) && (idx === count - 1);
+                const imgSrc = item.image || '/images/menu_extracted/page37_img03_333x333.jpeg';
+                grid.innerHTML += `
+                    <div class="bg-amber-50/40 rounded-2xl p-2.5 sm:p-3 border border-amber-200/60 flex items-center gap-3 ${isLastOdd ? 'sm:col-span-2' : ''}">
+                        <img src="${imgSrc}" alt="${item.name}" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-cover bg-white shrink-0 border border-slate-200/60">
+                        <div class="min-w-0 flex-1">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700 block">Snack #${idx + 1}</span>
+                            <h5 class="font-bold text-xs sm:text-sm text-slate-800 truncate">${item.name}</h5>
+                            <span class="text-xs font-semibold text-primary">${formatIDR(item.price)}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            return;
         }
 
-        if (imgEl) {
-            imgEl.src = item.image || '/images/menu_extracted/page37_img03_333x333.jpeg';
-            imgEl.alt = item.name;
-        }
+        // Mode Standar SMCKP (Kombinasi Kategori Hidangan)
+        titleEl.innerText = 'Rekomendasi Paket Cerdas';
+        const slots = [
+            { key: 'karbohidrat', label: 'Karbohidrat' },
+            { key: 'lauk_utama', label: 'Lauk Utama' },
+            { key: 'lauk_pendamping', label: 'Pendamping' },
+            { key: 'sayur', label: 'Sayuran' },
+            { key: 'snack', label: 'Snack / Kue' },
+        ];
+
+        slots.forEach((slot, idx) => {
+            const item = data.items[slot.key];
+            if (!item) return;
+            const isSkipped = item.is_skipped === true;
+            const imgSrc = item.image || '/images/menu_extracted/page37_img03_333x333.jpeg';
+
+            grid.innerHTML += `
+                <div class="bg-slate-50/70 rounded-2xl p-2.5 sm:p-3 border border-slate-100 flex items-center gap-3 transition-opacity ${idx === 4 ? 'sm:col-span-2' : ''} ${isSkipped ? 'opacity-45' : ''}">
+                    <img src="${imgSrc}" alt="${slot.label}" class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-cover bg-white shrink-0 border border-slate-200/60">
+                    <div class="min-w-0 flex-1">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">${slot.label}</span>
+                        <h5 class="font-bold text-xs sm:text-sm text-slate-800 truncate">${isSkipped ? 'Dilewati (Opsional)' : item.name}</h5>
+                        <span class="text-xs font-semibold text-primary">${isSkipped ? 'Rp 0' : formatIDR(item.price)}</span>
+                    </div>
+                </div>
+            `;
+        });
     }
 
     function addOptimizedPackageToCart() {
         if (!currentOptimizedPackage) return;
         const cart = getCart();
-        const laukName = currentOptimizedPackage.items.lauk_utama?.is_skipped
-            ? 'Kustom'
-            : currentOptimizedPackage.items.lauk_utama.name;
-        const pkgName = `Paket Kustom Cerdas (${laukName})`;
+        let pkgName = 'Paket Kustom Cerdas';
+        if (currentOptimizedPackage.mode === 'snack_box' && Array.isArray(currentOptimizedPackage.snack_box_items)) {
+            pkgName = `Paket Snack Box Cerdas (${currentOptimizedPackage.snack_box_items.length} Macam Kue)`;
+        } else {
+            const laukName = currentOptimizedPackage.items.lauk_utama?.is_skipped
+                ? 'Kustom'
+                : currentOptimizedPackage.items.lauk_utama.name;
+            pkgName = `Paket Kustom Cerdas (${laukName})`;
+        }
         const pkgPrice = currentOptimizedPackage.total_price;
         const fakeId = 900000 + Math.floor(Math.random() * 99999);
 

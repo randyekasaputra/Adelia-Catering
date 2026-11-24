@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use App\Models\Menu;
 use App\Models\Order;
 use App\Models\BookingSetting;
@@ -29,13 +31,34 @@ class AdminController extends Controller
             'password' => 'required',
         ]);
 
+        $throttleKey = Str::transliterate(Str::lower($credentials['email']) . '|' . $request->ip());
+        $ipKey = 'admin-login-ip|' . $request->ip();
+
+        // Proteksi Brute Force: Maksimal 5 percobaan gagal per 60 detik
+        if (RateLimiter::tooManyAttempts($throttleKey, 5) || RateLimiter::tooManyAttempts($ipKey, 10)) {
+            $seconds = max(RateLimiter::availableIn($throttleKey), RateLimiter::availableIn($ipKey));
+            return back()
+                ->withErrors(['email' => "Terlalu banyak percobaan login gagal. Akses dikunci sementara selama {$seconds} detik."])
+                ->onlyInput('email');
+        }
+
         if (Auth::attempt($credentials, $request->remember)) {
+            RateLimiter::clear($throttleKey);
+            RateLimiter::clear($ipKey);
             $request->session()->regenerate();
             return redirect()->intended('/admin/dashboard');
         }
 
+        RateLimiter::hit($throttleKey, 60);
+        RateLimiter::hit($ipKey, 60);
+        $remaining = RateLimiter::remaining($throttleKey, 5);
+
+        $errorMsg = $remaining > 0
+            ? "Email atau password tidak sesuai. Sisa percobaan sebelum terkunci: {$remaining}x."
+            : "Email atau password tidak sesuai. Percobaan habis, silakan tunggu 60 detik.";
+
         return back()
-            ->withErrors(['email' => 'Email atau password tidak sesuai.'])
+            ->withErrors(['email' => $errorMsg])
             ->onlyInput('email');
     }
 
@@ -701,7 +724,7 @@ class AdminController extends Controller
     public function calculateBudgetRecommendation(Request $request, PackageOptimizerService $optimizer)
     {
         $request->validate([
-            'budget'        => 'required|numeric|min:10000|max:100000',
+            'budget'        => 'required|numeric|min:5000|max:100000',
             'portions'      => 'nullable|numeric|min:1|max:5000',
             'preference'    => 'nullable|string|in:all,ayam,daging,ikan',
             'customer_name' => 'nullable|string|max:100',
@@ -736,28 +759,40 @@ class AdminController extends Controller
         $totalBudget = $budget * $portions;
         $totalSavings = max(0, $totalBudget - $totalCost);
 
-        // Susun daftar komposisi menu yang terpilih (abaikan kategori opsional yang dilewati pada SMCKP)
-        $catLabels = [
-            'karbohidrat'     => '🍚 *Karbohidrat:*',
-            'lauk_utama'      => '🍗 *Lauk Utama:*',
-            'lauk_pendamping' => '🍳 *Pendamping:*',
-            'sayur'           => '🥗 *Sayuran:*',
-            'snack'           => '🥐 *Snack/Kue:*',
-        ];
+        // Susun daftar komposisi menu yang terpilih (mendukung mode Snack Box maupun SMCKP)
         $compositionLines = [];
-        $idxNum = 1;
-        foreach ($catLabels as $catKey => $label) {
-            if (!empty($items[$catKey]) && empty($items[$catKey]['is_skipped'])) {
-                $compositionLines[] = "{$idxNum}. {$label} {$items[$catKey]['name']}";
-                $idxNum++;
+        $packageTitleLine = "";
+
+        if (($result['mode'] ?? '') === 'snack_box' && !empty($result['snack_box_items'])) {
+            foreach ($result['snack_box_items'] as $idx => $snk) {
+                $num = $idx + 1;
+                $compositionLines[] = "{$num}. 🥐 {$snk['name']} (Rp " . number_format($snk['price'], 0, ',', '.') . ")";
             }
+            $selectedCount = count($compositionLines);
+            $packageTitleLine = "🥐 *PAKET SNACK BOX ({$selectedCount} MACAM KUE):*";
+        } else {
+            $catLabels = [
+                'karbohidrat'     => '🍚 *Karbohidrat:*',
+                'lauk_utama'      => '🍗 *Lauk Utama:*',
+                'lauk_pendamping' => '🍳 *Pendamping:*',
+                'sayur'           => '🥗 *Sayuran:*',
+                'snack'           => '🥐 *Snack/Kue:*',
+            ];
+            $idxNum = 1;
+            foreach ($catLabels as $catKey => $label) {
+                if (!empty($items[$catKey]) && empty($items[$catKey]['is_skipped'])) {
+                    $compositionLines[] = "{$idxNum}. {$label} {$items[$catKey]['name']}";
+                    $idxNum++;
+                }
+            }
+            $selectedCount = count($compositionLines);
+            $packageTitleLine = "🍱 *KOMPOSISI PAKET ({$selectedCount} HIDANGAN TERPILIH):*";
         }
-        $selectedCount = count($compositionLines);
 
         // Buat Template Chat WhatsApp yang Rapi & Profesional
         $waTemplate = "Halo {$customerName}, terima kasih sudah menghubungi *Adelia Catering Jepara*! 🙏\n\n"
             . "Berikut rekomendasi paket menu katering spesial terbaik sesuai anggaran *Rp " . number_format($budget, 0, ',', '.') . " / porsi* (estimasi {$portions} porsi):\n\n"
-            . "🍱 *KOMPOSISI PAKET ({$selectedCount} HIDANGAN TERPILIH):*\n"
+            . "{$packageTitleLine}\n"
             . implode("\n", $compositionLines) . "\n\n"
             . "💰 *RINCIAN HARGA:*\n"
             . "• Harga Satuan: *Rp " . number_format($unitPrice, 0, ',', '.') . " / porsi* (Sisa Anggaran Rp " . number_format($result['remaining_budget'], 0, ',', '.') . ")\n"
@@ -1054,11 +1089,13 @@ class AdminController extends Controller
     }
 
     /**
-     * Hitung ulang skor popularitas dan bobot empiris secara manual
+     * Hitung ulang skor popularitas, keuntungan HPP, dan nilai utilitas Weighted Sum
      */
-    public function recalculateWeights(PopularityCalculatorService $calculator)
+    public function recalculateWeights(Request $request, PopularityCalculatorService $calculator)
     {
-        $result = $calculator->calculateAll();
+        $wPopularity = (float) $request->input('w_popularity', 0.55);
+        $wProfit = (float) $request->input('w_profit', 0.45);
+        $result = $calculator->calculateAll($wPopularity, $wProfit);
         if ($result['success']) {
             return back()->with('success', $result['message']);
         }
@@ -1075,5 +1112,254 @@ class AdminController extends Controller
         Menu::query()->update(['popularity_score' => 50.0]);
 
         return back()->with('success', 'Seluruh data penjualan historis dan cache bobot berhasil dikosongkan.');
+    }
+
+    /**
+     * Halaman Biaya Produksi & HPP (Edit Massal HPP & Margin Keuntungan)
+     */
+    public function hppManagement(Request $request)
+    {
+        $selectedComponent = $request->input('component', 'all');
+        $search = trim($request->input('search', ''));
+
+        $query = Menu::query();
+        if ($selectedComponent !== 'all' && in_array($selectedComponent, ['karbohidrat', 'lauk_utama', 'lauk_pendamping', 'sayur', 'snack'])) {
+            $query->where('component_type', $selectedComponent);
+        }
+        if ($search !== '') {
+            $query->where('name', 'like', "%{$search}%");
+        }
+
+        $menus = $query->orderBy('component_type')->orderBy('name')->get();
+
+        $allMenus = Menu::all();
+        $totalMenus = $allMenus->count();
+        $avgMargin = $totalMenus > 0 ? round($allMenus->avg(fn($m) => $m->profit_margin_percent), 1) : 0;
+        $avgProfit = $totalMenus > 0 ? round($allMenus->avg(fn($m) => $m->profit)) : 0;
+        $customHppCount = Schema::hasColumn('menus', 'hpp')
+            ? Menu::where('hpp', '>', 0)->count()
+            : 0;
+
+        return view('admin.hpp.index', compact(
+            'menus', 'selectedComponent', 'search', 'totalMenus', 'avgMargin', 'avgProfit', 'customHppCount'
+        ));
+    }
+
+    /**
+     * Simpan Pembaruan HPP Massal
+     */
+    public function bulkUpdateHpp(Request $request)
+    {
+        if (!Schema::hasColumn('menus', 'hpp')) {
+            return back()->with('error', 'Kolom HPP belum tersedia di database. Jalankan "php artisan migrate" terlebih dahulu.');
+        }
+
+        $hppInputs = $request->input('hpp', []);
+        $updated = 0;
+
+        DB::beginTransaction();
+        try {
+            foreach ($hppInputs as $menuId => $hppVal) {
+                if ($hppVal === null || $hppVal === '') {
+                    continue;
+                }
+                $hppInt = max(0, (int) $hppVal);
+                $menu = Menu::find($menuId);
+                if ($menu) {
+                    $menu->update(['hpp' => $hppInt]);
+                    $updated++;
+                }
+            }
+            DB::commit();
+            return back()->with('success', "Berhasil memperbarui HPP untuk {$updated} menu. Klik 'Hitung Ulang Utilitas' di menu Bobot & Popularitas untuk menyinkronkan skor.");
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return back()->with('error', 'Gagal menyimpan HPP: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Halaman Bobot & Popularitas (Weighted Sum: Popularitas Transaksi + Keuntungan HPP)
+     */
+    public function weightsIndex(Request $request)
+    {
+        $selectedComponent = $request->input('component', 'all');
+        $sortBy = $request->input('sort', 'utility');
+
+        $query = Menu::with('weight');
+        if ($selectedComponent !== 'all' && in_array($selectedComponent, ['karbohidrat', 'lauk_utama', 'lauk_pendamping', 'sayur', 'snack'])) {
+            $query->where('component_type', $selectedComponent);
+        }
+
+        $menus = $query->get();
+
+        if ($sortBy === 'popularity') {
+            $menus = $menus->sortByDesc('popularity_score')->values();
+        } elseif ($sortBy === 'profit') {
+            $menus = $menus->sortByDesc('profit')->values();
+        } else {
+            $menus = $menus->sortByDesc('effective_utility')->values();
+        }
+
+        $lastCalculated = Schema::hasTable('menu_weights') ? MenuWeight::max('last_calculated_at') : null;
+        $avgPopularity = $menus->count() > 0 ? round($menus->avg('popularity_score'), 1) : 0;
+        $avgUtility = $menus->count() > 0 ? round($menus->avg(fn($m) => $m->effective_utility), 1) : 0;
+
+        return view('admin.weights.index', compact(
+            'menus', 'selectedComponent', 'sortBy', 'lastCalculated', 'avgPopularity', 'avgUtility'
+        ));
+    }
+
+    /**
+     * Halaman Pengujian Algoritma (SMCKP + Dynamic Programming untuk Bab 4 Skripsi)
+     */
+    public function algorithmTest()
+    {
+        $componentCounts = [
+            'karbohidrat'     => Menu::where('component_type', 'karbohidrat')->count(),
+            'lauk_utama'      => Menu::where('component_type', 'lauk_utama')->count(),
+            'lauk_pendamping' => Menu::where('component_type', 'lauk_pendamping')->count(),
+            'sayur'           => Menu::where('component_type', 'sayur')->count(),
+            'snack'           => Menu::where('component_type', 'snack')->count(),
+        ];
+        return view('admin.algorithm_test.index', compact('componentCounts'));
+    }
+
+    /**
+     * API Eksekusi Pengujian Algoritma (Single / Batch Skenario Budget)
+     */
+    public function runAlgorithmTest(Request $request, PackageOptimizerService $optimizer)
+    {
+        $request->validate([
+            'budgets'      => 'required|array|min:1|max:15',
+            'budgets.*'    => 'numeric|min:5000|max:100000',
+            'preference'   => 'nullable|string|in:all,ayam,daging,ikan',
+            'categories'   => 'nullable|array',
+            'w_popularity' => 'nullable|numeric|min:0|max:1',
+            'w_profit'     => 'nullable|numeric|min:0|max:1',
+        ]);
+
+        $budgets = $request->input('budgets');
+        $preference = $request->input('preference', 'all');
+        $categories = $request->input('categories', null);
+        $wPopularity = (float) $request->input('w_popularity', 0.55);
+        $wProfit = (float) $request->input('w_profit', 0.45);
+
+        $results = [];
+        foreach ($budgets as $b) {
+            $res = $optimizer->optimize((int) $b, $preference, $categories, $wPopularity, $wProfit);
+            $results[] = $res;
+        }
+
+        return response()->json([
+            'success' => true,
+            'results' => $results,
+        ]);
+    }
+
+    /**
+     * Halaman Laporan Statistik Penjualan
+     */
+    public function salesReport(Request $request)
+    {
+        $startDate = $request->input('start_date', now()->startOfMonth()->format('Y-m-d'));
+        $endDate = $request->input('end_date', now()->format('Y-m-d'));
+        $statusFilter = $request->input('status', 'valid');
+
+        $validStatuses = ['paid', 'cooking', 'shipping', 'completed'];
+
+        $query = Order::with('items')
+            ->whereDate('created_at', '>=', $startDate)
+            ->whereDate('created_at', '<=', $endDate);
+
+        if ($statusFilter === 'valid') {
+            $query->whereIn('status', $validStatuses);
+        } elseif ($statusFilter !== 'all') {
+            $query->where('status', $statusFilter);
+        }
+
+        $orders = $query->orderBy('created_at', 'desc')->get();
+
+        $totalOrders = $orders->count();
+        $totalOrderValue = $orders->sum('total_amount');
+        $totalDpPaid = $orders->sum('dp_amount');
+        $avgOrderValue = $totalOrders > 0 ? round($totalOrderValue / $totalOrders) : 0;
+
+        // Top menu pada periode ini
+        $topMenusPeriod = \App\Models\OrderItem::select(
+                'order_items.menu_name',
+                DB::raw('SUM(order_items.qty) as total_qty'),
+                DB::raw('SUM(order_items.subtotal) as total_revenue')
+            )
+            ->join('orders', 'order_items.order_id', '=', 'orders.id')
+            ->whereDate('orders.created_at', '>=', $startDate)
+            ->whereDate('orders.created_at', '<=', $endDate)
+            ->when($statusFilter === 'valid', fn($q) => $q->whereIn('orders.status', $validStatuses))
+            ->when($statusFilter !== 'valid' && $statusFilter !== 'all', fn($q) => $q->where('orders.status', $statusFilter))
+            ->groupBy('order_items.menu_name')
+            ->orderByDesc('total_qty')
+            ->limit(10)
+            ->get();
+
+        // Data grafik harian dalam rentang tanggal
+        $dailyChart = $orders->groupBy(fn($o) => $o->created_at->format('d M'))
+            ->map(fn($group) => $group->sum('dp_amount'));
+
+        return view('admin.reports.sales', compact(
+            'orders', 'startDate', 'endDate', 'statusFilter',
+            'totalOrders', 'totalOrderValue', 'totalDpPaid', 'avgOrderValue',
+            'topMenusPeriod', 'dailyChart'
+        ));
+    }
+
+    /**
+     * Export CSV Laporan Statistik Penjualan
+     */
+    public function exportSalesReport(Request $request)
+    {
+        $startDate = $request->input('start_date', now()->startOfMonth()->format('Y-m-d'));
+        $endDate = $request->input('end_date', now()->format('Y-m-d'));
+        $statusFilter = $request->input('status', 'valid');
+        $validStatuses = ['paid', 'cooking', 'shipping', 'completed'];
+
+        $query = Order::with('items')
+            ->whereDate('created_at', '>=', $startDate)
+            ->whereDate('created_at', '<=', $endDate);
+
+        if ($statusFilter === 'valid') {
+            $query->whereIn('status', $validStatuses);
+        } elseif ($statusFilter !== 'all') {
+            $query->where('status', $statusFilter);
+        }
+
+        $orders = $query->orderBy('created_at', 'desc')->get();
+        $filename = "laporan_penjualan_{$startDate}_sd_{$endDate}.csv";
+
+        $headers = [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => "attachment; filename=\"{$filename}\"",
+        ];
+
+        $callback = function () use ($orders) {
+            $file = fopen('php://output', 'w');
+            fprintf($file, chr(0xEF) . chr(0xBB) . chr(0xBF));
+            fputcsv($file, ['ID Pesanan', 'Tanggal Order', 'Tanggal Acara', 'Pelanggan', 'WhatsApp', 'Status', 'Skema Bayar', 'Total Nilai (Rp)', 'DP/Terbayar (Rp)']);
+            foreach ($orders as $o) {
+                fputcsv($file, [
+                    '#ORD-' . str_pad($o->id, 4, '0', STR_PAD_LEFT),
+                    $o->created_at->format('Y-m-d H:i'),
+                    $o->event_date ? $o->event_date->format('Y-m-d H:i') : '-',
+                    $o->customer_name,
+                    $o->customer_wa,
+                    $o->status_label ?? $o->status,
+                    $o->payment_scheme,
+                    $o->total_amount,
+                    $o->dp_amount,
+                ]);
+            }
+            fclose($file);
+        };
+
+        return response()->stream($callback, 200, $headers);
     }
 }

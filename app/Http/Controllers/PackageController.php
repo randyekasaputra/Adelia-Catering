@@ -51,7 +51,7 @@ class PackageController extends Controller
     public function optimize(Request $request)
     {
         $request->validate([
-            'budget'       => 'required|numeric|min:10000|max:100000',
+            'budget'       => 'required|numeric|min:5000|max:100000',
             'preference'   => 'nullable|string|in:all,ayam,daging,ikan',
             'categories'   => 'nullable|array',
             'categories.*' => 'string|in:karbohidrat,lauk_utama,lauk_pendamping,sayur,snack',

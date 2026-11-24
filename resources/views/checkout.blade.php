@@ -553,7 +553,26 @@
             if(result.success) {
                 // Tampilkan Snap Modal Midtrans
                 window.snap.pay(result.snap_token, {
-                    onSuccess: function(paymentResult) {
+                    onSuccess: async function(paymentResult) {
+                        // Sinkronkan status pembayaran langsung ke server lokal (agar di Laragon otomatis berubah jadi 'paid')
+                        try {
+                            await fetch('/checkout/verify-payment', {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json',
+                                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                                    'Accept': 'application/json'
+                                },
+                                body: JSON.stringify({
+                                    order_id: result.order_id,
+                                    midtrans_order_id: paymentResult.order_id || '',
+                                    payment_type: paymentResult.payment_type || ''
+                                })
+                            });
+                        } catch (e) {
+                            console.warn('Verify payment sync skipped:', e);
+                        }
+
                         // Racik link WA jika pembayaran sukses
                         let waText = `Halo *Adelia Catering Jepara*, saya baru saja membayar pesanan catering:%0A%0A`;
                         waText += `📋 *DATA PEMESAN*%0A`;

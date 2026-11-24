@@ -50,13 +50,14 @@
                     
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none font-bold text-slate-400 text-xs sm:text-sm">Rp</span>
-                        <input type="number" id="input-budget" required min="10000" max="100000" step="1000" value="25000"
+                        <input type="number" id="input-budget" required min="5000" max="100000" step="1000" value="25000"
                             oninput="document.getElementById('label-budget-val').innerText = formatIDR(this.value)"
                             class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 text-xs sm:text-sm font-bold text-slate-800 outline-none transition">
                     </div>
 
                     <!-- Quick Preset Pills -->
                     <div class="flex flex-wrap gap-1.5 mt-2">
+                        <button type="button" onclick="setAdminBudget(10000)" class="btn-preset px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 hover:bg-orange-50 hover:text-orange-600 transition">10 Ribu</button>
                         <button type="button" onclick="setAdminBudget(15000)" class="btn-preset px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 hover:bg-orange-50 hover:text-orange-600 transition">15 Ribu</button>
                         <button type="button" onclick="setAdminBudget(20000)" class="btn-preset px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 hover:bg-orange-50 hover:text-orange-600 transition">20 Ribu</button>
                         <button type="button" onclick="setAdminBudget(25000)" class="btn-preset px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-orange-50 text-orange-600 border border-orange-200 transition">25 Ribu</button>
@@ -371,10 +372,36 @@
         document.getElementById('display-exec-time').innerText = `${data.execution_time_ms} ms`;
         document.getElementById('wa-template-box').value = data.wa_template;
 
-        // Render 5 Komponen (termasuk status jika dilewati pada SMCKP)
-        const items = data.items;
+        // Render Komponen (mendukung Mode Snack Box maupun Mode SMCKP 5-Komponen)
         const container = document.getElementById('items-container');
         container.innerHTML = '';
+
+        if (data.mode === 'snack_box' && Array.isArray(data.snack_box_items)) {
+            data.snack_box_items.forEach((item, idx) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between p-2.5 rounded-xl border border-amber-200/70 bg-amber-50/40 transition';
+                row.innerHTML = `
+                    <div class="flex items-center gap-3 min-w-0 pr-2">
+                        <span class="w-8 h-8 rounded-lg text-purple-600 bg-purple-50 flex items-center justify-center shrink-0 text-xs">
+                            <i class="fa-solid fa-cookie-bite"></i>
+                        </span>
+                        <div class="min-w-0">
+                            <span class="text-[10px] font-bold text-amber-700 uppercase tracking-wider block">Snack Box #${idx + 1}</span>
+                            <h5 class="text-xs font-bold text-slate-800 truncate">${item.name}</h5>
+                            <span class="text-[10px] text-emerald-600 font-medium">HPP: ${formatIDR(item.hpp || 0)} &bull; Laba: +${formatIDR(item.profit || 0)}</span>
+                        </div>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <span class="text-xs font-bold text-orange-600">${formatIDR(item.price)}</span>
+                        <span class="text-[10px] text-slate-500 font-semibold block">Utilitas: ${item.utility_score || item.popularity_score}</span>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+            return;
+        }
+
+        const items = data.items;
 
         const itemConfigs = [
             { key: 'karbohidrat', label: 'Karbohidrat', icon: 'fa-bowl-rice', color: 'text-amber-600 bg-amber-50' },
