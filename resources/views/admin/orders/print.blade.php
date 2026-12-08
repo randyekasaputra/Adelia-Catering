@@ -121,7 +121,7 @@
                 <div>
                     <h1 class="text-xl font-extrabold text-slate-900 tracking-tight">ADELIA CATERING JEPARA</h1>
                     <p class="text-[11px] text-slate-500 font-semibold tracking-wide uppercase">Layanan Prasmanan, Nasi Box & Aneka Snack Event</p>
-                    <p class="text-[10px] text-slate-450 mt-0.5"><i class="fa-solid fa-phone text-[9px] text-orange-500"></i> WhatsApp / Hotline: 0812-3456-7890 • Jepara, Jawa Tengah</p>
+                    <p class="text-[10px] text-slate-450 mt-0.5"><i class="fa-solid fa-phone text-[9px] text-orange-500"></i> WhatsApp / Hotline: 0877-3193-2494 • Jl. Imam Bonjol, Panggang IV, Jepara 59411</p>
                 </div>
             </div>
             <div class="text-right">

@@ -1,0 +1,5 @@
+"Config ID",Deskripsi,"Jumlah Kandidat","Jumlah Kategori",Anggaran,Scaling,Pengulangan,"Mean (ms)","Median (ms)","Min (ms)","Max (ms)","StdDev (ms)","Peak Memory (KB)"
+PERF-01,"Snack Subset (4 Cat + Kemasan)",14,5,15000,"Rp 1 (Integer Eksak)",30,0.1515,0.1482,0.1003,0.2681,0.0281,24576
+PERF-02,"Full Snack V4 (9 Cat + Kemasan)",170,10,15000,"Rp 1 (Integer Eksak)",30,3.378,3.0315,2.8313,5.102,0.6825,24576
+PERF-03,"Full Snack V4 (9 Cat + Kemasan)",170,10,25000,"Rp 1 (Integer Eksak)",30,9.6961,8.9873,5.9586,16.5762,3.1936,24576
+PERF-04,"Full Snack V4 (9 Cat + Kemasan)",170,10,50000,"Rp 1 (Integer Eksak)",30,14.4626,14.2916,12.4487,17.6094,1.307,24576

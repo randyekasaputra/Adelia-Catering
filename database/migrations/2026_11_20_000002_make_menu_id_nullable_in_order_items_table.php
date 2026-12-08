@@ -12,6 +12,10 @@ return new class extends Migration
             return;
         }
 
+        if (DB::getDriverName() !== 'mysql') {
+            return;
+        }
+
         // Hapus foreign key constraint pada order_items.menu_id jika ada agar paket kustom (SMCKP / Snack Box) bisa disimpan dengan menu_id = NULL
         $fkRows = DB::select("
             SELECT CONSTRAINT_NAME
@@ -32,6 +36,10 @@ return new class extends Migration
     public function down(): void
     {
         if (!Schema::hasTable('order_items')) {
+            return;
+        }
+
+        if (DB::getDriverName() !== 'mysql') {
             return;
         }
 

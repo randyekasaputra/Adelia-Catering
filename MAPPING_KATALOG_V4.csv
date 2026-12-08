@@ -1,0 +1,214 @@
+id_katalog,menu_id_db,nama_katalog,nama_impor_unik,layanan_wsm,component_type,harga_min_rp,harga_max_rp,status_variant,provenance
+S001,1,"Roti Konde","Roti Konde",snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S002,2,"Roti Boy Cup","Roti Boy Cup",snack,snack,4900,4900,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S003,3,"Roti Bunga","Roti Bunga",snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S004,4,"Roti Pisang","Roti Pisang",snack,snack,4300,4300,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S005,5,"Roti Gendon","Roti Gendon",snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S006,6,"Roti Buttercream","Roti Buttercream",snack,snack,3700,3700,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S007,7,"Roti Sosis Besar","Roti Sosis Besar",snack,snack,4500,4500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S008,8,"Roti Cup Sosis","Roti Cup Sosis",snack,snack,4500,4500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S009,9,"Roti Kipas","Roti Kipas",snack,snack,3800,3800,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S010,10,"Roti Gulung Abon","Roti Gulung Abon",snack,snack,4900,4900,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S011,11,"Roti Boy","Roti Boy",snack,snack,4000,4000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S012,12,"Roti Daging","Roti Daging",snack,snack,4900,4900,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S013,13,"Roti Cup Coklat","Roti Cup Coklat",snack,snack,4000,4000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S014,14,"Roti Goreng Coklat","Roti Goreng Coklat",snack,snack,4200,4200,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S015,15,"Hot Dog","Hot Dog",snack,snack,3900,3900,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S016,16,"Roti Pisang Mika","Roti Pisang Mika",snack,snack,4800,4800,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S017,17,Burger,Burger,snack,snack,3900,3900,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S018,18,"Roti Pisang Mika Besar","Roti Pisang Mika Besar",snack,snack,13000,13000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S019,19,"Roti Coklat","Roti Coklat",snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S020,20,"Roti Fla Tengah","Roti Fla Tengah",snack,snack,3700,3700,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S021,21,"Roti Full Cream","Roti Full Cream",snack,snack,3900,3900,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S022,22,"Roti Fla Samping","Roti Fla Samping",snack,snack,3700,3700,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S023,23,"Roti Selai","Roti Selai",snack,snack,3200,3200,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S024,24,"Roti Pic Man","Roti Pic Man",snack,snack,3700,3700,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S025,25,"Roti Kelapa","Roti Kelapa",snack,snack,3700,3700,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S026,26,Pizza,Pizza,snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S027,27,"Roti Sosis","Roti Sosis",snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S028,28,"Roti Sosis Bunga","Roti Sosis Bunga",snack,snack,3800,3800,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S029,29,"Roti Abon","Roti Abon",snack,snack,4000,4000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S030,30,"Roti Ayam","Roti Ayam",snack,snack,4000,4000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S031,31,"Donat Blok Pink","Donat Blok Pink",snack,snack,4500,4500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S032,32,"Donat Blok Sate","Donat Blok Sate",snack,snack,4600,4600,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S033,33,"Donat Blok Putih","Donat Blok Putih",snack,snack,4500,4500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S034,34,"Donat 3 Warna","Donat 3 Warna",snack,snack,4500,4500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S035,35,"Donat Blok Kacang","Donat Blok Kacang",snack,snack,4700,4700,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S036,36,"Croissant Blok","Croissant Blok",snack,snack,3800,3800,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S037,37,"Roti Goreng Ayam","Roti Goreng Ayam",snack,snack,4200,4200,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S038,38,"Donat Pink","Donat Pink",snack,snack,4500,4500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S039,39,"Donat Meses","Donat Meses",snack,snack,4200,4200,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S040,40,"Donat Keju","Donat Keju",snack,snack,4600,4600,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S041,41,"Donat Salju","Donat Salju",snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S042,42,"Donat Meses Keju","Donat Meses Keju",snack,snack,4500,4500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S043,43,"Croissant Sosis","Croissant Sosis",snack,snack,4000,4000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S044,44,"Croissant Keju","Croissant Keju",snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S045,45,"Pastry Pisang","Pastry Pisang",snack,snack,4200,4200,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S046,46,"Pastry Segitiga","Pastry Segitiga",snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S047,47,"Pastry Isi Selai","Pastry Isi Selai",snack,snack,3300,3300,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S048,48,"Pastry Contong","Pastry Contong",snack,snack,3800,3800,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S049,49,Bomboloni,Bomboloni,snack,snack,4000,4000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S050,50,"Donat Meses Warna","Donat Meses Warna",snack,snack,4300,4300,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S051,51,"Donat Blok 3 Warna","Donat Blok 3 Warna",snack,snack,4500,4500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S052,52,"Donat Blok","Donat Blok",snack,snack,4500,4500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S053,53,"Donat Sate","Donat Sate",snack,snack,4600,4600,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S054,54,"Bolu Gula Merah","Bolu Gula Merah",snack,snack,4000,4000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S055,55,"Pisang Bolen","Pisang Bolen",snack,snack,4200,4200,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S056,56,"Pastry Apel","Pastry Apel",snack,snack,3700,3700,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S057,57,"Sus Fla","Sus Fla",snack,snack,3700,3700,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S058,58,"Sus Coklat","Sus Coklat",snack,snack,3700,3700,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S059,59,"Pie Susu","Pie Susu",snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S060,60,"Pie Nanas","Pie Nanas",snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S061,61,"Pie Buah","Pie Buah",snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S062,62,"Pie Brownies","Pie Brownies",snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S063,63,Eclair,Eclair,snack,snack,3700,3700,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S064,64,"Sus Fla Sate","Sus Fla Sate",snack,snack,4000,4000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S065,65,"Sus Ayam Selada","Sus Ayam Selada",snack,snack,3800,3800,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S066,66,"Sus Buah Fla","Sus Buah Fla",snack,snack,3900,3900,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S067,67,"Sus Pisang","Sus Pisang",snack,snack,3800,3800,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S068,68,"Sus Gulung Rogut Besar","Sus Gulung Rogut Besar",snack,snack,3900,3900,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S069,69,"Cake Pisang","Cake Pisang",snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S070,70,"Cake Zebra","Cake Zebra",snack,snack,3700,3700,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S071,71,"Rainbow Cake","Rainbow Cake",snack,snack,3800,3800,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S072,72,"Cake Keju","Cake Keju [S072]",snack,snack,4000,4000,BELUM_TERVALIDASI,KATALOG_DAN_ESTIMASI
+S073,73,"Cake Keju","Cake Keju [S073]",snack,snack,3900,3900,BELUM_TERVALIDASI,KATALOG_DAN_ESTIMASI
+S074,74,"Cake Lapis Pelangi","Cake Lapis Pelangi",snack,snack,3700,3700,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S075,75,"Brownies Kukus","Brownies Kukus",snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S076,76,"Brownies Keju","Brownies Keju",snack,snack,4800,4800,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S077,77,"Brownies Ketan Hitam","Brownies Ketan Hitam",snack,snack,4400,4400,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S078,78,"Bolu Ban","Bolu Ban",snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S079,79,"Chiffon Cake","Chiffon Cake",snack,snack,3700,3700,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S080,80,Bakpao,Bakpao,snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S081,81,"Bolu Gulung Pelangi","Bolu Gulung Pelangi",snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S082,82,"Bolu Gulung Moca","Bolu Gulung Moca",snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S083,83,"Bolu Gulung","Bolu Gulung [S083]",snack,snack,3500,3500,BELUM_TERVALIDASI,KATALOG_DAN_ESTIMASI
+S084,84,"Bolu Gulung Blok","Bolu Gulung Blok",snack,snack,3800,3800,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S085,85,"Bolu Gulung Ketan Hitam","Bolu Gulung Ketan Hitam",snack,snack,4900,4900,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S086,86,"Cake Marmer Kukus","Cake Marmer Kukus",snack,snack,3800,3800,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S087,87,"Bolu Gulung","Bolu Gulung [S087]",snack,snack,3500,3500,BELUM_TERVALIDASI,KATALOG_DAN_ESTIMASI
+S088,88,"Bolu Gulung Pandan","Bolu Gulung Pandan",snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S089,89,"Bolu Gulung Moca Kukus","Bolu Gulung Moca Kukus",snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S090,90,"Roll Pandan","Roll Pandan",snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S091,91,"Cake Tutul","Cake Tutul",snack,snack,3600,3600,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S092,92,"Cake Tutul Hijau","Cake Tutul Hijau",snack,snack,3600,3600,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S093,93,"Black forest","Black forest",snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S094,94,"Cake Gulung Zebra","Cake Gulung Zebra",snack,snack,3600,3600,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S095,95,"Black Forest Roll","Black Forest Roll",snack,snack,3900,3900,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S096,96,Pelangi,Pelangi,snack,snack,3800,3800,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S097,97,Lapis,Lapis,snack,snack,4300,4300,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S098,98,"Bolu Gulung Keju","Bolu Gulung Keju",snack,snack,3900,3900,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S099,99,"Pudding Coklat","Pudding Coklat",snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S100,100,Mandarin,Mandarin,snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S101,101,"Putri Salju","Putri Salju",snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S102,102,"Bolu Lapis","Bolu Lapis",snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S103,103,"Agar Agar Busa","Agar Agar Busa",snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S104,104,"Bolu Kukus","Bolu Kukus",snack,snack,4400,4400,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S105,105,"Pastel Pisang","Pastel Pisang",snack,snack,3700,3700,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S106,106,Panada,Panada,snack,snack,3700,3700,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S107,107,"Pastel Sayur","Pastel Sayur",snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S108,108,"Pastel Ayam","Pastel Ayam",snack,snack,3700,3700,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S109,109,"Samosa Sayur","Samosa Sayur",snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S110,110,"Samosa Ayam","Samosa Ayam",snack,snack,3700,3700,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S111,111,"Pastel Daun Sayur","Pastel Daun Sayur",snack,snack,3800,3800,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S112,112,"Pastel Daun Ayam","Pastel Daun Ayam",snack,snack,4000,4000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S113,113,"Pastel Sayur Bulat","Pastel Sayur Bulat",snack,snack,3700,3700,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S114,114,"Pastel Ayam Bulat","Pastel Ayam Bulat",snack,snack,4000,4000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S115,115,Schotel,Schotel,snack,snack,3700,3700,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S116,116,"Apem Inggris","Apem Inggris",snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S117,117,"Apem Jowo","Apem Jowo",snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S118,118,"Coro Bikang","Coro Bikang",snack,snack,4300,4300,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S119,119,"Kue Lumpur","Kue Lumpur",snack,snack,4000,4000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S120,120,"Sosis isi Ayam","Sosis isi Ayam",snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S121,121,"Lumpia Goreng","Lumpia Goreng",snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S122,122,"Lumpia Rebung","Lumpia Rebung",snack,snack,3700,3700,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S123,123,"Risol Mayo","Risol Mayo",snack,snack,3700,3700,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S124,124,Risoles,Risoles,snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S125,125,"Lumpia Basah","Lumpia Basah",snack,snack,3200,3200,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S126,126,Martabak,Martabak,snack,snack,4000,4000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S127,127,Kroket,Kroket,snack,snack,3700,3700,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S128,128,"Getuk Lindri","Getuk Lindri",snack,snack,3700,3700,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S129,129,"Moto Belong","Moto Belong",snack,snack,3600,3600,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S130,130,Klepon,Klepon,snack,snack,4000,4000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S131,131,Sentiling,Sentiling,snack,snack,3700,3700,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S132,132,"Tiwul Singapore","Tiwul Singapore",snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S133,133,"Cantik Manis","Cantik Manis",snack,snack,3600,3600,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S134,134,Wajik,Wajik,snack,snack,4000,4000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S135,135,"Nagasari Daun","Nagasari Daun",snack,snack,4000,4000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S136,136,"Arem Arem Tahu","Arem Arem Tahu",snack,snack,4000,4000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S137,137,"Arem Arem Ayam","Arem Arem Ayam",snack,snack,4500,4500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S138,138,Gemblong,Gemblong,snack,snack,4000,4000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S139,139,Pankuk,Pankuk,snack,snack,3800,3800,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S140,140,"Pankuk Pisang","Pankuk Pisang",snack,snack,3800,3800,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S141,141,"Pankuk Kelapa","Pankuk Kelapa",snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S142,142,"Tahu Sayur Basah","Tahu Sayur Basah",snack,snack,3200,3200,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S143,143,"Tahu Isi Mie","Tahu Isi Mie",snack,snack,3200,3200,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S144,144,Misoa,Misoa,snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S145,145,"Sarang Burung","Sarang Burung",snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S146,146,"Pisang Goreng Krispi","Pisang Goreng Krispi",snack,snack,3700,3700,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S147,147,"Tahu Bakso","Tahu Bakso",snack,snack,4500,4500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S148,148,"Tahu Susur Goreng","Tahu Susur Goreng",snack,snack,3600,3600,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S149,149,"Kura Kura","Kura Kura",snack,snack,3600,3600,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S150,150,Mendut,Mendut,snack,snack,3600,3600,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S151,151,"Onde Onde","Onde Onde",snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S152,152,Lemper,Lemper,snack,snack,4100,4100,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S153,153,"Semar Mendem","Semar Mendem",snack,snack,3800,3800,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S154,154,"Ketan Goreng","Ketan Goreng",snack,snack,3700,3700,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S155,155,"Nagasari Bandung","Nagasari Bandung",snack,snack,3600,3600,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S156,156,Muffin,Muffin,snack,snack,4000,4000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S157,157,"Cake Pyramid Gulung","Cake Pyramid Gulung",snack,snack,4600,4600,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S158,158,"Roti 3 Rasa","Roti 3 Rasa",snack,snack,3800,3800,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S159,159,"Sus Gulung Rogut","Sus Gulung Rogut",snack,snack,3500,3500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S160,160,"Pudding Buah","Pudding Buah",snack,snack,3600,3600,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S161,161,"Cake Pyramid","Cake Pyramid",snack,snack,4600,4600,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S162,162,"Rainbow Cake Gulung","Rainbow Cake Gulung",snack,snack,3800,3800,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S163,163,"Roti 5 Rasa","Roti 5 Rasa",snack,snack,23000,23000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S164,164,"Cheese Stick","Cheese Stick",snack,snack,2000,2000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S165,165,"Keripik Tempe","Keripik Tempe",snack,snack,2000,2000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S166,166,"Stik Bawang","Stik Bawang",snack,snack,2000,2000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S167,167,Gado-Gado,Gado-Gado,snack,snack,2000,2000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+S168,168,Tortila,Tortila,snack,snack,2000,2000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+B01,169,"20 x 20 x 9 cm","20 x 20 x 9 cm",,paket_lengkap,3000,3000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+B02,170,"18 x 18 x 7 cm","18 x 18 x 7 cm",,paket_lengkap,2000,2000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+B03,171,"15 x 15 x 7 cm","15 x 15 x 7 cm",,paket_lengkap,1800,1800,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+B04,172,"14 x 10 x 7 cm","14 x 10 x 7 cm [B04]",,paket_lengkap,1300,1300,BELUM_TERVALIDASI,KATALOG_DAN_ESTIMASI
+B05,173,"16 x 12 x 7 cm","16 x 12 x 7 cm",,paket_lengkap,1500,1500,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+B06,174,"25 x 15 x 6 cm","25 x 15 x 6 cm",,paket_lengkap,3000,3000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+B07,175,"14 x 10 x 7 cm","14 x 10 x 7 cm [B07]",,paket_lengkap,1000,1000,BELUM_TERVALIDASI,KATALOG_DAN_ESTIMASI
+P001,176,"Hantaran Roti Pisang - kecil","Hantaran Roti Pisang - kecil",,paket_lengkap,70000,70000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+P002,177,"Hantaran Roti Pisang - besar","Hantaran Roti Pisang - besar",,paket_lengkap,80000,80000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+P003,178,"Hantaran Pastry Kacang Segitiga","Hantaran Pastry Kacang Segitiga",,paket_lengkap,115000,115000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+P004,179,"Hantaran Pastry Pisang","Hantaran Pastry Pisang",,paket_lengkap,135000,135000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+P005,180,"Hantaran Cake Keju","Hantaran Cake Keju",,paket_lengkap,80000,80000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+P006,181,"Hantaran Brownies","Hantaran Brownies",,paket_lengkap,80000,80000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+P007,182,"Hantaran Bakpao Mini","Hantaran Bakpao Mini",,paket_lengkap,65000,65000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+P008,183,"Hantaran Bolu Gulung","Hantaran Bolu Gulung",,paket_lengkap,115000,115000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+P009,184,"Nampan Transit","Nampan Transit",,paket_lengkap,80000,100000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+P010,185,"Nasi Box Ayam Bakar","Nasi Box Ayam Bakar",nasi_box,lauk_utama,27000,27000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+P011,186,"Nasi Box Rames","Nasi Box Rames",nasi_box,lauk_utama,25000,25000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+P012,187,"Nasi Box Ayam Kremes","Nasi Box Ayam Kremes",nasi_box,lauk_utama,27000,27000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+P013,188,"Nasi Box Rendang","Nasi Box Rendang",nasi_box,lauk_utama,27000,27000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+P014,189,"Nasi Box Ikan Bakar","Nasi Box Ikan Bakar",nasi_box,lauk_utama,25000,25000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+P015,190,"Nasi Box Ikan Pepes","Nasi Box Ikan Pepes",nasi_box,lauk_utama,25000,25000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+P016,191,"Nasi Box Ikan Goreng","Nasi Box Ikan Goreng",nasi_box,lauk_utama,25000,25000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+P017,192,"Nasi Box Udang Tempura","Nasi Box Udang Tempura",nasi_box,lauk_utama,25000,25000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+P018,193,"Nasi Box Bandeng Presto","Nasi Box Bandeng Presto",nasi_box,lauk_utama,25000,25000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+P019,194,"Nasi Box Ayam Katsu","Nasi Box Ayam Katsu",nasi_box,lauk_utama,25000,25000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+P020,195,"Nasi Liwet Solo","Nasi Liwet Solo",nasi_box,paket_lengkap,25000,25000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+P021,196,"Nasi Kuning","Nasi Kuning",nasi_box,karbohidrat,25000,25000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+P022,197,"Nasi Uduk","Nasi Uduk",nasi_box,karbohidrat,25000,25000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+P023,198,"Nasi Uraban","Nasi Uraban",nasi_box,paket_lengkap,25000,25000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+P024,199,"Berkat Rames","Berkat Rames",,paket_lengkap,49000,49000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+P025,200,"Berkat Ayam Bakar","Berkat Ayam Bakar",,lauk_utama,49000,49000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+P026,201,"Berkat Rames Ayam Bakar","Berkat Rames Ayam Bakar",,lauk_utama,51000,51000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+P027,202,"Paket Mapati / Mitoni","Paket Mapati / Mitoni",,paket_lengkap,52000,52000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+P028,203,"Tumpeng Nasi Kuning","Tumpeng Nasi Kuning",,karbohidrat,300000,300000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+P029,204,"Tumpeng Nasi Putih","Tumpeng Nasi Putih",,paket_lengkap,300000,300000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+P030,205,"Dekem Ayam Jago","Dekem Ayam Jago",,lauk_utama,150000,170000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+P031,206,"Dekem Ayam Betina","Dekem Ayam Betina",,lauk_utama,110000,125000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+P032,207,"Paket Tumpeng Nasi Kuning","Paket Tumpeng Nasi Kuning",,karbohidrat,450000,450000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+P033,208,"Paket Tumpeng Nasi Putih","Paket Tumpeng Nasi Putih",,paket_lengkap,450000,450000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+P034,209,"Paket Berkat Aqiqah","Paket Berkat Aqiqah",,paket_lengkap,40000,40000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+A01,210,"Kambing Jantan","Kambing Jantan",,paket_lengkap,3000000,3500000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+A02,211,"Kambing Betina","Kambing Betina",,paket_lengkap,2500000,3000000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+A03,212,"Biaya Masak","Biaya Masak",,paket_lengkap,175000,175000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI
+A04,213,"Biaya Sembelih & Bedeki","Biaya Sembelih & Bedeki",,paket_lengkap,160000,160000,TERPETAKAN_V4,KATALOG_DAN_ESTIMASI

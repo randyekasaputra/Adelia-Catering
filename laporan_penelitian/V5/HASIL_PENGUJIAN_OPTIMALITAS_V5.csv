@@ -1,0 +1,35 @@
+"Scenario ID","Jenis Paket","Jumlah Kandidat","Jumlah Kategori",Anggaran,"Total Harga DP","Utilitas DP","Utilitas BF","Gap (%)","DP Time (ms)","BF Time (ms)","Validitas Anggaran","Validitas Kategori",Status
+OPT-01,"Snack Box Subset (Opsional + Kemasan)",14,5,0,0,0,0,0.0000,0.005,0.001,VALID,VALID,"PASS (Infeasible Match)"
+OPT-02,"Snack Box Subset (Opsional + Kemasan)",14,5,2000,0,0,0,0.0000,0.018,0.512,VALID,VALID,"PASS (Infeasible Match)"
+OPT-03,"Snack Box Subset (Opsional + Kemasan)",14,5,3500,3500,27.24,27.24,0.0000,0.035,0.405,VALID,VALID,PASS
+OPT-04,"Snack Box Subset (Opsional + Kemasan)",14,5,5000,3500,27.24,27.24,0.0000,0.022,0.39,VALID,VALID,PASS
+OPT-05,"Snack Box Subset (Opsional + Kemasan)",14,5,8000,8000,50.55,50.55,0.0000,0.035,0.396,VALID,VALID,PASS
+OPT-06,"Snack Box Subset (Opsional + Kemasan)",14,5,10000,8100,51.6,51.6,0.0000,0.068,0.445,VALID,VALID,PASS
+OPT-07,"Snack Box Subset (Opsional + Kemasan)",14,5,12000,11800,71.13,71.13,0.0000,0.076,0.415,VALID,VALID,PASS
+OPT-08,"Snack Box Subset (Opsional + Kemasan)",14,5,15000,15000,81.69,81.69,0.0000,0.104,0.419,VALID,VALID,PASS
+OPT-09,"Snack Box Subset (Opsional + Kemasan)",14,5,18000,15300,90.56,90.56,0.0000,0.141,0.436,VALID,VALID,PASS
+OPT-10,"Snack Box Subset (Opsional + Kemasan)",14,5,25000,15300,90.56,90.56,0.0000,0.147,0.441,VALID,VALID,PASS
+OPT-11,"Snack Box Subset (Roti Wajib)",14,5,3000,0,0,0,0.0000,0.002,0.31,VALID,VALID,"PASS (Infeasible Match)"
+OPT-12,"Snack Box Subset (Roti Wajib)",14,5,5000,3500,27.24,27.24,0.0000,0.01,0.421,VALID,VALID,PASS
+OPT-13,"Snack Box Subset (Roti Wajib)",14,5,8500,8100,51.6,51.6,0.0000,0.026,0.321,VALID,VALID,PASS
+OPT-14,"Snack Box Subset (Roti Wajib)",14,5,12000,11800,71.13,71.13,0.0000,0.05,0.335,VALID,VALID,PASS
+OPT-15,"Snack Box Subset (Roti Wajib)",14,5,16000,15300,90.56,90.56,0.0000,0.148,0.353,VALID,VALID,PASS
+OPT-16,"Snack Box Subset (Roti Wajib)",14,5,20000,15300,90.56,90.56,0.0000,0.117,0.339,VALID,VALID,PASS
+OPT-17,"Fixture Skip Opsional Saat Budget Cukup",3,2,5000,5000,10,10,0.0000,0.008,0.004,VALID,VALID,PASS
+OPT-18,"Subset Dengan Kategori Kosong",14,6,12000,11800,71.13,71.13,0.0000,0.076,0.447,VALID,VALID,PASS
+OPT-19,"Tie-Breaking Utilitas Sama",2,1,5000,3000,50,50,0.0000,0.005,0.002,VALID,VALID,PASS
+OPT-20,"Hanya Kemasan Layak (Harus Ditolak)",8,2,1500,0,0,0,0.0000,0.005,0.006,VALID,VALID,"PASS (Infeasible Match)"
+OPT-21,"Utilitas Nol (Makanan Valid)",1,1,5000,3000,0,0,0.0000,0.003,0.001,VALID,VALID,PASS
+OPT-22,"Determinisme Run #1 (Subset B=12000)",14,5,12000,11800,71.13,71.13,0.0000,0.074,0.705,VALID,VALID,PASS
+OPT-23,"Determinisme Run #2 (Subset B=12000)",14,5,12000,11800,71.13,71.13,0.0000,0.154,0.751,VALID,VALID,PASS
+OPT-24,"Subset Bobot (1/0)",14,5,12000,11700,53.78,53.78,0.0000,0.126,0.62,VALID,VALID,PASS
+OPT-25,"Subset Bobot (0.5/0.5)",14,5,12000,11600,73.66,73.66,0.0000,0.107,0.599,VALID,VALID,PASS
+OPT-26,"Subset Bobot (0/1)",14,5,12000,11800,110,110,0.0000,0.105,0.582,VALID,VALID,PASS
+OPT-27,"Full Snack Box V4 (163 Valid + 7 Kemasan)",170,10,3000,2000,10.65,"N/A (Full Scale)",N/A,0.051,N/A,VALID,VALID,"PASS (Scalability)"
+OPT-28,"Full Snack Box V4 (163 Valid + 7 Kemasan)",170,10,10000,9400,115.46,"N/A (Full Scale)",N/A,1.635,N/A,VALID,VALID,"PASS (Scalability)"
+OPT-29,"Full Snack Box V4 (163 Valid + 7 Kemasan)",170,10,15000,15000,160.01,"N/A (Full Scale)",N/A,4.322,N/A,VALID,VALID,"PASS (Scalability)"
+OPT-30,"Full Snack Box V4 (163 Valid + 7 Kemasan)",170,10,20000,19900,192.44,"N/A (Full Scale)",N/A,5.371,N/A,VALID,VALID,"PASS (Scalability)"
+OPT-31,"Full Snack Box V4 (163 Valid + 7 Kemasan)",170,10,30000,30000,257.9,"N/A (Full Scale)",N/A,8.47,N/A,VALID,VALID,"PASS (Scalability)"
+OPT-32,"Full Snack Box V4 (163 Valid + 7 Kemasan)",170,10,50000,43400,296.4,"N/A (Full Scale)",N/A,13.602,N/A,VALID,VALID,"PASS (Scalability)"
+OPT-33,"Nasi Box V4 (14 Paket Utuh B=25000)",14,1,25000,25000,79.53,79.53,0.0000,0.018,0.01,VALID,VALID,PASS
+OPT-34,"Nasi Box V4 (14 Paket Utuh B=35000)",14,1,35000,25000,79.53,79.53,0.0000,0.01,0.005,VALID,VALID,PASS

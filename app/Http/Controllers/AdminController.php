@@ -9,40 +9,58 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use App\Models\Menu;
+use App\Models\MenuCategory;
+use App\Models\MenuPriceHistory;
+use App\Models\MenuHppHistory;
 use App\Models\Order;
 use App\Models\BookingSetting;
 use App\Models\BlockedDate;
 use App\Models\CateringPackage;
+use App\Models\HistoricalImportBatch;
 use App\Models\HistoricalSale;
 use App\Models\MenuWeight;
+use App\Models\SnackOptimizerConfig;
 use App\Models\VisitorLog;
+use App\Models\WsmCalculationResult;
+use App\Models\WsmWeightConfiguration;
+use App\Services\HistoricalImportService;
 use App\Services\PackageOptimizerService;
 use App\Services\PopularityCalculatorService;
 
 class AdminController extends Controller
 {
     public function showLogin() {
+        if (Auth::check()) {
+            return redirect('/admin/dashboard');
+        }
         return view('admin.login');
     }
 
     public function login(Request $request) {
-        $credentials = $request->validate([
-            'email'    => 'required|email',
-            'password' => 'required',
+        $data = $request->validate([
+            'username' => 'required|string|max:100',
+            'password' => 'required|string|max:255',
         ]);
 
-        $throttleKey = Str::transliterate(Str::lower($credentials['email']) . '|' . $request->ip());
+        $loginInput = trim($data['username']);
+        $loginField = filter_var($loginInput, FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
+        $credentials = [
+            $loginField => $loginInput,
+            'password'  => $data['password'],
+        ];
+
+        $throttleKey = Str::transliterate(Str::lower($loginInput) . '|' . $request->ip());
         $ipKey = 'admin-login-ip|' . $request->ip();
 
         // Proteksi Brute Force: Maksimal 5 percobaan gagal per 60 detik
         if (RateLimiter::tooManyAttempts($throttleKey, 5) || RateLimiter::tooManyAttempts($ipKey, 10)) {
             $seconds = max(RateLimiter::availableIn($throttleKey), RateLimiter::availableIn($ipKey));
             return back()
-                ->withErrors(['email' => "Terlalu banyak percobaan login gagal. Akses dikunci sementara selama {$seconds} detik."])
-                ->onlyInput('email');
+                ->withErrors(['username' => "Terlalu banyak percobaan login gagal. Akses dikunci sementara selama {$seconds} detik."])
+                ->onlyInput('username');
         }
 
-        if (Auth::attempt($credentials, $request->remember)) {
+        if (Auth::attempt($credentials, $request->boolean('remember'))) {
             RateLimiter::clear($throttleKey);
             RateLimiter::clear($ipKey);
             $request->session()->regenerate();
@@ -54,12 +72,12 @@ class AdminController extends Controller
         $remaining = RateLimiter::remaining($throttleKey, 5);
 
         $errorMsg = $remaining > 0
-            ? "Email atau password tidak sesuai. Sisa percobaan sebelum terkunci: {$remaining}x."
-            : "Email atau password tidak sesuai. Percobaan habis, silakan tunggu 60 detik.";
+            ? "Username atau password tidak sesuai. Sisa percobaan sebelum terkunci: {$remaining}x."
+            : "Username atau password tidak sesuai. Percobaan habis, silakan tunggu 60 detik.";
 
         return back()
-            ->withErrors(['email' => $errorMsg])
-            ->onlyInput('email');
+            ->withErrors(['username' => $errorMsg])
+            ->onlyInput('username');
     }
 
     public function logout(Request $request) {
@@ -364,46 +382,72 @@ class AdminController extends Controller
     }
 
     public function createMenu() {
-        return view('admin.menus.create');
+        $parentCategories = Schema::hasTable('menu_categories')
+            ? MenuCategory::with(['children' => fn($q) => $q->where('is_active', true)])->whereNull('parent_id')->where('is_active', true)->orderBy('sort_order')->get()
+            : collect();
+        return view('admin.menus.create', compact('parentCategories'));
     }
 
     public function storeMenu(Request $request) {
         $request->validate([
-            'name'           => 'required|string',
-            'description'    => 'required|string',
-            'price'          => 'required|numeric|min:0',
-            'hpp'            => 'nullable|numeric|min:0',
-            'image'          => 'required|image|mimes:jpeg,png,webp|max:2048',
-            'tag'            => 'nullable|string',
-            'category'       => 'required|string',
-            'component_type' => 'nullable|string',
-            'calories'       => 'nullable|numeric',
+            'name'             => 'required|string',
+            'description'      => 'required|string',
+            'price'            => 'required|numeric|min:0',
+            'hpp'              => 'nullable|numeric|min:0',
+            'image'            => 'required|image|mimes:jpeg,png,webp|max:2048',
+            'tag'              => 'nullable|string',
+            'category'         => 'required|string',
+            'menu_category_id' => 'nullable|integer|exists:menu_categories,id',
+            'component_type'   => 'nullable|string',
+            'calories'         => 'nullable|numeric',
         ]);
 
         // Simpan gambar ke storage/app/public/menus
         $imagePath = $request->file('image')->store('menus', 'public');
 
         $price = (int) $request->price;
-        $hpp = $request->filled('hpp') ? (int) $request->hpp : (int) (round(($price * 0.68) / 100) * 100);
+        $hpp = $request->filled('hpp') ? (int) $request->hpp : null;
 
         $menuData = [
             'name'           => $request->name,
             'description'    => $request->description,
             'price'          => $price,
             'image'          => Storage::url($imagePath),
-            'tag'            => $request->tag,
-            'category'       => $request->category,
-            'component_type' => $request->component_type ?: ($request->category === 'snack' ? 'snack' : 'lauk_utama'),
-            'calories'       => $request->calories ?: 150,
+            'tag'              => $request->tag,
+            'category'         => $request->category,
+            'menu_category_id' => $request->filled('menu_category_id') ? (int) $request->menu_category_id : null,
+            'component_type'   => $request->component_type ?: ($request->category === 'snack' ? 'snack' : 'lauk_utama'),
+            'calories'         => $request->calories ?: 150,
         ];
 
-        if (\Illuminate\Support\Facades\Schema::hasColumn('menus', 'hpp')) {
+        if (Schema::hasColumn('menus', 'hpp')) {
             $menuData['hpp'] = $hpp;
         }
 
-        Menu::create($menuData);
+        $menu = Menu::create($menuData);
 
-        return redirect('/admin/menus')->with('success', 'Menu berhasil ditambahkan beserta perhitungan HPP!');
+        if (Schema::hasTable('menu_price_histories')) {
+            MenuPriceHistory::create([
+                'menu_id'        => $menu->id,
+                'price'          => $price,
+                'effective_from' => now()->toDateString(),
+                'notes'          => 'Harga awal menu',
+                'created_by'     => Auth::id(),
+            ]);
+        }
+
+        if ($hpp !== null && Schema::hasTable('menu_hpp_histories')) {
+            MenuHppHistory::create([
+                'menu_id'        => $menu->id,
+                'total_hpp'      => $hpp,
+                'effective_from' => now()->toDateString(),
+                'is_actual'      => true,
+                'notes'          => 'HPP awal menu',
+                'created_by'     => Auth::id(),
+            ]);
+        }
+
+        return redirect('/admin/menus')->with('success', 'Menu berhasil ditambahkan!');
     }
 
     public function destroyMenu($id) {
@@ -421,40 +465,45 @@ class AdminController extends Controller
 
     public function editMenu($id) {
         $menu = Menu::findOrFail($id);
-        return view('admin.menus.edit', compact('menu'));
+        $parentCategories = Schema::hasTable('menu_categories')
+            ? MenuCategory::with(['children' => fn($q) => $q->where('is_active', true)])->whereNull('parent_id')->where('is_active', true)->orderBy('sort_order')->get()
+            : collect();
+        return view('admin.menus.edit', compact('menu', 'parentCategories'));
     }
 
     public function updateMenu(Request $request, $id) {
         $menu = Menu::findOrFail($id);
 
         $rules = [
-            'name'           => 'required|string',
-            'description'    => 'required|string',
-            'price'          => 'required|numeric|min:0',
-            'hpp'            => 'nullable|numeric|min:0',
-            'image'          => 'nullable|image|mimes:jpeg,png,webp|max:2048',
-            'tag'            => 'nullable|string',
-            'category'       => 'required|string',
-            'component_type' => 'nullable|string',
-            'calories'       => 'nullable|numeric',
+            'name'             => 'required|string',
+            'description'      => 'required|string',
+            'price'            => 'required|numeric|min:0',
+            'hpp'              => 'nullable|numeric|min:0',
+            'image'            => 'nullable|image|mimes:jpeg,png,webp|max:2048',
+            'tag'              => 'nullable|string',
+            'category'         => 'required|string',
+            'menu_category_id' => 'nullable|integer|exists:menu_categories,id',
+            'component_type'   => 'nullable|string',
+            'calories'         => 'nullable|numeric',
         ];
 
         $request->validate($rules);
 
         $price = (int) $request->price;
-        $hpp = $request->filled('hpp') ? (int) $request->hpp : ($menu->hpp ?: (int) (round(($price * 0.68) / 100) * 100));
+        $hpp = $request->filled('hpp') ? (int) $request->hpp : $menu->hpp;
 
         $data = [
             'name'           => $request->name,
             'description'    => $request->description,
             'price'          => $price,
-            'tag'            => $request->tag,
-            'category'       => $request->category,
-            'component_type' => $request->component_type ?: $menu->component_type,
-            'calories'       => $request->calories !== null ? $request->calories : $menu->calories,
+            'tag'              => $request->tag,
+            'category'         => $request->category,
+            'menu_category_id' => $request->filled('menu_category_id') ? (int) $request->menu_category_id : null,
+            'component_type'   => $request->component_type ?: $menu->component_type,
+            'calories'         => $request->calories !== null ? $request->calories : $menu->calories,
         ];
 
-        if (\Illuminate\Support\Facades\Schema::hasColumn('menus', 'hpp')) {
+        if (Schema::hasColumn('menus', 'hpp')) {
             $data['hpp'] = $hpp;
         }
 
@@ -470,7 +519,33 @@ class AdminController extends Controller
             $data['image'] = Storage::url($imagePath);
         }
 
+        $oldPrice = (int) $menu->price;
+        $oldHpp   = $menu->hpp;
         $menu->update($data);
+
+        if ($oldPrice !== $price && Schema::hasTable('menu_price_histories')) {
+            MenuPriceHistory::where('menu_id', $menu->id)->whereNull('effective_to')->update(['effective_to' => now()->toDateString()]);
+            MenuPriceHistory::create([
+                'menu_id'        => $menu->id,
+                'price'          => $price,
+                'effective_from' => now()->toDateString(),
+                'notes'          => 'Pembaruan harga jual',
+                'created_by'     => Auth::id(),
+            ]);
+        }
+
+        if ($hpp !== null && $oldHpp !== $hpp && Schema::hasTable('menu_hpp_histories')) {
+            MenuHppHistory::where('menu_id', $menu->id)->whereNull('effective_to')->update(['effective_to' => now()->toDateString()]);
+            MenuHppHistory::create([
+                'menu_id'        => $menu->id,
+                'total_hpp'      => $hpp,
+                'effective_from' => now()->toDateString(),
+                'is_actual'      => true,
+                'notes'          => 'Pembaruan HPP aktual',
+                'created_by'     => Auth::id(),
+            ]);
+        }
+
         return redirect('/admin/menus')->with('success', 'Menu berhasil diperbarui!');
     }
 
@@ -1089,29 +1164,160 @@ class AdminController extends Controller
     }
 
     /**
-     * Hitung ulang skor popularitas, keuntungan HPP, dan nilai utilitas Weighted Sum
+     * Hitung ulang skor popularitas, keuntungan HPP, dan nilai utilitas Weighted Sum Model (WSM)
      */
     public function recalculateWeights(Request $request, PopularityCalculatorService $calculator)
     {
-        $wPopularity = (float) $request->input('w_popularity', 0.55);
-        $wProfit = (float) $request->input('w_profit', 0.45);
-        $result = $calculator->calculateAll($wPopularity, $wProfit);
-        if ($result['success']) {
-            return back()->with('success', $result['message']);
+        $request->validate([
+            'w_popularity'   => 'nullable|numeric|min:0|max:1',
+            'w_profit'       => 'nullable|numeric|min:0|max:1',
+            'alpha_volume'   => 'nullable|numeric|min:0|max:1',
+            'beta_frequency' => 'nullable|numeric|min:0|max:1',
+        ]);
+
+        $wPopularity   = (float) $request->input('w_popularity', 0.55);
+        $wProfit       = (float) $request->input('w_profit', 0.45);
+        $alphaVolume   = (float) $request->input('alpha_volume', 0.60);
+        $betaFrequency = (float) $request->input('beta_frequency', 0.40);
+
+        try {
+            $result = $calculator->calculateAll($wPopularity, $wProfit, $alphaVolume, $betaFrequency);
+            if ($result['success']) {
+                return back()->with('success', $result['message']);
+            }
+            return back()->with('error', $result['message']);
+        } catch (\InvalidArgumentException $e) {
+            return back()->with('error', $e->getMessage());
         }
-        return back()->with('error', $result['message']);
     }
 
     /**
-     * Kosongkan tabel data penjualan historis
+     * Tahap 1-2 Import Bertahap: Upload CSV & Preview
      */
-    public function truncateHistoricalSales()
+    public function stageHistoricalImport(Request $request, HistoricalImportService $importer)
     {
-        HistoricalSale::truncate();
-        MenuWeight::truncate();
-        Menu::query()->update(['popularity_score' => 50.0]);
+        $request->validate([
+            'csv_file' => 'required|file|mimes:csv,txt|max:15360',
+            'mode'     => 'required|in:append,replace',
+        ]);
 
-        return back()->with('success', 'Seluruh data penjualan historis dan cache bobot berhasil dikosongkan.');
+        $batch = $importer->stageUpload($request->file('csv_file'), $request->mode, Auth::id());
+        $preview = $importer->previewBatch($batch, 15);
+
+        return response()->json([
+            'success' => true,
+            'batch'   => $batch,
+            'preview' => $preview,
+        ]);
+    }
+
+    /**
+     * Tahap 3-5 Import Bertahap: Pemetaan Kolom, Validasi, & Deteksi Duplikasi
+     */
+    public function validateHistoricalImport(Request $request, $batchId, HistoricalImportService $importer)
+    {
+        $batch = HistoricalImportBatch::findOrFail($batchId);
+        $mapping = $request->input('mapping', $batch->column_mapping ?? []);
+
+        $result = $importer->validateBatch($batch, $mapping);
+        return response()->json(array_merge(['success' => true], $result));
+    }
+
+    /**
+     * Tahap 6-8 Import Bertahap: Konfirmasi & Simpan Transaksi
+     */
+    public function commitHistoricalImport(Request $request, $batchId, HistoricalImportService $importer, PopularityCalculatorService $calculator)
+    {
+        $batch = HistoricalImportBatch::findOrFail($batchId);
+        $confirmReplace = $request->boolean('confirm_replace', false);
+
+        $result = $importer->commitBatch($batch, $confirmReplace);
+        if ($request->boolean('recalculate', true)) {
+            $calculator->calculateAll();
+        }
+
+        return response()->json($result);
+    }
+
+    /**
+     * Rollback batch import tertentu
+     */
+    public function rollbackHistoricalImport($batchId, HistoricalImportService $importer)
+    {
+        $batch = HistoricalImportBatch::findOrFail($batchId);
+        $res = $importer->rollbackBatch($batch);
+        return back()->with('success', "Batch {$batch->batch_code} berhasil di-rollback ({$res['deleted_details']} baris detail dihapus).");
+    }
+
+    /**
+     * Manajemen Kategori Katalog Menu (Parent-Child)
+     */
+    public function categoriesIndex()
+    {
+        $categories = MenuCategory::with('parent', 'children')->orderBy('parent_id')->orderBy('sort_order')->get();
+        $parents = MenuCategory::whereNull('parent_id')->orderBy('sort_order')->get();
+        return view('admin.categories.index', compact('categories', 'parents'));
+    }
+
+    public function storeCategory(Request $request)
+    {
+        $request->validate([
+            'name'         => 'required|string|max:120',
+            'parent_id'    => 'nullable|integer|exists:menu_categories,id',
+            'service_type' => 'nullable|in:makanan_utama,snack',
+            'sort_order'   => 'nullable|integer|min:0',
+        ]);
+
+        MenuCategory::create([
+            'name'         => $request->name,
+            'slug'         => Str::slug($request->name) . '-' . Str::lower(Str::random(4)),
+            'parent_id'    => $request->parent_id,
+            'service_type' => $request->service_type,
+            'sort_order'   => (int) $request->input('sort_order', 0),
+            'is_active'    => true,
+        ]);
+
+        return back()->with('success', 'Kategori menu berhasil ditambahkan.');
+    }
+
+    public function toggleCategory($id)
+    {
+        $cat = MenuCategory::findOrFail($id);
+        $cat->update(['is_active' => !$cat->is_active]);
+        return back()->with('success', "Status kategori '{$cat->name}' berhasil diperbarui.");
+    }
+
+    /**
+     * Pengaturan Smart Snack Optimizer (Tanpa Angka Hardcode)
+     */
+    public function snackConfigIndex()
+    {
+        $config = SnackOptimizerConfig::where('is_active', true)->latest('id')->first();
+        return view('admin.snack_config.index', compact('config'));
+    }
+
+    public function saveSnackConfig(Request $request)
+    {
+        $request->validate([
+            'name'             => 'required|string|max:120',
+            'min_total_pcs'    => 'nullable|integer|min:1|max:500',
+            'max_total_pcs'    => 'nullable|integer|min:1|max:500',
+            'max_qty_per_item' => 'nullable|integer|min:1|max:500',
+            'min_unique_items' => 'nullable|integer|min:1|max:100',
+        ]);
+
+        SnackOptimizerConfig::where('is_active', true)->update(['is_active' => false]);
+        SnackOptimizerConfig::create([
+            'name'             => $request->name,
+            'min_total_pcs'    => $request->filled('min_total_pcs') ? (int) $request->min_total_pcs : null,
+            'max_total_pcs'    => $request->filled('max_total_pcs') ? (int) $request->max_total_pcs : null,
+            'max_qty_per_item' => $request->filled('max_qty_per_item') ? (int) $request->max_qty_per_item : null,
+            'min_unique_items' => $request->filled('min_unique_items') ? (int) $request->min_unique_items : null,
+            'is_active'        => true,
+            'updated_by'       => Auth::id(),
+        ]);
+
+        return back()->with('success', 'Konfigurasi Smart Snack Optimizer berhasil disimpan.');
     }
 
     /**

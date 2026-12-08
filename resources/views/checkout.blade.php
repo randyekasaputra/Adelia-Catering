@@ -7,48 +7,50 @@
 @endsection
 
 @section('content')
-<section class="py-8 sm:py-12 bg-white relative overflow-hidden min-h-screen">
-    <div class="absolute top-0 right-0 w-[400px] sm:w-[600px] h-[400px] sm:h-[600px] bg-secondary rounded-full mix-blend-multiply filter blur-3xl opacity-40 z-0 transform translate-x-1/3 -translate-y-1/3 pointer-events-none"></div>
-
-    <div class="container mx-auto px-4 sm:px-6 md:px-8 max-w-7xl relative z-10">
-        <div class="mb-6 sm:mb-10 text-center md:text-left px-2">
-            <h1 class="text-2xl sm:text-3xl md:text-4xl font-serif font-bold text-dark">Selesaikan Pesanan Anda</h1>
-            <p class="text-gray-500 mt-2 text-sm sm:text-base">Pastikan keranjang terisi dan lengkapi data pengambilan/pengiriman.</p>
+<section class="py-8 sm:py-14 bg-[#fafaf9] min-h-screen">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
+        <div class="mb-6 sm:mb-10 text-center lg:text-left">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-primary block mb-1.5">Checkout &amp; Pembayaran</span>
+            <h1 class="text-2xl sm:text-4xl font-serif font-bold text-slate-900 tracking-tight">Selesaikan Pesanan Anda</h1>
+            <p class="text-slate-500 mt-1.5 text-xs sm:text-base">Lengkapi data pemesan, pilih tanggal acara, dan atur skema pembayaran.</p>
         </div>
 
-        <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 sm:gap-10 items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
             
             <!-- KIRI: Form Pengiriman -->
-            <div class="xl:col-span-7 space-y-4 sm:space-y-6 lg:space-y-8">
-                <div class="bg-white rounded-xl sm:rounded-2xl lg:rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] p-4 sm:p-6 lg:p-8 xl:p-10 border border-gray-100">
-                    <div class="mb-4 sm:mb-6 lg:mb-8 border-b border-gray-100 pb-3 sm:pb-4 lg:pb-6 flex items-center gap-2 sm:gap-3 lg:gap-4">
-                        <span class="bg-primary/10 text-primary p-2 sm:p-2.5 lg:p-3 rounded-lg sm:rounded-xl lg:rounded-2xl text-xs sm:text-sm lg:text-base flex-shrink-0">
+            <div class="lg:col-span-7">
+                <div class="bg-white rounded-2xl sm:rounded-3xl shadow-[0_6px_28px_rgba(15,23,42,0.04)] p-5 sm:p-7 lg:p-8 border border-slate-200/70">
+                    <div class="mb-5 sm:mb-6 border-b border-slate-100 pb-4 flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-amber-50 text-primary flex items-center justify-center text-sm shrink-0 border border-amber-200/60">
                             <i class="fa-solid fa-clipboard-list"></i>
                         </span>
-                        <h2 class="text-base sm:text-lg lg:text-xl xl:text-2xl font-serif font-bold text-dark">Form Detail Pemesan</h2>
+                        <div>
+                            <h2 class="text-base sm:text-lg font-serif font-bold text-slate-900">Detail Pemesan &amp; Acara</h2>
+                            <p class="text-[11px] text-slate-400">Pastikan nomor WhatsApp aktif untuk konfirmasi pesanan.</p>
+                        </div>
                     </div>
                     
-                    <form id="checkout-form" class="space-y-3 sm:space-y-4 lg:space-y-6">
+                    <form id="checkout-form" class="space-y-4 sm:space-y-5">
                         <!-- Nama & WhatsApp -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 lg:gap-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-[11px] sm:text-xs lg:text-sm font-semibold text-gray-700 mb-1.5 sm:mb-2">
-                                    Nama Lengkap <span class="text-red-500">*</span>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                    Nama Lengkap <span class="text-rose-500">*</span>
                                 </label>
                                 <input type="text" id="customerName" required 
-                                    class="w-full px-3 sm:px-4 lg:px-5 py-2.5 sm:py-3 lg:py-4 rounded-lg sm:rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none text-xs sm:text-sm lg:text-base" 
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:ring-2 focus:ring-primary/15 focus:border-primary transition-all outline-none text-sm text-slate-900" 
                                     placeholder="Cth: Budi Santoso">
                             </div>
                             <div>
-                                <label class="block text-[11px] sm:text-xs lg:text-sm font-semibold text-gray-700 mb-1.5 sm:mb-2">
-                                    Nomor WhatsApp <span class="text-red-500">*</span>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                    Nomor WhatsApp <span class="text-rose-500">*</span>
                                 </label>
                                 <div class="relative">
-                                    <div class="absolute inset-y-0 left-0 pl-3 sm:pl-4 lg:pl-5 flex items-center pointer-events-none">
-                                        <span class="text-gray-400"><i class="fa-brands fa-whatsapp text-sm sm:text-base lg:text-lg"></i></span>
+                                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                                        <i class="fa-brands fa-whatsapp text-slate-400 text-sm"></i>
                                     </div>
                                     <input type="tel" id="customerWa" required 
-                                        class="w-full pl-9 sm:pl-10 lg:pl-12 pr-3 sm:pr-4 lg:pr-5 py-2.5 sm:py-3 lg:py-4 rounded-lg sm:rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none text-xs sm:text-sm lg:text-base" 
+                                        class="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:ring-2 focus:ring-primary/15 focus:border-primary transition-all outline-none text-sm text-slate-900 tabular-nums" 
                                         placeholder="081234567890">
                                 </div>
                             </div>
@@ -57,57 +59,57 @@
                         
                         <!-- ===== KALENDER BOOKING INTERAKTIF ===== -->
                         <div>
-                            <label class="block text-[11px] sm:text-xs lg:text-sm font-semibold text-gray-700 mb-1.5 sm:mb-2">
-                                Tanggal Acara <span class="text-red-500">*</span>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                Tanggal Acara <span class="text-rose-500">*</span>
                             </label>
                             <!-- Selected Date Display -->
-                            <div id="selected-date-display" class="hidden mb-3 bg-primary/5 border border-primary/20 rounded-xl px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between">
+                            <div id="selected-date-display" class="hidden mb-2.5 bg-amber-50/80 border border-amber-200 rounded-xl px-3.5 py-2.5 flex items-center justify-between">
                                 <div class="flex items-center gap-2">
                                     <i class="fa-solid fa-calendar-check text-primary text-sm"></i>
-                                    <span id="selected-date-text" class="font-bold text-primary text-xs sm:text-sm"></span>
+                                    <span id="selected-date-text" class="font-bold text-slate-900 text-xs sm:text-sm"></span>
                                 </div>
-                                <button type="button" onclick="clearSelectedDate()" class="text-gray-400 hover:text-red-500 transition text-xs">
+                                <button type="button" onclick="clearSelectedDate()" class="text-slate-400 hover:text-rose-500 transition text-xs">
                                     <i class="fa-solid fa-xmark"></i>
                                 </button>
                             </div>
                             <input type="hidden" id="pickupDate" required>
                             
                             <!-- Calendar Widget -->
-                            <div class="bg-gray-50 rounded-xl sm:rounded-2xl border border-gray-200 overflow-hidden">
+                            <div class="bg-slate-50/60 rounded-2xl border border-slate-200/80 overflow-hidden">
                                 <!-- Calendar Header -->
-                                <div class="flex items-center justify-between px-3 sm:px-4 py-2.5 sm:py-3 bg-white border-b border-gray-100">
-                                    <button type="button" onclick="calChangeMonth(-1)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gray-100 hover:bg-primary/10 text-gray-500 hover:text-primary flex items-center justify-center transition active:scale-90">
-                                        <i class="fa-solid fa-chevron-left text-[10px] sm:text-xs"></i>
+                                <div class="flex items-center justify-between px-4 py-2.5 bg-white border-b border-slate-100">
+                                    <button type="button" onclick="calChangeMonth(-1)" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-amber-50 text-slate-500 hover:text-primary flex items-center justify-center transition active:scale-90">
+                                        <i class="fa-solid fa-chevron-left text-xs"></i>
                                     </button>
-                                    <span id="cal-month-label" class="text-xs sm:text-sm font-bold text-gray-700"></span>
-                                    <button type="button" onclick="calChangeMonth(1)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gray-100 hover:bg-primary/10 text-gray-500 hover:text-primary flex items-center justify-center transition active:scale-90">
-                                        <i class="fa-solid fa-chevron-right text-[10px] sm:text-xs"></i>
+                                    <span id="cal-month-label" class="text-xs sm:text-sm font-bold text-slate-800"></span>
+                                    <button type="button" onclick="calChangeMonth(1)" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-amber-50 text-slate-500 hover:text-primary flex items-center justify-center transition active:scale-90">
+                                        <i class="fa-solid fa-chevron-right text-xs"></i>
                                     </button>
                                 </div>
                                 <!-- Day Headers -->
-                                <div class="grid grid-cols-7 gap-0.5 sm:gap-1 px-2 sm:px-3 pt-2 sm:pt-3">
-                                    <div class="text-center text-[8px] sm:text-[9px] font-bold text-red-400 py-1">Min</div>
-                                    <div class="text-center text-[8px] sm:text-[9px] font-bold text-gray-400 py-1">Sen</div>
-                                    <div class="text-center text-[8px] sm:text-[9px] font-bold text-gray-400 py-1">Sel</div>
-                                    <div class="text-center text-[8px] sm:text-[9px] font-bold text-gray-400 py-1">Rab</div>
-                                    <div class="text-center text-[8px] sm:text-[9px] font-bold text-gray-400 py-1">Kam</div>
-                                    <div class="text-center text-[8px] sm:text-[9px] font-bold text-gray-400 py-1">Jum</div>
-                                    <div class="text-center text-[8px] sm:text-[9px] font-bold text-gray-400 py-1">Sab</div>
+                                <div class="grid grid-cols-7 gap-1 px-3 pt-2.5">
+                                    <div class="text-center text-[10px] font-bold text-rose-400 py-1">Min</div>
+                                    <div class="text-center text-[10px] font-bold text-slate-400 py-1">Sen</div>
+                                    <div class="text-center text-[10px] font-bold text-slate-400 py-1">Sel</div>
+                                    <div class="text-center text-[10px] font-bold text-slate-400 py-1">Rab</div>
+                                    <div class="text-center text-[10px] font-bold text-slate-400 py-1">Kam</div>
+                                    <div class="text-center text-[10px] font-bold text-slate-400 py-1">Jum</div>
+                                    <div class="text-center text-[10px] font-bold text-slate-400 py-1">Sab</div>
                                 </div>
                                 <!-- Calendar Grid -->
-                                <div class="grid grid-cols-7 gap-0.5 sm:gap-1 p-2 sm:p-3" id="checkout-calendar-grid">
+                                <div class="grid grid-cols-7 gap-1 p-3" id="checkout-calendar-grid">
                                     <!-- JS fills this -->
                                 </div>
                                 <!-- Legenda Mini -->
-                                <div class="flex flex-wrap items-center gap-x-3 sm:gap-x-4 gap-y-1 px-3 sm:px-4 py-2 sm:py-2.5 bg-white border-t border-gray-100">
-                                    <span class="flex items-center gap-1 text-[8px] sm:text-[9px] text-gray-500"><span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded bg-emerald-400"></span>Tersedia</span>
-                                    <span class="flex items-center gap-1 text-[8px] sm:text-[9px] text-gray-500"><span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded bg-amber-400"></span>Hampir Penuh</span>
-                                    <span class="flex items-center gap-1 text-[8px] sm:text-[9px] text-gray-500"><span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded bg-red-400"></span>Penuh</span>
-                                    <span class="flex items-center gap-1 text-[8px] sm:text-[9px] text-gray-500"><span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded bg-gray-700"></span>Tidak Tersedia</span>
+                                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2.5 bg-white border-t border-slate-100">
+                                    <span class="flex items-center gap-1.5 text-[10px] text-slate-500"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>Tersedia</span>
+                                    <span class="flex items-center gap-1.5 text-[10px] text-slate-500"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Hampir Penuh</span>
+                                    <span class="flex items-center gap-1.5 text-[10px] text-slate-500"><span class="w-2 h-2 rounded-full bg-rose-400"></span>Penuh</span>
+                                    <span class="flex items-center gap-1.5 text-[10px] text-slate-500"><span class="w-2 h-2 rounded-full bg-slate-600"></span>Tidak Tersedia</span>
                                 </div>
                             </div>
                             <!-- Date Validation Message -->
-                            <p id="date-validation-msg" class="hidden text-red-500 text-[10px] sm:text-xs font-medium mt-2 flex items-center gap-1">
+                            <p id="date-validation-msg" class="hidden text-rose-500 text-xs font-medium mt-2 flex items-center gap-1">
                                 <i class="fa-solid fa-circle-exclamation"></i>
                                 <span id="date-validation-text"></span>
                             </p>
@@ -116,97 +118,96 @@
 
                         <!-- Jam Acara -->
                         <div>
-                            <label class="block text-[11px] sm:text-xs lg:text-sm font-semibold text-gray-700 mb-1.5 sm:mb-2">
-                                Jam Acara <span class="text-red-500">*</span>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                Jam Acara <span class="text-rose-500">*</span>
                             </label>
                             <input type="time" id="pickupTime" required 
-                                class="w-full px-3 sm:px-4 lg:px-5 py-2.5 sm:py-3 lg:py-4 rounded-lg sm:rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none text-gray-700 text-[11px] sm:text-xs lg:text-sm">
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:ring-2 focus:ring-primary/15 focus:border-primary transition-all outline-none text-slate-800 text-sm">
                         </div>
 
                         <!-- Alamat -->
                         <div>
-                            <label class="block text-[11px] sm:text-xs lg:text-sm font-semibold text-gray-700 mb-1.5 sm:mb-2">
-                                Alamat Pengiriman <span class="text-red-500">*</span>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                Alamat Pengiriman <span class="text-rose-500">*</span>
                             </label>
                             <textarea id="customerAddress" rows="3" required 
-                                class="w-full px-3 sm:px-4 lg:px-5 py-2.5 sm:py-3 lg:py-4 rounded-lg sm:rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none resize-none text-xs sm:text-sm lg:text-base" 
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:ring-2 focus:ring-primary/15 focus:border-primary transition-all outline-none resize-none text-sm text-slate-900" 
                                 placeholder="Isi alamat lengkap dengan RT/RW... (Tulis 'Ambil di tempat' bila tidak dikirim)"></textarea>
                         </div>
 
                         <!-- Catatan -->
                         <div>
-                            <label class="block text-[11px] sm:text-xs lg:text-sm font-semibold text-gray-700 mb-1.5 sm:mb-2">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">
                                 Catatan Tambahan (Opsional)
                             </label>
                             <textarea id="customerNotes" rows="2" 
-                                class="w-full px-3 sm:px-4 lg:px-5 py-2.5 sm:py-3 lg:py-4 rounded-lg sm:rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all outline-none resize-none text-xs sm:text-sm lg:text-base" 
-                                placeholder="Pesan untuk dapur..."></textarea>
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:ring-2 focus:ring-primary/15 focus:border-primary transition-all outline-none resize-none text-sm text-slate-900" 
+                                placeholder="Pesan khusus untuk dapur atau kurir..."></textarea>
                         </div>
                     </form>
                 </div>
             </div>
 
             <!-- KANAN: Ringkasan Keranjang -->
-            <div class="xl:col-span-5">
-                <div class="bg-gray-50 rounded-2xl sm:rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] p-5 sm:p-8 md:p-10 border border-gray-100 xl:sticky xl:top-24">
-                    <h3 class="text-lg sm:text-xl font-serif font-bold mb-4 sm:mb-6 flex items-center justify-between pb-3 sm:pb-4 border-b border-gray-200 flex-wrap gap-2">
-                        <span class="flex items-center gap-2 sm:gap-3">
-                            <i class="fa-solid fa-basket-shopping text-primary text-sm sm:text-base"></i> <span>Pesanan Saya</span>
-                        </span>
-                        <a href="{{ url('/menu') }}" class="text-xs sm:text-sm font-sans text-primary hover:text-accent underline decoration-primary/30 underline-offset-4">Kembali ke Menu</a>
-                    </h3>
+            <div class="lg:col-span-5">
+                <div class="bg-white rounded-2xl sm:rounded-3xl shadow-[0_6px_28px_rgba(15,23,42,0.04)] p-5 sm:p-7 border border-slate-200/70 lg:sticky lg:top-6">
+                    <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
+                        <h3 class="text-base sm:text-lg font-serif font-bold text-slate-900 flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center text-xs">
+                                <i class="fa-solid fa-basket-shopping"></i>
+                            </span>
+                            <span>Pesanan Saya</span>
+                        </h3>
+                        <a href="{{ url('/menu') }}" class="text-xs font-semibold text-primary hover:text-amber-700 transition">+ Tambah Menu</a>
+                    </div>
                     
-                    <div id="cart-items" class="space-y-3 sm:space-y-4 max-h-[250px] sm:max-h-[300px] overflow-y-auto pr-2 sm:pr-3 mb-4 sm:mb-6 custom-scrollbar"></div>
+                    <div id="cart-items" class="space-y-2.5 max-h-[280px] overflow-y-auto pr-1 mb-5 custom-scrollbar"></div>
 
-                    <div class="bg-white p-4 sm:p-5 rounded-xl sm:rounded-2xl mb-4 sm:mb-6 shadow-sm border border-gray-100">
-                        <div class="flex justify-between items-center">
-                            <span class="text-gray-600 font-medium text-sm sm:text-base">Total Pesanan</span>
-                            <span class="text-xl sm:text-2xl font-bold text-dark" id="display-total">Rp 0</span>
-                        </div>
+                    <div class="bg-slate-50/80 px-4 py-3.5 rounded-2xl mb-5 border border-slate-200/60 flex justify-between items-center">
+                        <span class="text-slate-500 font-medium text-xs sm:text-sm">Total Pesanan</span>
+                        <span class="text-lg sm:text-xl font-bold text-slate-900 tabular-nums" id="display-total">Rp 0</span>
                     </div>
 
-                    <!-- Kalkulator DP -->
-                    <div class="mb-6 sm:mb-8">
-                        <h4 class="font-semibold text-gray-800 mb-3 sm:mb-4 flex items-center gap-2 text-sm sm:text-base">
-                            <i class="fa-solid fa-wallet text-gray-400"></i> Pilihan Pembayaran
+                    <!-- Pilihan Skema Pembayaran -->
+                    <div class="mb-5">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">
+                            Skema Pembayaran
                         </h4>
-                        <div class="grid grid-cols-3 gap-2 sm:gap-3">
-                            <label class="cursor-pointer relative">
+                        <div class="grid grid-cols-3 gap-2">
+                            <label class="cursor-pointer">
                                 <input type="radio" name="dp_scheme" value="0.3" class="peer sr-only" onchange="calculateDP()" checked>
-                                <div class="rounded-lg sm:rounded-xl border border-gray-200 px-2 py-3 sm:py-4 text-center peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:ring-1 peer-checked:ring-primary transition-all bg-white hover:bg-gray-50">
-                                    <div class="font-bold text-gray-700 peer-checked:text-primary text-xs sm:text-sm md:text-base">DP 30%</div>
+                                <div class="rounded-xl border border-slate-200 px-2 py-2.5 text-center peer-checked:border-slate-900 peer-checked:bg-slate-900 peer-checked:text-white text-slate-700 transition-all bg-white hover:bg-slate-50">
+                                    <div class="font-bold text-xs sm:text-sm">DP 30%</div>
                                 </div>
                             </label>
-                            <label class="cursor-pointer relative">
+                            <label class="cursor-pointer">
                                 <input type="radio" name="dp_scheme" value="0.5" class="peer sr-only" onchange="calculateDP()">
-                                <div class="rounded-lg sm:rounded-xl border border-gray-200 px-2 py-3 sm:py-4 text-center peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:ring-1 peer-checked:ring-primary transition-all bg-white hover:bg-gray-50">
-                                    <div class="font-bold text-gray-700 peer-checked:text-primary text-xs sm:text-sm md:text-base">DP 50%</div>
+                                <div class="rounded-xl border border-slate-200 px-2 py-2.5 text-center peer-checked:border-slate-900 peer-checked:bg-slate-900 peer-checked:text-white text-slate-700 transition-all bg-white hover:bg-slate-50">
+                                    <div class="font-bold text-xs sm:text-sm">DP 50%</div>
                                 </div>
                             </label>
-                            <label class="cursor-pointer relative">
+                            <label class="cursor-pointer">
                                 <input type="radio" name="dp_scheme" value="1" class="peer sr-only" onchange="calculateDP()">
-                                <div class="rounded-lg sm:rounded-xl border border-gray-200 px-2 py-3 sm:py-4 text-center peer-checked:border-primary peer-checked:bg-primary/5 peer-checked:ring-1 peer-checked:ring-primary transition-all bg-white hover:bg-gray-50">
-                                    <div class="font-bold text-gray-700 peer-checked:text-primary text-xs sm:text-sm md:text-base">Lunas</div>
+                                <div class="rounded-xl border border-slate-200 px-2 py-2.5 text-center peer-checked:border-slate-900 peer-checked:bg-slate-900 peer-checked:text-white text-slate-700 transition-all bg-white hover:bg-slate-50">
+                                    <div class="font-bold text-xs sm:text-sm">Lunas</div>
                                 </div>
                             </label>
                         </div>
                     </div>
 
-                    <!-- Nominal DP -->
-                    <div class="bg-gradient-to-br from-primary to-amber-700 p-4 sm:p-6 rounded-xl sm:rounded-2xl mb-6 sm:mb-8 text-white relative overflow-hidden shadow-lg">
-                        <div class="absolute top-0 right-0 -mt-4 -mr-4 w-20 sm:w-24 h-20 sm:h-24 bg-white opacity-10 rounded-full blur-xl"></div>
-                        <div class="flex justify-between items-center relative z-10">
-                            <span class="font-medium text-white/90 text-sm sm:text-base">Nominal Transfer:</span>
-                            <span class="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight shadow-sm" id="display-dp">Rp 0</span>
-                        </div>
+                    <!-- Nominal Transfer -->
+                    <div class="bg-amber-50/80 border border-amber-200/80 px-4 py-3.5 rounded-2xl mb-5 flex justify-between items-center">
+                        <span class="font-semibold text-amber-900 text-xs sm:text-sm">Nominal Bayar Sekarang</span>
+                        <span class="text-xl sm:text-2xl font-bold text-primary tabular-nums" id="display-dp">Rp 0</span>
                     </div>
 
-                    <button onclick="processCheckout(this)" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 sm:py-4 px-5 sm:px-6 rounded-xl sm:rounded-2xl transition-all duration-300 transform active:scale-[0.98] shadow-[0_8px_20px_rgba(0,0,0,0.15)] flex items-center justify-center text-base sm:text-lg gap-2 sm:gap-3">
-                        <i class="fa-regular fa-credit-card text-xl sm:text-2xl"></i> <span id="btn-text">Bayar Sekarang</span>
+                    <button onclick="processCheckout(this)" class="w-full bg-primary hover:bg-amber-700 text-white font-bold py-3.5 px-6 rounded-full transition-all duration-200 active:scale-[0.99] shadow-[0_8px_20px_rgba(217,119,6,0.25)] flex items-center justify-center text-sm sm:text-base gap-2.5">
+                        <i class="fa-regular fa-credit-card"></i>
+                        <span id="btn-text">Bayar Sekarang</span>
                     </button>
                     
-                    <p class="text-center mt-3 sm:mt-4">
-                        <button onclick="clearCart()" class="text-gray-400 hover:text-red-500 underline text-xs transition-colors">Kosongkan Keranjang</button>
+                    <p class="text-center mt-3.5">
+                        <button onclick="clearCart()" class="text-slate-400 hover:text-rose-500 text-xs font-medium transition-colors">Kosongkan Keranjang</button>
                     </p>
                 </div>
             </div>
@@ -240,16 +241,16 @@
             cart.forEach(item => {
                 totalAmount += (item.price * item.qty);
                 const itemDiv = document.createElement('div');
-                itemDiv.className = 'flex justify-between items-center bg-white p-3 sm:p-4 rounded-lg sm:rounded-xl shadow-sm border border-gray-100';
+                itemDiv.className = 'flex justify-between items-center bg-slate-50/70 p-3 rounded-xl border border-slate-200/70 gap-3';
                 itemDiv.innerHTML = `
-                    <div class="flex-1 pr-2 sm:pr-3 min-w-0">
-                        <h5 class="font-semibold text-xs sm:text-sm text-dark line-clamp-1">${item.name}</h5>
-                        <div class="text-primary text-xs sm:text-sm font-bold mt-1">${formatIDR(item.price)}</div>
+                    <div class="flex-1 min-w-0">
+                        <h5 class="font-semibold text-xs sm:text-sm text-slate-900 line-clamp-1">${item.name}</h5>
+                        <div class="text-primary text-xs font-bold mt-0.5 tabular-nums">${formatIDR(item.price)}</div>
                     </div>
-                    <div class="flex items-center space-x-2 sm:space-x-3 bg-gray-50 rounded-lg p-1 sm:p-1.5 border border-gray-200 flex-shrink-0">
-                        <button onclick="updateQtyPage(${item.id}, -1)" class="w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center text-gray-500 hover:text-white hover:bg-red-500 rounded-md transition-colors"><i class="fa-solid fa-minus text-[10px] sm:text-xs"></i></button>
-                        <input type="number" min="1" value="${item.qty}" onchange="setQtyPage(${item.id}, this.value)" class="text-xs sm:text-sm font-bold w-10 sm:w-12 text-center text-dark bg-transparent border-none p-0 m-0 focus:ring-0 outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
-                        <button onclick="updateQtyPage(${item.id}, 1)" class="w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center text-gray-500 hover:text-white hover:bg-green-500 rounded-md transition-colors"><i class="fa-solid fa-plus text-[10px] sm:text-xs"></i></button>
+                    <div class="flex items-center space-x-1.5 bg-white rounded-full p-1 border border-slate-200 shrink-0">
+                        <button onclick="updateQtyPage(${item.id}, -1)" class="w-6 h-6 flex items-center justify-center text-slate-500 hover:text-white hover:bg-rose-500 rounded-full transition-colors"><i class="fa-solid fa-minus text-[10px]"></i></button>
+                        <input type="number" min="1" value="${item.qty}" onchange="setQtyPage(${item.id}, this.value)" class="text-xs font-bold w-9 text-center text-slate-900 tabular-nums bg-transparent border-none p-0 m-0 focus:ring-0 outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none">
+                        <button onclick="updateQtyPage(${item.id}, 1)" class="w-6 h-6 flex items-center justify-center text-slate-500 hover:text-white hover:bg-emerald-500 rounded-full transition-colors"><i class="fa-solid fa-plus text-[10px]"></i></button>
                     </div>
                 `;
                 cartContainer.appendChild(itemDiv);
@@ -595,12 +596,14 @@
 
                         saveCart([]);
                         window.open(`https://wa.me/{{ $adminWa }}?text=${waText}`, '_blank');
-                        // Arahkan langsung ke halaman lacak pesanan
-                        window.location.href = '/tracking?search=' + result.order_id;
+                        const waLast4 = (wa || '').replace(/\D/g, '').slice(-4);
+                        // Arahkan langsung ke halaman lacak pesanan dengan verifikasi 4 digit WA
+                        window.location.href = '/tracking?search=' + result.order_id + '&wa_last4=' + waLast4;
                     },
                     onPending: function(paymentResult) {
                         alert('Silakan selesaikan instruksi pembayaran Anda.');
-                        window.location.href = '/tracking?search=' + result.order_id;
+                        const waLast4 = (wa || '').replace(/\D/g, '').slice(-4);
+                        window.location.href = '/tracking?search=' + result.order_id + '&wa_last4=' + waLast4;
                     },
                     onError: function(paymentResult) {
                         alert('Pembayaran gagal, silakan coba lagi.');

@@ -1,0 +1,7 @@
+"Konfigurasi Bobot",w_pop,w_profit,Anggaran,"Total Harga","Jumlah Item Terpilih","Menu Terpilih","Total Utilitas","Total Norm Pop","Total Norm Profit","Estimasi Laba Kotor (Rp)","DP Time (ms)"
+"100% Pop : 0% Profit",1,0,20000,20000,6,"Roti Buttercream (3700); Brownies Kukus (3500); Sus Fla (3700); Gado-Gado (2000); Pudding Buah (3600); Sosis isi Ayam (3500)",250.33,2.5033,1.0333,2750,4.668
+"75% Pop : 25% Profit",0.75,0.25,20000,20000,6,"Roti Buttercream (3700); Brownies Kukus (3500); Sus Fla (3700); Gado-Gado (2000); Pudding Buah (3600); Sosis isi Ayam (3500)",213.58,2.5033,1.0333,2750,5.487
+"55% Pop : 45% Profit",0.55,0.45,20000,19900,5,"Roti Pisang (4300); Donat Pink (4500); Pastry Apel (3700); Cake Keju (3900); Sosis isi Ayam (3500)",192.44,2.3807,1.3667,3050,6.692
+"50% Pop : 50% Profit",0.5,0.5,20000,19900,5,"Roti Pisang (4300); Donat Pink (4500); Pastry Apel (3700); Cake Keju (3900); Sosis isi Ayam (3500)",187.39,2.3807,1.3667,3050,4.465
+"25% Pop : 75% Profit",0.25,0.75,20000,19900,5,"Roti Pic Man (3700); Donat Meses Warna (4300); Bolu Gulung Ketan Hitam (4900); Apem Inggris (3500); Sosis isi Ayam (3500)",182.54,1.5012,1.9334,3900,4.574
+"0% Pop : 100% Profit",0,1,20000,19900,5,"Roti Pic Man (3700); Donat Meses Warna (4300); Black Forest Roll (3900); Apem Inggris (3500); Arem Arem Ayam (4500)",213.34,0.7922,2.1334,4200,5.347

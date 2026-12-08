@@ -5,10 +5,10 @@
 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
     <div>
         <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-orange-100 text-orange-800 mb-1">
-            <i class="fa-solid fa-scale-balanced text-[10px]"></i> Weighted Sum Utility (SMCKP)
+            <i class="fa-solid fa-scale-balanced text-[10px]"></i> Weighted Sum Model (WSM)
         </span>
-        <h1 class="text-2xl lg:text-3xl font-bold text-slate-800 tracking-tight">Bobot &amp; Popularitas Menu</h1>
-        <p class="text-slate-500 mt-1 text-xs sm:text-sm font-medium">Normalisasi nilai popularitas transaksi (<span class="font-mono">P̂<sub>ij</sub></span>) dan keuntungan HPP (<span class="font-mono">&Pi;̂<sub>ij</sub></span>) menjadi nilai utilitas gabungan (<span class="font-mono font-bold text-orange-600">u<sub>ij</sub> = w₁&middot;P̂<sub>ij</sub> + w₂&middot;&Pi;̂<sub>ij</sub></span>).</p>
+        <h1 class="text-2xl lg:text-3xl font-bold text-slate-800 tracking-tight">Bobot &amp; Popularitas Menu (WSM)</h1>
+        <p class="text-slate-500 mt-1 text-xs sm:text-sm font-medium">Tingkat 1: Popularitas (<span class="font-mono">P<sub>i</sub> = 100 &times; [&alpha;&middot;(Q<sub>i</sub>/Q<sub>max</sub>) + &beta;&middot;(F<sub>i</sub>/F<sub>max</sub>)]</span>) &bull; Tingkat 2: Utilitas WSM (<span class="font-mono font-bold text-orange-600">U<sub>i</sub> = w₁&middot;R<sub>pop</sub> + w₂&middot;R<sub>laba</sub></span>).</p>
     </div>
 </div>
 
@@ -28,24 +28,36 @@
 
 <!-- Panel Konfigurasi Bobot & Hitung Ulang -->
 <div class="bg-white p-5 rounded-2xl border border-slate-200/60 shadow-sm mb-6">
-    <form action="/admin/weights/recalculate" method="POST" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
+    <form action="/admin/weights/recalculate" method="POST" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end">
         @csrf
-        <div class="lg:col-span-4">
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Bobot Popularitas (w₁)</label>
+        <div class="lg:col-span-2">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">Bobot Volume (&alpha;)</label>
+            <input type="number" name="alpha_volume" id="alphaInput" value="0.60" min="0" max="1" step="0.05"
+                oninput="document.getElementById('betaInput').value = Math.max(0, (1 - parseFloat(this.value || 0)).toFixed(2))"
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-800 text-sm outline-none focus:bg-white focus:border-orange-500">
+        </div>
+        <div class="lg:col-span-2">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">Bobot Frekuensi (&beta;)</label>
+            <input type="number" name="beta_frequency" id="betaInput" value="0.40" min="0" max="1" step="0.05"
+                oninput="document.getElementById('alphaInput').value = Math.max(0, (1 - parseFloat(this.value || 0)).toFixed(2))"
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-800 text-sm outline-none focus:bg-white focus:border-orange-500">
+        </div>
+        <div class="lg:col-span-2">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">WSM Popularitas (w₁)</label>
             <input type="number" name="w_popularity" id="w1Input" value="0.55" min="0" max="1" step="0.05"
                 oninput="document.getElementById('w2Input').value = Math.max(0, (1 - parseFloat(this.value || 0)).toFixed(2))"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-800 text-sm outline-none focus:bg-white focus:border-orange-500">
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-800 text-sm outline-none focus:bg-white focus:border-orange-500">
         </div>
-        <div class="lg:col-span-4">
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Bobot Keuntungan HPP (w₂)</label>
+        <div class="lg:col-span-2">
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1.5">WSM Keuntungan (w₂)</label>
             <input type="number" name="w_profit" id="w2Input" value="0.45" min="0" max="1" step="0.05"
                 oninput="document.getElementById('w1Input').value = Math.max(0, (1 - parseFloat(this.value || 0)).toFixed(2))"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-800 text-sm outline-none focus:bg-white focus:border-orange-500">
+                class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-800 text-sm outline-none focus:bg-white focus:border-orange-500">
         </div>
-        <div class="lg:col-span-4">
+        <div class="sm:col-span-2 lg:col-span-4">
             <button type="submit" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-2.5 px-5 rounded-xl shadow-sm text-xs sm:text-sm flex items-center justify-center gap-2 transition">
                 <i class="fa-solid fa-arrows-rotate"></i>
-                <span>Hitung Ulang Bobot &amp; Utilitas</span>
+                <span>Hitung Ulang WSM (Snack &amp; Nasi Box)</span>
             </button>
         </div>
     </form>

@@ -66,10 +66,27 @@
                     <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none font-bold text-slate-400 text-xs sm:text-sm">Rp</span>
                     <input type="number" name="hpp" id="inputHpp"
                         class="w-full pl-9 pr-4 py-3 border border-slate-200 bg-slate-550/30 rounded-xl focus:bg-white focus:border-orange-500 transition outline-none font-bold text-slate-800 text-xs sm:text-sm" 
-                        placeholder="Otomatis ~68% jika kosong">
+                        placeholder="Kosongkan jika belum tersedia">
                 </div>
-                <p class="text-[10px] text-slate-400 mt-1">Bahan baku + kemasan + produksi (untuk nilai keuntungan SMCKP).</p>
+                <p class="text-[10px] text-slate-400 mt-1">HPP aktual bahan baku + kemasan + produksi (disimpan NULL jika belum diisi).</p>
             </div>
+        </div>
+
+        <!-- Row 2.2: Subkategori Katalog -->
+        <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Subkategori Katalog (Tampilan Pelanggan)</label>
+            <select name="menu_category_id" class="w-full border border-slate-200 bg-slate-550/30 p-3 rounded-xl focus:bg-white focus:border-orange-500 transition outline-none font-semibold text-slate-750 text-xs sm:text-sm">
+                <option value="">-- Pilih Subkategori (Opsional) --</option>
+                @foreach($parentCategories as $parent)
+                    @if($parent->children->isNotEmpty())
+                    <optgroup label="{{ $parent->name }}">
+                        @foreach($parent->children as $child)
+                        <option value="{{ $child->id }}">{{ $child->name }}</option>
+                        @endforeach
+                    </optgroup>
+                    @endif
+                @endforeach
+            </select>
         </div>
 
         <!-- Row 2.5: Komponen Paket & Kalori (Untuk Algoritma Optimasi) -->

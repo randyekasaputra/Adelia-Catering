@@ -96,8 +96,8 @@ class ChatbotController extends Controller
             return 'tracking';
         }
 
-        // Cek jika pesan berisi angka budget langsung (misal: "25000", "25k", "30rb", "paket 25k", "budget 30k")
-        if (str_contains($message, 'paket') || str_contains($message, 'budget') || str_contains($message, 'bujet') || is_numeric(trim($message)) || preg_match('/^\s*\d+\s*(?:k|rb|ribu)\s*$/i', $message)) {
+        // Cek jika pesan berisi angka budget langsung (misal: "25000", "25k", "30rb", "paket 25k", "snack box 15k")
+        if (str_contains($message, 'paket') || str_contains($message, 'budget') || str_contains($message, 'bujet') || str_contains($message, 'snack') || is_numeric(trim($message)) || preg_match('/^\s*\d+\s*(?:k|rb|ribu)\s*$/i', $message)) {
             if ($this->extractBudgetAmount($message) > 0 || str_contains($message, 'paket')) {
                 return 'package';
             }
@@ -125,18 +125,22 @@ class ChatbotController extends Controller
     {
         $clean = strtolower(trim($message));
 
-        // Pola 1: format '25k', '25.5k', '25rb', '25 ribu'
+        // Pola 1: format eksplisit '25k', '25.5k', '25rb', '25 ribu'
         if (preg_match('/(\d+(?:[.,]\d+)?)\s*(?:k|rb|ribu)\b/i', $clean, $m)) {
             $num = (float) str_replace(',', '.', $m[1]);
             return (int) round($num * 1000);
         }
 
-        // Pola 2: format angka biasa
-        $withoutDot = str_replace(['.', ','], '', $clean);
+        // Hapus angka yang jelas merupakan jumlah porsi/orang/box agar tidak disalahartikan sebagai nominal budget
+        $withoutPortions = preg_replace('/\b\d+\s*(?:porsi|box|kotak|orang|org|pax|pcs|buah|biji|tamu|paket)\b/i', ' ', $clean);
+
+        // Pola 2: format angka biasa (minimal 3 digit untuk Rupiah penuh atau 15-150 tanpa satuan porsi)
+        $withoutDot = str_replace(['.', ','], '', $withoutPortions);
         preg_match_all('/\d+/', $withoutDot, $matches);
         if (!empty($matches[0])) {
-            $maxVal = (int) max($matches[0]);
-            // Jika angkanya kecil (antara 15 dan 150), kemungkinan pembeli bermaksud ribuan (misal "paket 25", "budget 30")
+            $nums = array_map('intval', $matches[0]);
+            $maxVal = max($nums);
+            // Jika angkanya kecil (antara 15 dan 150) tanpa kata porsi, kemungkinan bermaksud ribuan (misal "paket 25", "budget 30")
             if ($maxVal >= 15 && $maxVal <= 150) {
                 return $maxVal * 1000;
             }
@@ -169,8 +173,46 @@ class ChatbotController extends Controller
     private function handlePackageRecommendation(string $message): string
     {
         $budget = $this->extractBudgetAmount($message);
+        $isSnackRequest = str_contains($message, 'snack') || str_contains($message, 'kue');
 
-        // KASUS 1: Pelanggan menyertakan angka budget tertentu
+        // KASUS 1A: Pelanggan meminta rekomendasi Snack Box dengan angka budget
+        if ($isSnackRequest && $budget > 0) {
+            if ($budget < 3000) {
+                return "🥐 Untuk paket **Snack Box**, anggaran minimal mulai dari **Rp 3.500 / box**.\n\n"
+                    . "👉 Coba ketik **\"snack box 15k\"** atau buka [Smart Snack Optimizer](/packages?service=snack)!";
+            }
+
+            try {
+                $optimizer = new PackageOptimizerService();
+                $optResult = $optimizer->optimizeSnackSmckpStandard($budget, 1, false, false);
+
+                if (!empty($optResult['success']) && !empty($optResult['snack_box_items'])) {
+                    $total = number_format($optResult['total_price'], 0, ',', '.');
+                    $saving = number_format($optResult['remaining_budget'], 0, ',', '.');
+                    $budgetFormatted = number_format($budget, 0, ',', '.');
+                    $lines = [];
+                    foreach ($optResult['snack_box_items'] as $idx => $snk) {
+                        $num = $idx + 1;
+                        $priceFmt = number_format($snk['price'], 0, ',', '.');
+                        $lines[] = "• {$num}. **{$snk['name']}** — Rp {$priceFmt}";
+                    }
+                    $countSelected = count($lines);
+                    $utilDisplay = $optResult['average_utility'] ?? $optResult['total_utility'];
+
+                    return "🥐 **Rekomendasi Snack Box Optimal (Budget ≤ Rp {$budgetFormatted}):**\n\n"
+                        . "Berdasarkan optimasi **SMCKP Standar & Dynamic Programming**, berikut {$countSelected} pilihan snack (maks 1/kategori):\n\n"
+                        . implode("\n", $lines) . "\n\n"
+                        . "💰 **Total Harga:** **Rp {$total} / box**\n"
+                        . "🏷️ **Sisa Anggaran:** Rp {$saving}\n"
+                        . "⭐ **Rata-rata Utilitas:** {$utilDisplay} / 100\n\n"
+                        . "👉 [Buka Simulator Snack Box](/packages?service=snack&snack_budget={$budget})!";
+                }
+            } catch (\Throwable $e) {
+                // Lanjut ke fallback pesan
+            }
+        }
+
+        // KASUS 1B: Pelanggan menyertakan angka budget tertentu untuk Nasi Box / Paket Lengkap
         if ($budget > 0) {
             if ($budget < 18000) {
                 return "🍱 Untuk paket menu lengkap 5 hidangan (karbohidrat, lauk utama, pendamping, sayur, snack), anggaran minimal kami mulai dari **Rp 20.000 / porsi**.\n\n"
@@ -264,7 +306,7 @@ class ChatbotController extends Controller
 
     private function handleMenuList(): string
     {
-        $menus = Menu::orderBy('category')->orderBy('price')->get();
+        $menus = Menu::active()->orderBy('category')->orderBy('price')->get();
 
         if ($menus->isEmpty()) {
             return "Maaf, menu sedang dalam proses update. Silakan cek kembali nanti ya! 🙏";
@@ -307,12 +349,12 @@ class ChatbotController extends Controller
         }
 
         if (!$detectedCategory) {
-            $categories = Menu::distinct()->pluck('category');
+            $categories = Menu::active()->distinct()->pluck('category');
             $list = $categories->map(fn($c) => "• " . ucfirst($c))->join("\n");
             return "📂 **Kategori yang tersedia:**\n\n{$list}\n\nKetik nama kategori untuk melihat menunya!";
         }
 
-        $menus = Menu::where('category', 'LIKE', "%{$detectedCategory}%")->orderBy('price')->get();
+        $menus = Menu::active()->where('category', 'LIKE', "%{$detectedCategory}%")->orderBy('price')->get();
 
         if ($menus->isEmpty()) {
             return "Maaf, belum ada menu di kategori **{$detectedCategory}**. Coba kategori lain ya! 🙏";
@@ -352,7 +394,7 @@ class ChatbotController extends Controller
                 ->pluck('menu_id');
 
             if ($topMenuIds->isNotEmpty()) {
-                $menus = Menu::whereIn('id', $topMenuIds)->get();
+                $menus = Menu::active()->whereIn('id', $topMenuIds)->get();
                 $reply = "⭐ **Menu Terlaris Adelia Catering**\n\n";
                 foreach ($menus as $i => $item) {
                     $medal = match($i) { 0 => '🥇', 1 => '🥈', 2 => '🥉', default => '•' };
@@ -364,7 +406,7 @@ class ChatbotController extends Controller
         }
 
         // General menu query
-        $menus = Menu::inRandomOrder()->limit(5)->get();
+        $menus = Menu::active()->inRandomOrder()->limit(5)->get();
         if ($menus->isEmpty()) {
             return "Menu sedang di-update, silakan cek kembali nanti 🙏";
         }
@@ -381,6 +423,11 @@ class ChatbotController extends Controller
     private function handleBudget(string $message): string
     {
         $budget = $this->extractBudgetAmount($message);
+        $isSnackRequest = str_contains($message, 'snack') || str_contains($message, 'kue');
+
+        if ($isSnackRequest && $budget >= 3500) {
+            return $this->handlePackageRecommendation($message);
+        }
 
         // Jika budget di atas Rp 18.000, berikan rekomendasi paket 5 hidangan optimal
         if ($budget >= 18000) {
@@ -394,10 +441,10 @@ class ChatbotController extends Controller
                 . "• \"budget 15000\" — menu satuan di bawah Rp 15.000";
         }
 
-        $menus = Menu::where('price', '<=', $budget)->orderBy('price', 'desc')->get();
+        $menus = Menu::active()->where('price', '<=', $budget)->orderBy('price', 'desc')->get();
 
         if ($menus->isEmpty()) {
-            $cheapest = Menu::orderBy('price')->first();
+            $cheapest = Menu::active()->orderBy('price')->first();
             if ($cheapest) {
                 $minPrice = number_format($cheapest->price, 0, ',', '.');
                 return "😔 Maaf, belum ada menu di bawah **Rp " . number_format($budget, 0, ',', '.') . "**.\n\n"
@@ -436,7 +483,7 @@ class ChatbotController extends Controller
             . "**4.** Pilih skema pembayaran (DP 30%, 50%, atau Lunas)\n"
             . "**5.** Klik **\"Bayar\"** dan selesaikan pembayaran via Midtrans\n\n"
             . "📅 Pemesanan minimal **H-3** sebelum acara.\n"
-            . "📞 Butuh bantuan? Hubungi kami di **0812-3456-7890**";
+            . "📞 Butuh bantuan? Hubungi kami di **0877-3193-2494**";
     }
 
     private function handlePayment(): string
@@ -456,9 +503,8 @@ class ChatbotController extends Controller
     private function handleContact(): string
     {
         return "📞 **Hubungi Adelia Catering:**\n\n"
-            . "📱 WhatsApp: [0812-3456-7890](https://wa.me/6281234567890)\n"
-            . "📧 Email: halo@adeliacatering.com\n"
-            . "📍 Alamat: Jl. Pemuda No. 123, Jepara, Jawa Tengah\n\n"
+            . "📱 WhatsApp: [0877-3193-2494](https://wa.me/6287731932494)\n"
+            . "📍 Alamat: Jl. Imam Bonjol, Panggang IV, Panggang, Kec. Jepara, Kabupaten Jepara, Jawa Tengah 59411\n\n"
             . "🌐 Sosial Media:\n"
             . "• Instagram: @adeliacatering\n"
             . "• Facebook: Adelia Catering Jepara\n"
@@ -468,8 +514,7 @@ class ChatbotController extends Controller
     private function handleHours(): string
     {
         return "⏰ **Jam Operasional:**\n\n"
-            . "📅 Senin – Jumat: **08.00 – 17.00**\n"
-            . "📅 Sabtu: **08.00 – 15.00**\n"
+            . "📅 Senin – Sabtu: **08.00 – 16.00 WIB**\n"
             . "🔴 Minggu: **Libur**\n\n"
             . "💡 Pemesanan online bisa dilakukan kapan saja melalui website!";
     }
@@ -501,19 +546,29 @@ class ChatbotController extends Controller
         if (!empty($matches[0])) {
             try {
                 foreach ($matches[0] as $candidate) {
-                    // Jika angka pendek (1 s/d 6 digit), coba sebagai ID pesanan
+                    // Jika angka pendek (1 s/d 6 digit) = ID Pesanan -> arahkan ke halaman verifikasi 4 digit WA demi privasi
                     if (strlen($candidate) <= 6 && (int)$candidate > 0) {
-                        $order = \App\Models\Order::with('items')->find((int)$candidate);
-                        if ($order) break;
+                        return "🔒 **Verifikasi Privasi Pelacakan Pesanan**\n\n"
+                            . "Untuk melindungi data pribadi pelanggan, pelacakan menggunakan **ID Pesanan (#{$candidate})** memerlukan **4 digit terakhir nomor WhatsApp** Anda.\n\n"
+                            . "👉 [Klik di sini untuk verifikasi & lacak #ORD-" . str_pad((int)$candidate, 5, '0', STR_PAD_LEFT) . "](/tracking?search={$candidate})";
                     }
 
-                    // Jika angka panjang (>= 8 digit), coba sebagai nomor WA
+                    // Jika angka panjang (>= 8 digit), cocokkan nomor WA secara eksak (bukan substring LIKE)
                     if (strlen($candidate) >= 8) {
-                        $order = \App\Models\Order::with('items')
-                            ->where('customer_wa', 'LIKE', "%{$candidate}%")
+                        $normalizedInput = preg_replace('/^(62|0)/', '', $candidate);
+                        $matchedOrder = \App\Models\Order::with('items')
+                            ->where('customer_wa', 'LIKE', "%{$normalizedInput}")
                             ->orderBy('created_at', 'desc')
-                            ->first();
-                        if ($order) break;
+                            ->get()
+                            ->first(function ($o) use ($normalizedInput) {
+                                $waDigits = preg_replace('/\D/', '', (string) $o->customer_wa);
+                                $normalizedWa = preg_replace('/^(62|0)/', '', $waDigits);
+                                return $normalizedWa !== '' && $normalizedWa === $normalizedInput;
+                            });
+                        if ($matchedOrder) {
+                            $order = $matchedOrder;
+                            break;
+                        }
                     }
                 }
             } catch (\Throwable $e) {
@@ -531,8 +586,12 @@ class ChatbotController extends Controller
             $itemsCount = $order->items->sum('qty');
             $totalFmt = number_format($order->total_amount, 0, ',', '.');
 
+            // Samarkan nama pelanggan demi privasi
+            $rawName = trim((string) $order->customer_name);
+            $maskedName = mb_strlen($rawName) > 2 ? mb_substr($rawName, 0, 2) . str_repeat('*', min(5, mb_strlen($rawName) - 2)) : $rawName;
+
             $reply = "📦 **Status Pesanan #ORD-" . str_pad($order->id, 5, '0', STR_PAD_LEFT) . "**\n\n"
-                . "👤 **Pelanggan:** {$order->customer_name}\n"
+                . "👤 **Pelanggan:** {$maskedName}\n"
                 . "📍 **Tahap Terkini:** **{$statusLabel}**\n"
                 . "💬 *{$statusDesc}*\n\n";
 
@@ -542,8 +601,7 @@ class ChatbotController extends Controller
             }
 
             $reply .= "📅 **Jadwal Acara:** {$eventDate} WIB\n"
-                . "🍱 **Total Pesanan:** {$itemsCount} porsi (Rp {$totalFmt})\n"
-                . "📍 **Alamat:** {$order->address}\n\n"
+                . "🍱 **Total Pesanan:** {$itemsCount} porsi (Rp {$totalFmt})\n\n"
                 . "👉 [Buka Linimasa Visual & Rincian Lengkap](/tracking?search={$order->id})";
 
             return $reply;
@@ -565,6 +623,6 @@ class ChatbotController extends Controller
             . "🛒 \"cara pesan\" — panduan pemesanan\n"
             . "📞 \"kontak\" — info kontak kami\n"
             . "⏰ \"jam buka\" — jam operasional\n\n"
-            . "Atau hubungi CS kami langsung di [WhatsApp](https://wa.me/6281234567890)! 😊";
+            . "Atau hubungi CS kami langsung di [WhatsApp](https://wa.me/6287731932494)! 😊";
     }
 }

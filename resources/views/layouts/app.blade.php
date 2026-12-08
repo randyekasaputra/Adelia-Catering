@@ -12,7 +12,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -25,11 +25,12 @@
                         primary: '#d97706', // Amber 600
                         secondary: '#fef3c7', // Amber 50
                         accent: '#b45309', // Amber 700
-                        dark: '#1f2937', // Gray 800
+                        dark: '#0f172a', // Slate 900
+                        warm: '#fafaf9',
                         surface: '#ffffff'
                     },
                     fontFamily: {
-                        sans: ['Outfit', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
                         serif: ['Playfair Display', 'serif'],
                     },
                     animation: {
@@ -118,22 +119,6 @@
             background: #94a3b8; 
         }
         
-        /* Better touch targets for mobile */
-        @media (max-width: 640px) {
-            button, a {
-                min-height: 44px;
-                min-width: 44px;
-            }
-        }
-        
-        /* Prevent text selection on buttons */
-        button {
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-            user-select: none;
-        }
-        
         /* Smooth transitions for mobile interactions */
         * {
             -webkit-tap-highlight-color: transparent;
@@ -141,69 +126,82 @@
     </style>
     @yield('custom_scripts')
 </head>
-<body class="font-sans text-dark bg-gray-50 flex flex-col min-h-screen selection:bg-primary selection:text-white">
+<body class="font-sans text-slate-900 bg-[#fafaf9] flex flex-col min-h-screen pb-20 md:pb-0 selection:bg-primary selection:text-white">
 
-    <!-- Navbar -->
-    <nav class="glass sticky top-0 z-50 px-4 sm:px-6 py-3 sm:py-4 transition-all duration-300">
-        <div class="container mx-auto flex justify-between items-center max-w-7xl">
-            <a href="{{ url('/') }}" class="flex items-center">
-                <img src="{{ asset('images/logo.png') }}" alt="Logo Adelia" class="h-12 sm:h-14 md:h-16 object-contain hover:scale-105 transition-transform">
+    <!-- Navbar (Static at top so it scrolls away naturally, Floating Pill on Desktop) -->
+    <header class="relative z-50 md:pt-4 md:px-6 transition-all duration-300">
+        <nav class="mx-auto max-w-6xl glass md:bg-white/90 md:backdrop-blur-xl md:rounded-full md:border md:border-amber-200/70 md:shadow-[0_10px_30px_rgba(15,23,42,0.08)] px-4 sm:px-6 py-3 md:py-2.5 transition-all duration-300 relative">
+            <div class="flex justify-center md:justify-between items-center">
+                <a href="{{ url('/') }}" class="flex items-center shrink-0">
+                    <img src="{{ asset('images/logo.png') }}" alt="Logo Adelia" class="h-11 sm:h-12 md:h-11 object-contain hover:scale-105 transition-transform">
+                </a>
+                
+                <!-- Desktop Floating Pill Menu -->
+                <div class="hidden md:flex items-center gap-1 lg:gap-1.5 bg-amber-50/60 p-1 rounded-full border border-amber-100/80">
+                    <a href="{{ url('/') }}" class="{{ request()->is('/') ? 'bg-primary text-white shadow-sm font-bold' : 'text-slate-700 hover:text-primary hover:bg-white/80 font-medium' }} px-4 lg:px-5 py-2 rounded-full transition-all text-xs lg:text-sm">
+                        Beranda
+                    </a>
+                    <a href="{{ url('/packages') }}" class="{{ request()->is('packages*') ? 'bg-primary text-white shadow-sm font-bold' : 'text-slate-700 hover:text-primary hover:bg-white/80 font-medium' }} px-4 lg:px-5 py-2 rounded-full transition-all text-xs lg:text-sm">
+                        Paket Katering
+                    </a>
+                    <a href="{{ url('/menu') }}" class="{{ request()->is('menu*') ? 'bg-primary text-white shadow-sm font-bold' : 'text-slate-700 hover:text-primary hover:bg-white/80 font-medium' }} px-4 lg:px-5 py-2 rounded-full transition-all text-xs lg:text-sm">
+                        Daftar Menu
+                    </a>
+                    <a href="{{ url('/tracking') }}" class="{{ request()->is('tracking*') ? 'bg-primary text-white shadow-sm font-bold' : 'text-slate-700 hover:text-primary hover:bg-white/80 font-medium' }} px-4 lg:px-5 py-2 rounded-full transition-all text-xs lg:text-sm">
+                        Lacak Pesanan
+                    </a>
+                </div>
+
+                <!-- Desktop Cart Pill CTA -->
+                <div class="hidden md:flex items-center shrink-0">
+                    <a href="{{ url('/checkout') }}" class="relative bg-slate-900 hover:bg-slate-800 text-white px-4 lg:px-5 py-2 rounded-full transition-all flex items-center gap-2 group shadow-sm">
+                        <i class="fa-solid fa-basket-shopping text-amber-400 text-xs lg:text-sm"></i>
+                        <span class="font-semibold text-xs lg:text-sm">Keranjang</span>
+                        <span id="nav-cart-badge" class="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-[10px] min-w-[20px] px-1.5 py-0.5 rounded-full font-bold text-center leading-tight group-hover:scale-110 transition-transform hidden">0</span>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Bottom Tab Bar -->
+    <nav id="mobile-bottom-nav" aria-label="Navigasi Mobile" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-xl border-t border-slate-200/80 shadow-[0_-8px_30px_rgba(15,23,42,0.07)] pb-[env(safe-area-inset-bottom)]">
+        <div class="grid grid-cols-5 items-center h-16 px-1 max-w-md mx-auto">
+            <a href="{{ url('/') }}" class="flex flex-col items-center justify-center py-1 transition-colors">
+                <span class="w-10 h-7 rounded-full flex items-center justify-center transition-colors {{ request()->is('/') ? 'bg-amber-100 text-primary' : 'text-slate-500' }}">
+                    <i class="fa-solid fa-house text-sm"></i>
+                </span>
+                <span class="text-[10px] leading-none mt-1 {{ request()->is('/') ? 'font-bold text-primary' : 'font-medium text-slate-500' }}">Beranda</span>
             </a>
-            
-            <!-- Desktop Menu -->
-            <div class="hidden md:flex items-center gap-6">
-                <a href="{{ url('/') }}" class="{{ request()->is('/') ? 'text-primary font-bold' : 'text-gray-700 hover:text-primary font-medium' }} transition text-sm lg:text-base flex items-center gap-1.5">
-                    <i class="fa-solid fa-house text-xs"></i> Beranda
-                </a>
-                <a href="{{ url('/packages') }}" class="{{ request()->is('packages*') ? 'text-primary font-bold' : 'text-gray-700 hover:text-primary font-medium' }} transition text-sm lg:text-base flex items-center gap-1.5">
-                    <i class="fa-solid fa-box-open text-xs"></i> Paket Katering
-                </a>
-                <a href="{{ url('/menu') }}" class="{{ request()->is('menu*') ? 'text-primary font-bold' : 'text-gray-700 hover:text-primary font-medium' }} transition text-sm lg:text-base flex items-center gap-1.5">
-                    <i class="fa-solid fa-utensils text-xs"></i> Daftar Menu
-                </a>
-                <a href="{{ url('/tracking') }}" class="{{ request()->is('tracking*') ? 'text-primary font-bold' : 'text-gray-700 hover:text-primary font-medium' }} transition text-sm lg:text-base flex items-center gap-1.5">
-                    <i class="fa-solid fa-truck-fast text-xs"></i> Lacak Pesanan
-                </a>
-                
-                <a href="{{ url('/checkout') }}" class="relative text-dark hover:text-primary bg-primary/10 hover:bg-primary/20 px-4 py-2 rounded-full transition-all flex items-center gap-2 group">
-                    <i class="fa-solid fa-basket-shopping"></i>
-                    <span class="font-semibold text-sm">Keranjang</span>
-                    <span id="nav-cart-badge" class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] px-1.5 py-0.5 rounded-full font-bold group-hover:scale-110 transition-transform hidden">0</span>
-                </a>
-            </div>
-            
-            <!-- Mobile Menu -->
-            <div class="flex md:hidden items-center gap-2">
-                <a href="{{ url('/checkout') }}" class="relative text-dark hover:text-primary bg-primary/10 hover:bg-primary/20 px-3 py-2 rounded-full transition-all flex items-center gap-1.5 group">
+
+            <a href="{{ url('/packages') }}" class="flex flex-col items-center justify-center py-1 transition-colors">
+                <span class="w-10 h-7 rounded-full flex items-center justify-center transition-colors {{ request()->is('packages*') ? 'bg-amber-100 text-primary' : 'text-slate-500' }}">
+                    <i class="fa-solid fa-box-open text-sm"></i>
+                </span>
+                <span class="text-[10px] leading-none mt-1 {{ request()->is('packages*') ? 'font-bold text-primary' : 'font-medium text-slate-500' }}">Paket</span>
+            </a>
+
+            <a href="{{ url('/menu') }}" class="flex flex-col items-center justify-center py-1 transition-colors">
+                <span class="w-10 h-7 rounded-full flex items-center justify-center transition-colors {{ request()->is('menu*') ? 'bg-amber-100 text-primary' : 'text-slate-500' }}">
+                    <i class="fa-solid fa-utensils text-sm"></i>
+                </span>
+                <span class="text-[10px] leading-none mt-1 {{ request()->is('menu*') ? 'font-bold text-primary' : 'font-medium text-slate-500' }}">Menu</span>
+            </a>
+
+            <a href="{{ url('/tracking') }}" class="flex flex-col items-center justify-center py-1 transition-colors">
+                <span class="w-10 h-7 rounded-full flex items-center justify-center transition-colors {{ request()->is('tracking*') ? 'bg-amber-100 text-primary' : 'text-slate-500' }}">
+                    <i class="fa-solid fa-truck-fast text-sm"></i>
+                </span>
+                <span class="text-[10px] leading-none mt-1 {{ request()->is('tracking*') ? 'font-bold text-primary' : 'font-medium text-slate-500' }}">Lacak</span>
+            </a>
+
+            <a href="{{ url('/checkout') }}" class="flex flex-col items-center justify-center py-1 transition-colors">
+                <span class="relative w-10 h-7 rounded-full flex items-center justify-center transition-colors {{ request()->is('checkout*') ? 'bg-amber-100 text-primary' : 'text-slate-500' }}">
                     <i class="fa-solid fa-basket-shopping text-sm"></i>
-                    <span id="nav-cart-badge-mobile" class="absolute -top-1 -right-1 bg-red-500 text-white text-[9px] px-1 py-0.5 rounded-full font-bold group-hover:scale-110 transition-transform hidden">0</span>
-                </a>
-                
-                <button id="mobile-menu-button" class="text-dark hover:text-primary p-2 rounded-lg hover:bg-primary/10 transition-all">
-                    <i class="fa-solid fa-bars text-xl"></i>
-                </button>
-            </div>
-        </div>
-        
-        <!-- Mobile Menu Dropdown -->
-        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 right-0 bg-white shadow-lg border-t border-gray-100 animate-fade-in-down">
-            <div class="container mx-auto px-4 py-4 space-y-2">
-                <a href="{{ url('/') }}" class="block px-4 py-3 rounded-lg {{ request()->is('/') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-700 hover:bg-gray-50' }} transition-all">
-                    <i class="fa-solid fa-home mr-3"></i> Beranda
-                </a>
-                <a href="{{ url('/packages') }}" class="block px-4 py-3 rounded-lg {{ request()->is('packages*') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-700 hover:bg-gray-50' }} transition-all">
-                    <i class="fa-solid fa-box-open mr-3 text-primary"></i> Paket Katering
-                </a>
-                <a href="{{ url('/menu') }}" class="block px-4 py-3 rounded-lg {{ request()->is('menu') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-700 hover:bg-gray-50' }} transition-all">
-                    <i class="fa-solid fa-utensils mr-3"></i> Daftar Menu
-                </a>
-                <a href="{{ url('/tracking') }}" class="block px-4 py-3 rounded-lg {{ request()->is('tracking*') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-700 hover:bg-gray-50' }} transition-all">
-                    <i class="fa-solid fa-truck-fast mr-3 text-primary"></i> Lacak Status Pesanan
-                </a>
-                <a href="{{ url('/checkout') }}" class="block px-4 py-3 rounded-lg {{ request()->is('checkout') ? 'bg-primary/10 text-primary font-bold' : 'text-gray-700 hover:bg-gray-50' }} transition-all">
-                    <i class="fa-solid fa-shopping-cart mr-3"></i> Keranjang & Checkout
-                </a>
-            </div>
+                    <span id="nav-cart-badge-mobile" class="hidden absolute -top-1 right-0 bg-red-500 text-white text-[9px] min-w-[16px] h-4 px-1 rounded-full font-bold text-center leading-[16px] ring-2 ring-white">0</span>
+                </span>
+                <span class="text-[10px] leading-none mt-1 {{ request()->is('checkout*') ? 'font-bold text-primary' : 'font-medium text-slate-500' }}">Keranjang</span>
+            </a>
         </div>
     </nav>
 
@@ -244,7 +242,7 @@
                             <a href="https://tiktok.com" target="_blank" class="w-9 h-9 rounded-xl border flex items-center justify-center transition-all duration-300" style="background:rgba(180,130,70,0.06); border-color:rgba(180,130,70,0.12); color:#b8956a;" onmouseover="this.style.color='#ea580c'; this.style.borderColor='#ea580c'" onmouseout="this.style.color='#b8956a'; this.style.borderColor='rgba(180,130,70,0.12)'">
                                 <i class="fa-brands fa-tiktok text-sm"></i>
                             </a>
-                            <a href="https://wa.me/6281234567890" target="_blank" class="w-9 h-9 rounded-xl border flex items-center justify-center transition-all duration-300" style="background:rgba(180,130,70,0.06); border-color:rgba(180,130,70,0.12); color:#b8956a;" onmouseover="this.style.color='#16a34a'; this.style.borderColor='#16a34a'" onmouseout="this.style.color='#b8956a'; this.style.borderColor='rgba(180,130,70,0.12)'">
+                            <a href="https://wa.me/6287731932494" target="_blank" class="w-9 h-9 rounded-xl border flex items-center justify-center transition-all duration-300" style="background:rgba(180,130,70,0.06); border-color:rgba(180,130,70,0.12); color:#b8956a;" onmouseover="this.style.color='#16a34a'; this.style.borderColor='#16a34a'" onmouseout="this.style.color='#b8956a'; this.style.borderColor='rgba(180,130,70,0.12)'">
                                 <i class="fa-brands fa-whatsapp text-sm"></i>
                             </a>
                         </div>
@@ -280,19 +278,15 @@
                         <ul class="space-y-3">
                             <li class="flex items-start gap-3">
                                 <i class="fa-solid fa-location-dot text-xs mt-0.5 shrink-0" style="color:#d97706;"></i>
-                                <span class="text-xs sm:text-sm leading-relaxed" style="color:#a0855e;">Jl. Pemuda No. 123, Jepara, Jawa Tengah</span>
+                                <span class="text-xs sm:text-sm leading-relaxed" style="color:#a0855e;">Jl. Imam Bonjol, Panggang IV, Panggang, Kec. Jepara, Kabupaten Jepara, Jawa Tengah 59411</span>
                             </li>
                             <li class="flex items-center gap-3">
                                 <i class="fa-brands fa-whatsapp text-xs shrink-0" style="color:#d97706;"></i>
-                                <a href="tel:081234567890" class="text-xs sm:text-sm transition-colors" style="color:#a0855e;" onmouseover="this.style.color='#ea580c'" onmouseout="this.style.color='#a0855e'">0812-3456-7890</a>
-                            </li>
-                            <li class="flex items-center gap-3">
-                                <i class="fa-solid fa-envelope text-xs shrink-0" style="color:#d97706;"></i>
-                                <a href="mailto:halo@adeliacatering.com" class="text-xs sm:text-sm transition-colors" style="color:#a0855e;" onmouseover="this.style.color='#ea580c'" onmouseout="this.style.color='#a0855e'">halo@adeliacatering.com</a>
+                                <a href="tel:087731932494" class="text-xs sm:text-sm transition-colors" style="color:#a0855e;" onmouseover="this.style.color='#ea580c'" onmouseout="this.style.color='#a0855e'">0877-3193-2494</a>
                             </li>
                             <li class="flex items-center gap-3 pt-2">
                                 <i class="fa-solid fa-clock text-xs shrink-0" style="color:#d97706;"></i>
-                                <span class="text-xs sm:text-sm" style="color:#a0855e;">Sen–Sab · 08.00–17.00</span>
+                                <span class="text-xs sm:text-sm" style="color:#a0855e;">Sen–Sab · 08.00–16.00 WIB</span>
                             </li>
                         </ul>
                     </div>
@@ -364,44 +358,9 @@
             console.log('Newsletter subscription:', email);
         }
         
-        // Mobile Menu Toggle + Badge Init
+        // Badge Init
         document.addEventListener('DOMContentLoaded', () => {
             updateNavBadge();
-            
-            const mobileMenuButton = document.getElementById('mobile-menu-button');
-            const mobileMenu = document.getElementById('mobile-menu');
-            
-            if (mobileMenuButton && mobileMenu) {
-                mobileMenuButton.addEventListener('click', () => {
-                    mobileMenu.classList.toggle('hidden');
-                    const icon = mobileMenuButton.querySelector('i');
-                    if (mobileMenu.classList.contains('hidden')) {
-                        icon.classList.replace('fa-times', 'fa-bars');
-                    } else {
-                        icon.classList.replace('fa-bars', 'fa-times');
-                    }
-                });
-                
-                // Tutup saat klik di luar
-                document.addEventListener('click', (e) => {
-                    if (!mobileMenuButton.contains(e.target) && !mobileMenu.contains(e.target)) {
-                        mobileMenu.classList.add('hidden');
-                        const icon = mobileMenuButton.querySelector('i');
-                        icon.classList.remove('fa-times');
-                        icon.classList.add('fa-bars');
-                    }
-                });
-                
-                // Tutup saat klik link
-                mobileMenu.querySelectorAll('a').forEach(link => {
-                    link.addEventListener('click', () => {
-                        mobileMenu.classList.add('hidden');
-                        const icon = mobileMenuButton.querySelector('i');
-                        icon.classList.remove('fa-times');
-                        icon.classList.add('fa-bars');
-                    });
-                });
-            }
         });
     </script>
 
@@ -520,6 +479,22 @@
             transform: scale(1) translateY(0);
             opacity: 1;
             pointer-events: auto;
+        }
+        @media (max-width: 767px) {
+            .chatbot-bubble {
+                bottom: 82px;
+                right: 16px;
+                width: 52px;
+                height: 52px;
+            }
+            .chatbot-teaser {
+                display: none !important;
+            }
+            .chatbot-window {
+                bottom: 82px;
+                right: 16px;
+                max-height: calc(100vh - 104px);
+            }
         }
 
         /* Chat Header */
@@ -809,7 +784,7 @@
 
             <!-- Action Buttons Header -->
             <div class="flex items-center gap-1.5">
-                <a href="https://wa.me/6281234567890?text=Halo%20Admin%20Adelia%20Catering,%20saya%20mau%20konsultasi%20paket%20katering" 
+                <a href="https://wa.me/6287731932494?text=Halo%20Admin%20Adelia%20Catering,%20saya%20mau%20konsultasi%20paket%20katering" 
                    target="_blank"
                    title="Hubungi Admin WhatsApp"
                    class="w-7 h-7 rounded-lg bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition text-xs">

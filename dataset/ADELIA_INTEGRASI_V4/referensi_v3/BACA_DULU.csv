@@ -1,0 +1,21 @@
+﻿topik,keterangan
+Status,DATA SINTETIS — bukan transaksi aktual. Untuk pengujian algoritma; perlu persetujuan pembimbing.
+Periode,Tanggal pesan dan acara dalam 2023–2025. Rekap menurut tanggal acara.
+Kapasitas,"2500 porsi ekuivalen/pcs gabungan per tanggal acara; kemasan 0. Lunch 1 porsi, snack box 2–4 pcs, Berkat dan Berkat Aqiqah 1 porsi + 3 pcs."
+Konversi belum tervalidasi,"Hantaran mengikuti pcs katalog bila diketahui, cake/brownies 30; tumpeng 30/40; Mapati/Mitoni 10. Konversi asumsi, bukan kapasitas fisik terbukti."
+Harga,Katalog terbaru diasumsikan tetap sepanjang periode; bukan harga historis terverifikasi.
+HPP,"Estimasi balik V2, surplus setelah biaya nonproduksi bukan laba bersih akuntansi terverifikasi."
+Pengecualian,"P009 transit, P030/P031 dekem, A01–A04 jasa/kambing belum memiliki HPP. Tidak ikut transaksi. Target 45 order dialihkan."
+Paket Aqiqah,"P034 hanya berkat dasar, bukan biaya kambing atau jasa."
+Komposisi,Snack box 1 snack gurih dan 1–3 jajanan lain; ukuran kemasan belum divalidasi. Paket utuh tidak dipecah sebagai penjualan komponen.
+Pola permintaan,Tanggal terklaster dengan hari kosong. Bobot hari besar dan preferensi produk merupakan asumsi. Kalender hanya hari besar terpilih.
+Random seed,20251205
+WSM,60/40 volume/frekuensi; 55/45 popularitas/laba kotor. Per kelompok snack dan nasi_box; menu tanpa transaksi diberi kosong.
+Impor,ID katalog belum dipetakan ke menu_id DB. CSV untuk lingkungan uji; jangan label is_actual=true.
+Sumber master,DATA_HPP_ADELIA_SIMULASI_V2.csv; MASTER_KATALOG_ADELIA_V1.xlsx; laporan audit Antigravity.
+SKB 2023,https://setkab.go.id/pemerintah-tetapkan-hari-libur-nasional-dan-cuti-bersama-tahun-2023/
+Awal Ramadan 2023,https://sulteng.kemenag.go.id/berita/7255/22-03-2023-pemerintah-tetapkan-ramadan-jatuh-23-maret-2023-
+SKB 2024,https://setkab.go.id/inilah-skb-3-menteri-libur-nasional-dan-cuti-bersama-2024/
+Awal Ramadan 2024,https://dki.kemenag.go.id/berita/pemerintah-tetapkan-1-ramadan-1445-h-jatuh-pada-12-maret-2024-7RSZs
+SKB 2025,https://setkab.go.id/pemerintah-tetapkan-hari-libur-nasional-dan-cuti-bersama-tahun-2025/
+Awal Ramadan 2025,https://sulteng.kemenag.go.id/berita/d2z4/28-02-2025-pemerintah-tetapkan-1-ramadan-1446-h-jatuh-pada-1-

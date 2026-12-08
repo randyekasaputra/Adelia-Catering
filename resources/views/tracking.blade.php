@@ -21,26 +21,42 @@
         </div>
 
         <!-- ===== SEARCH FORM BOX ===== -->
-        <div class="bg-white rounded-3xl shadow-xl shadow-orange-500/5 border border-slate-200/80 p-4 sm:p-6 mb-8 max-w-2xl mx-auto">
-            <form action="{{ url('/tracking') }}" method="GET" class="flex flex-col sm:flex-row gap-3">
-                <div class="relative flex-1">
+        <div class="bg-white rounded-3xl shadow-xl shadow-orange-500/5 border border-slate-200/80 p-4 sm:p-6 mb-8 max-w-3xl mx-auto">
+            <form action="{{ url('/tracking') }}" method="GET" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                <div class="relative sm:col-span-6">
                     <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
                         <i class="fa-solid fa-magnifying-glass text-sm"></i>
                     </div>
                     <input type="text" name="search" value="{{ $search }}" required
-                           placeholder="Ketik Nomor Pesanan (misal: #15) atau No. WA..."
+                           placeholder="ID Pesanan (#15) atau No. WA Lengkap..."
                            class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-800 placeholder-slate-400 outline-none focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10 transition">
                 </div>
-                <button type="submit" class="bg-primary hover:bg-primary-hover text-white font-bold px-6 py-3.5 rounded-2xl shadow-lg shadow-orange-500/25 transition active:scale-95 flex items-center justify-center gap-2 text-sm shrink-0">
+                <div class="relative sm:col-span-3">
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                        <i class="fa-solid fa-shield-halved text-xs"></i>
+                    </div>
+                    <input type="text" name="wa_last4" value="{{ $waLast4 ?? '' }}" maxlength="4" inputmode="numeric" pattern="[0-9]*"
+                           placeholder="4 Digit Akhir WA"
+                           title="Wajib diisi jika melacak dengan ID Pesanan"
+                           class="w-full pl-9 pr-3 py-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-bold text-slate-800 placeholder-slate-400 outline-none focus:border-orange-500 focus:bg-white focus:ring-4 focus:ring-orange-500/10 transition">
+                </div>
+                <button type="submit" class="sm:col-span-3 bg-primary hover:bg-primary-hover text-white font-bold px-5 py-3.5 rounded-2xl shadow-lg shadow-orange-500/25 transition active:scale-95 flex items-center justify-center gap-2 text-sm shrink-0">
                     <i class="fa-solid fa-location-crosshairs"></i>
-                    <span>Lacak Sekarang</span>
+                    <span>Lacak</span>
                 </button>
             </form>
 
+            @if(!empty($verificationError))
+            <div class="mt-3 p-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold flex items-center gap-2">
+                <i class="fa-solid fa-shield-halved text-amber-600 shrink-0"></i>
+                <span>{{ $verificationError }}</span>
+            </div>
+            @endif
+
             <div class="flex items-center justify-between flex-wrap gap-2 mt-3 pt-3 border-t border-slate-100 text-[11px] text-slate-500">
                 <span class="flex items-center gap-1.5">
-                    <i class="fa-solid fa-circle-info text-orange-500"></i>
-                    Bisa melacak menggunakan <strong>ID Pesanan</strong> atau <strong>Nomor WhatsApp</strong> saat checkout.
+                    <i class="fa-solid fa-lock text-orange-500"></i>
+                    Jika melacak dengan <strong>ID Pesanan</strong>, wajib sertakan <strong>4 digit terakhir No. WhatsApp</strong> demi privasi data Anda.
                 </span>
                 @if($search)
                 <a href="{{ url('/tracking') }}" class="text-orange-600 hover:underline font-semibold">Reset Pencarian</a>
@@ -72,7 +88,7 @@
                                 </span>
                             </div>
                             <h2 class="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
-                                <span>{{ $order->customer_name }}</span>
+                                <span>{{ $maskedName ?: $order->customer_name }}</span>
                             </h2>
                             <p class="text-xs text-slate-400 mt-1 flex items-center gap-2">
                                 <span><i class="fa-regular fa-calendar text-[11px]"></i> Tanggal Pesan: {{ $order->created_at->format('d M Y - H:i') }} WIB</span>
@@ -307,7 +323,7 @@
                             <div class="pt-3 border-t border-slate-200/60">
                                 <span class="text-[10px] font-bold text-slate-400 uppercase block mb-0.5">Alamat Pengiriman</span>
                                 <div class="text-xs text-slate-700 font-medium leading-relaxed bg-white p-2.5 rounded-xl border border-slate-200/60">
-                                    {{ $order->address }}
+                                    {{ $maskedAddress ?: $order->address }}
                                 </div>
                             </div>
 
@@ -370,7 +386,11 @@
                             <div class="flex items-center gap-2">
                                 <span class="font-bold text-slate-800 text-sm">#ORD-{{ str_pad($oItem->id, 5, '0', STR_PAD_LEFT) }}</span>
                                 <span class="text-xs text-slate-400">•</span>
-                                <span class="text-xs font-semibold text-slate-700">{{ $oItem->customer_name }}</span>
+                                @php
+                                    $itemName = trim((string) $oItem->customer_name);
+                                    $itemMasked = mb_strlen($itemName) > 2 ? mb_substr($itemName, 0, 2) . str_repeat('*', min(5, mb_strlen($itemName) - 2)) : $itemName;
+                                @endphp
+                                <span class="text-xs font-semibold text-slate-700">{{ $itemMasked }}</span>
                                 <span class="px-2 py-0.5 rounded-md text-[10px] font-bold border {{ $oItem->status_badge_color }}">
                                     {{ $oItem->status_label }}
                                 </span>
@@ -382,7 +402,11 @@
                             </div>
                         </div>
 
-                        <a href="{{ url('/tracking?search=' . $oItem->id) }}" class="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-orange-600 bg-orange-50 hover:bg-orange-100 border border-orange-200 px-4 py-2 rounded-xl transition shrink-0">
+                        @php
+                            $oDigits = preg_replace('/\D/', '', (string) $oItem->customer_wa);
+                            $oLast4 = strlen($oDigits) >= 4 ? substr($oDigits, -4) : '';
+                        @endphp
+                        <a href="{{ url('/tracking?search=' . $oItem->id . '&wa_last4=' . $oLast4) }}" class="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-orange-600 bg-orange-50 hover:bg-orange-100 border border-orange-200 px-4 py-2 rounded-xl transition shrink-0">
                             <span>Buka Progres</span>
                             <i class="fa-solid fa-arrow-right text-[10px]"></i>
                         </a>

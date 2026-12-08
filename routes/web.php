@@ -9,14 +9,16 @@ Route::get('/', [FrontController::class, 'home']);
 Route::get('/menu', [FrontController::class, 'menu']);
 Route::get('/menu/{id}', [FrontController::class, 'menuDetail']);
 Route::get('/checkout', [FrontController::class, 'checkout']);
-Route::post('/checkout/process', [FrontController::class, 'processCheckout']);
-Route::post('/checkout/verify-payment', [FrontController::class, 'verifyPayment']);
-Route::get('/tracking', [FrontController::class, 'tracking'])->name('tracking');
+Route::post('/checkout/process', [FrontController::class, 'processCheckout'])->middleware('throttle:10,1');
+Route::post('/checkout/verify-payment', [FrontController::class, 'verifyPayment'])->middleware('throttle:10,1');
+Route::get('/tracking', [FrontController::class, 'tracking'])->middleware('throttle:20,1')->name('tracking');
 
 // Paket Menu Katering & Smart Optimizer
 Route::get('/packages', [PackageController::class, 'index']);
 Route::get('/packages/{slug}', [PackageController::class, 'detail']);
 Route::post('/api/packages/optimize', [PackageController::class, 'optimize']);
+Route::post('/api/packages/optimize-snack', [PackageController::class, 'optimizeSnack']);
+Route::post('/api/packages/optimize-nasi-box', [PackageController::class, 'optimizeNasiBox']);
 
 // Admin Routes
 Route::get('/admin/login', [AdminController::class, 'showLogin'])->name('login');
@@ -48,12 +50,24 @@ Route::middleware('auth')->prefix('admin')->group(function() {
     Route::get('/recommender', [AdminController::class, 'budgetRecommender']);
     Route::post('/recommender/calculate', [AdminController::class, 'calculateBudgetRecommendation']);
 
-    // Data Penjualan Historis 3 Tahun & Import CSV
+    // Data Penjualan Historis 3 Tahun & Import CSV Bertahap
     Route::get('/historical-sales', [AdminController::class, 'historicalSales']);
     Route::get('/historical-sales/template', [AdminController::class, 'downloadSalesTemplate']);
     Route::post('/historical-sales/import', [AdminController::class, 'importHistoricalSales']);
+    Route::post('/historical-sales/import/stage', [AdminController::class, 'stageHistoricalImport']);
+    Route::post('/historical-sales/import/{batchId}/validate', [AdminController::class, 'validateHistoricalImport']);
+    Route::post('/historical-sales/import/{batchId}/commit', [AdminController::class, 'commitHistoricalImport']);
+    Route::post('/historical-sales/import/{batchId}/rollback', [AdminController::class, 'rollbackHistoricalImport']);
     Route::post('/historical-sales/recalculate', [AdminController::class, 'recalculateWeights']);
-    Route::delete('/historical-sales/truncate', [AdminController::class, 'truncateHistoricalSales']);
+
+    // Manajemen Kategori Katalog Menu (Parent-Child)
+    Route::get('/categories', [AdminController::class, 'categoriesIndex']);
+    Route::post('/categories', [AdminController::class, 'storeCategory']);
+    Route::post('/categories/{id}/toggle', [AdminController::class, 'toggleCategory']);
+
+    // Konfigurasi Smart Snack Optimizer
+    Route::get('/snack-config', [AdminController::class, 'snackConfigIndex']);
+    Route::post('/snack-config', [AdminController::class, 'saveSnackConfig']);
 
     // Biaya Produksi & HPP
     Route::get('/hpp', [AdminController::class, 'hppManagement']);
@@ -76,7 +90,7 @@ Route::middleware('auth')->prefix('admin')->group(function() {
 Route::get('/api/calendar', [AdminController::class, 'calendarData']);
 
 // Public API: Chatbot
-Route::post('/api/chatbot', [\App\Http\Controllers\ChatbotController::class, 'chat']);
+Route::post('/api/chatbot', [\App\Http\Controllers\ChatbotController::class, 'chat'])->middleware('throttle:30,1');
 
 // Midtrans Webhook Notification Handler (Support both web & api paths)
 Route::post('/payment/notification', [FrontController::class, 'paymentNotification']);

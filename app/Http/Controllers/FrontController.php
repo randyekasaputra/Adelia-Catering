@@ -25,9 +25,67 @@ class FrontController extends Controller
         return view('home');
     }
 
-    public function menu() {
-        $menus = Menu::all();
-        return view('menu', compact('menus'));
+    public function menu(Request $request) {
+        $query = \App\Models\Menu::query()->where('is_active', true);
+
+        $search      = trim((string) $request->input('search', ''));
+        $category    = $request->input('category', 'all');
+        $subcategory = $request->input('subcategory', 'all');
+        $minPrice    = $request->input('min_price');
+        $maxPrice    = $request->input('max_price');
+        $sort        = $request->input('sort', 'default');
+
+        if ($search !== '') {
+            $query->where('name', 'like', "%{$search}%");
+        }
+
+        if ($category === 'makanan_utama' || $category === 'makanan') {
+            $query->where('category', '!=', 'snack');
+        } elseif ($category === 'snack') {
+            $query->where('category', 'snack');
+        }
+
+        if ($subcategory !== 'all' && is_numeric($subcategory)) {
+            $query->where('menu_category_id', (int) $subcategory);
+        }
+
+        if ($minPrice !== null && $minPrice !== '' && is_numeric($minPrice)) {
+            $query->where('price', '>=', (int) $minPrice);
+        }
+        if ($maxPrice !== null && $maxPrice !== '' && is_numeric($maxPrice)) {
+            $query->where('price', '<=', (int) $maxPrice);
+        }
+
+        if ($sort === 'price_asc') {
+            $query->orderBy('price', 'asc');
+        } elseif ($sort === 'price_desc') {
+            $query->orderBy('price', 'desc');
+        } elseif ($sort === 'popularity') {
+            $query->orderByDesc('popularity_score');
+        } else {
+            $query->orderBy('id', 'asc');
+        }
+
+        $menus = $query->paginate(12)->withQueryString();
+
+        $parentCategories = \Illuminate\Support\Facades\Schema::hasTable('menu_categories')
+            ? \App\Models\MenuCategory::with(['children' => fn($q) => $q->where('is_active', true)])
+                ->whereNull('parent_id')
+                ->where('is_active', true)
+                ->orderBy('sort_order')
+                ->get()
+            : collect();
+
+        $counts = [
+            'all'     => \App\Models\Menu::where('is_active', true)->count(),
+            'makanan' => \App\Models\Menu::where('is_active', true)->where('category', '!=', 'snack')->count(),
+            'snack'   => \App\Models\Menu::where('is_active', true)->where('category', 'snack')->count(),
+        ];
+
+        return view('menu', compact(
+            'menus', 'parentCategories', 'counts',
+            'search', 'category', 'subcategory', 'minPrice', 'maxPrice', 'sort'
+        ));
     }
 
     /**
@@ -64,15 +122,21 @@ class FrontController extends Controller
 
     public function processCheckout(Request $request) {
         $data = $request->validate([
-            'customer_name'  => 'required|string|max:255',
-            'customer_wa'    => 'required|string|max:20',
-            'event_date'     => 'required|date',
-            'address'        => 'required|string',
-            'notes'          => 'nullable|string',
-            'payment_scheme' => 'required|numeric',
-            'total_amount'   => 'required|numeric',
-            'dp_amount'      => 'required|numeric',
-            'items'          => 'required|array',
+            'customer_name'        => 'required|string|max:255',
+            'customer_wa'          => 'required|string|max:20',
+            'event_date'           => 'required|date',
+            'address'              => 'required|string',
+            'notes'                => 'nullable|string',
+            'payment_scheme'       => 'required|in:0.3,0.5,1',
+            'total_amount'         => 'required|numeric|min:1',
+            'dp_amount'            => 'required|numeric|min:1',
+            'items'                => 'required|array|min:1',
+            'items.*.id'           => 'required',
+            'items.*.name'         => 'required|string|max:255',
+            'items.*.qty'          => 'required|integer|min:1|max:5000',
+            'items.*.price'        => 'required|numeric|min:1',
+            'items.*.type'         => 'nullable|string|max:30',
+            'items.*.component_ids'=> 'nullable|array',
         ]);
 
         try {
@@ -122,9 +186,76 @@ class FrontController extends Controller
             }
             // === END BOOKING CALENDAR VALIDATION ===
 
+            // === VERIFIKASI HARGA DI SERVER (ANTI PRICE TAMPERING) ===
+            $verifiedItems = [];
+            $serverTotalAmount = 0;
+
+            foreach ($data['items'] as $item) {
+                $qty = (int) $item['qty'];
+                $itemType = $item['type'] ?? null;
+                $serverUnitPrice = null;
+                $validMenuId = null;
+
+                if ($itemType === 'package') {
+                    $pkg = \App\Models\CateringPackage::find($item['id']);
+                    if ($pkg) {
+                        $serverUnitPrice = (int) $pkg->price;
+                    }
+                } elseif (!empty($item['component_ids']) && is_array($item['component_ids'])) {
+                    $compIds = array_filter(array_map('intval', $item['component_ids']));
+                    if (!empty($compIds)) {
+                        $idCounts = array_count_values($compIds);
+                        $menusById = Menu::whereIn('id', array_keys($idCounts))->pluck('price', 'id');
+                        $sum = 0;
+                        foreach ($idCounts as $cId => $cQty) {
+                            if (isset($menusById[$cId])) {
+                                $sum += ((int) $menusById[$cId]) * $cQty;
+                            }
+                        }
+                        $serverUnitPrice = $sum;
+                    }
+                } else {
+                    // Cek apakah ID cocok dengan Paket Katering (berdasarkan nama) atau Menu satuan
+                    $pkgByName = \App\Models\CateringPackage::where('id', $item['id'])->where('name', $item['name'])->first();
+                    if ($pkgByName) {
+                        $serverUnitPrice = (int) $pkgByName->price;
+                    } else {
+                        $menuObj = Menu::find($item['id']);
+                        if ($menuObj) {
+                            $serverUnitPrice = (int) $menuObj->price;
+                            $validMenuId = $menuObj->id;
+                        }
+                    }
+                }
+
+                // Tolak jika item tidak ditemukan di katalog maupun komponen paket
+                if ($serverUnitPrice === null || $serverUnitPrice <= 0) {
+                    DB::rollBack();
+                    return response()->json([
+                        'success' => false,
+                        'message' => "Item '{$item['name']}' tidak valid atau tidak ditemukan di katalog resmi.",
+                    ], 422);
+                }
+
+                $subtotal = $serverUnitPrice * $qty;
+                $serverTotalAmount += $subtotal;
+
+                $verifiedItems[] = [
+                    'id'        => $item['id'],
+                    'menu_id'   => $validMenuId,
+                    'name'      => $item['name'],
+                    'qty'       => $qty,
+                    'price'     => $serverUnitPrice,
+                    'subtotal'  => $subtotal,
+                ];
+            }
+
+            $schemeRatio = (float) $data['payment_scheme'];
             $schemeLabel = "DP 30%";
-            if ($data['payment_scheme'] == 0.5) $schemeLabel = "DP 50%";
-            if ($data['payment_scheme'] == 1)   $schemeLabel = "Lunas (100%)";
+            if ($schemeRatio == 0.5) $schemeLabel = "DP 50%";
+            if ($schemeRatio == 1.0) $schemeLabel = "Lunas (100%)";
+
+            $serverDpAmount = (int) round($serverTotalAmount * $schemeRatio);
 
             $order = Order::create([
                 'customer_name'  => $data['customer_name'],
@@ -133,37 +264,35 @@ class FrontController extends Controller
                 'address'        => $data['address'],
                 'notes'          => $data['notes'] ?? '',
                 'payment_scheme' => $schemeLabel,
-                'total_amount'   => $data['total_amount'],
-                'dp_amount'      => $data['dp_amount'],
+                'total_amount'   => $serverTotalAmount,
+                'dp_amount'      => $serverDpAmount,
                 'status'         => 'pending',
             ]);
 
             $item_details = [];
-            foreach ($data['items'] as $item) {
-                $validMenuId = Menu::where('id', $item['id'])->exists() ? $item['id'] : null;
-
+            foreach ($verifiedItems as $vItem) {
                 OrderItem::create([
                     'order_id'  => $order->id,
-                    'menu_id'   => $validMenuId,
-                    'menu_name' => $item['name'],
-                    'qty'       => $item['qty'],
-                    'price'     => $item['price'],
-                    'subtotal'  => $item['price'] * $item['qty'],
+                    'menu_id'   => $vItem['menu_id'],
+                    'menu_name' => $vItem['name'],
+                    'qty'       => $vItem['qty'],
+                    'price'     => $vItem['price'],
+                    'subtotal'  => $vItem['subtotal'],
                 ]);
 
                 $item_details[] = [
-                    'id'       => $item['id'],
-                    'price'    => $item['price'],
-                    'quantity' => $item['qty'],
-                    'name'     => mb_strimwidth($item['name'], 0, 47, '...'),
+                    'id'       => $vItem['id'],
+                    'price'    => $vItem['price'],
+                    'quantity' => $vItem['qty'],
+                    'name'     => mb_strimwidth($vItem['name'], 0, 47, '...'),
                 ];
             }
 
             // Jika hanya DP, kirim 1 item DP ke Midtrans agar gross_amount cocok
-            if ($data['dp_amount'] < $data['total_amount']) {
+            if ($serverDpAmount < $serverTotalAmount) {
                 $item_details = [[
                     'id'       => 'DP-' . $order->id,
-                    'price'    => $data['dp_amount'],
+                    'price'    => $serverDpAmount,
                     'quantity' => 1,
                     'name'     => 'Deposit: ' . $schemeLabel,
                 ]];
@@ -172,7 +301,7 @@ class FrontController extends Controller
             $params = [
                 'transaction_details' => [
                     'order_id'     => 'ORD-' . $order->id . '-' . time(),
-                    'gross_amount' => $data['dp_amount'],
+                    'gross_amount' => $serverDpAmount,
                 ],
                 'customer_details' => [
                     'first_name'      => $data['customer_name'],
@@ -278,10 +407,36 @@ class FrontController extends Controller
             return response()->json(['success' => false, 'message' => 'Order not found'], 404);
         }
 
-        $midtransOrderId = $request->input('midtrans_order_id');
-        if ($midtransOrderId) {
+        $midtransOrderId = (string) $request->input('midtrans_order_id', '');
+        if ($midtransOrderId !== '') {
+            // Pastikan midtrans_order_id benar-benar milik order_id yang bersangkutan (format: ORD-{id}-{timestamp})
+            if (!preg_match('/^ORD-' . preg_quote((string) $order->id, '/') . '-\d+$/', $midtransOrderId)) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Midtrans order ID mismatch',
+                ], 403);
+            }
+
             try {
                 $status = \Midtrans\Transaction::status($midtransOrderId);
+                $statusOrderId = (string) ($status->order_id ?? '');
+                if ($statusOrderId !== '' && $statusOrderId !== $midtransOrderId) {
+                    return response()->json([
+                        'success' => false,
+                        'message' => 'Midtrans order ID mismatch',
+                    ], 403);
+                }
+
+                if (isset($status->gross_amount)) {
+                    $statusGross = (int) round((float) $status->gross_amount);
+                    if ($statusGross !== (int) $order->dp_amount) {
+                        return response()->json([
+                            'success' => false,
+                            'message' => 'Payment amount mismatch',
+                        ], 403);
+                    }
+                }
+
                 $txStatus = $status->transaction_status ?? '';
                 $fraudStatus = $status->fraud_status ?? '';
                 $payType = $status->payment_type ?? $request->input('payment_type');
@@ -310,53 +465,114 @@ class FrontController extends Controller
 
     /**
      * Halaman Publik: Lacak Progres & Tahapan Pesanan (Milestone Tracking)
+     * Dilindungi verifikasi 4 digit terakhir No. WhatsApp + Data Masking (Anti-IDOR & PII Protection)
      */
     public function tracking(Request $request)
     {
         $search = trim($request->input('search') ?? $request->input('q') ?? '');
+        $waLast4 = preg_replace('/\D/', '', (string) $request->input('wa_last4', ''));
         $order = null;
         $orderList = collect();
         $searched = false;
+        $verificationError = null;
+        $maskedName = '';
+        $maskedAddress = '';
+        $maskedDriverPhone = '';
 
         if (!empty($search)) {
             $searched = true;
 
-            // Bersihkan format (hilangkan # jika ada)
-            $cleanInput = ltrim($search, '#');
+            // Bersihkan format (hilangkan # atau #ORD- jika ada)
+            $cleanInput = preg_replace('/^#?(ORD-)?/i', '', $search);
+            $cleanInput = trim($cleanInput);
 
-            // Cek jika murni angka pendek (kemungkinan Order ID)
+            // 1. Pencarian menggunakan ID Pesanan (angka pendek 1-6 digit) -> WAJIB verifikasi 4 digit terakhir No. WA
             if (is_numeric($cleanInput) && (int) $cleanInput > 0 && strlen($cleanInput) <= 6) {
-                $order = Order::with('items.menu')->find((int) $cleanInput);
-            }
+                if (strlen($waLast4) !== 4) {
+                    $verificationError = 'Demi privasi pelanggan, masukkan 4 digit terakhir nomor WhatsApp yang digunakan saat pemesanan.';
+                } else {
+                    $candidate = Order::with('items.menu')->find((int) $cleanInput);
+                    $orderWaDigits = $candidate ? preg_replace('/\D/', '', (string) $candidate->customer_wa) : '';
+                    $expectedLast4 = strlen($orderWaDigits) >= 4 ? substr($orderWaDigits, -4) : '';
 
-            // Jika belum ketemu atau input mirip nomor WhatsApp
-            if (!$order) {
-                $digits = preg_replace('/\D/', '', $cleanInput);
-                $queryDigits = $digits;
-                if (str_starts_with($queryDigits, '62')) {
-                    $queryDigits = '0' . substr($queryDigits, 2);
-                } elseif (str_starts_with($queryDigits, '0')) {
-                    $queryDigits = substr($queryDigits, 1);
+                    if ($candidate && $expectedLast4 !== '' && hash_equals($expectedLast4, $waLast4)) {
+                        $order = $candidate;
+                    } else {
+                        $verificationError = 'ID Pesanan tidak ditemukan atau 4 digit terakhir nomor WhatsApp tidak sesuai.';
+                    }
                 }
+            } else {
+                // 2. Pencarian menggunakan Nomor WhatsApp Lengkap (minimal 8 digit untuk mencegah enumerasi)
+                $digits = preg_replace('/\D/', '', $cleanInput);
+                if (strlen($digits) < 8) {
+                    $verificationError = 'Masukkan minimal 8 digit nomor WhatsApp lengkap, atau gunakan ID Pesanan beserta 4 digit terakhir nomor WhatsApp.';
+                } else {
+                    $queryDigits = $digits;
+                    if (str_starts_with($queryDigits, '62')) {
+                        $queryDigits = '0' . substr($queryDigits, 2);
+                    } elseif (str_starts_with($queryDigits, '0')) {
+                        $queryDigits = substr($queryDigits, 1);
+                    }
 
-                $orderList = Order::with('items.menu')
-                    ->where(function ($q) use ($cleanInput, $queryDigits, $digits) {
-                        $q->where('customer_wa', 'LIKE', "%{$cleanInput}%")
-                          ->orWhere('customer_wa', 'LIKE', "%{$queryDigits}%")
-                          ->orWhere('customer_wa', 'LIKE', "%{$digits}%");
-                    })
-                    ->orderBy('created_at', 'desc')
-                    ->take(10)
-                    ->get();
+                    $orderList = Order::with('items.menu')
+                        ->where(function ($q) use ($cleanInput, $queryDigits, $digits) {
+                            $q->where('customer_wa', 'LIKE', "%{$cleanInput}%")
+                              ->orWhere('customer_wa', 'LIKE', "%{$queryDigits}%")
+                              ->orWhere('customer_wa', 'LIKE', "%{$digits}%");
+                        })
+                        ->orderBy('created_at', 'desc')
+                        ->take(10)
+                        ->get();
 
-                if ($orderList->count() === 1) {
-                    $order = $orderList->first();
+                    if ($orderList->count() === 1) {
+                        $order = $orderList->first();
+                    }
                 }
             }
         }
 
-        $adminWa = config('midtrans.admin_wa_number', '6281234567890');
+        if ($order) {
+            $maskedName = $this->maskName($order->customer_name);
+            $maskedAddress = $this->maskAddress($order->address);
+            $maskedDriverPhone = $this->maskPhone($order->driver_phone);
+        }
 
-        return view('tracking', compact('order', 'orderList', 'search', 'searched', 'adminWa'));
+        $adminWa = config('midtrans.admin_wa_number', '6287731932494');
+
+        return view('tracking', compact(
+            'order', 'orderList', 'search', 'waLast4', 'searched',
+            'verificationError', 'maskedName', 'maskedAddress', 'maskedDriverPhone', 'adminWa'
+        ));
+    }
+
+    private function maskName(?string $name): string
+    {
+        $name = trim((string) $name);
+        if ($name === '') return '-';
+        $parts = preg_split('/\s+/', $name);
+        $masked = array_map(function ($word) {
+            $len = mb_strlen($word);
+            if ($len <= 2) return mb_substr($word, 0, 1) . '*';
+            return mb_substr($word, 0, 2) . str_repeat('*', min(5, $len - 2));
+        }, $parts);
+        return implode(' ', $masked);
+    }
+
+    private function maskAddress(?string $address): string
+    {
+        $address = trim((string) $address);
+        if ($address === '') return '-';
+        $len = mb_strlen($address);
+        if ($len <= 10) return mb_substr($address, 0, 4) . '****';
+        return mb_substr($address, 0, 12) . ' **** (Disamarkan demi privasi)';
+    }
+
+    private function maskPhone(?string $phone): string
+    {
+        $digits = preg_replace('/\D/', '', (string) $phone);
+        if ($digits === '') return '';
+        $len = strlen($digits);
+        if ($len <= 6) return substr($digits, 0, 2) . '****';
+        return substr($digits, 0, 4) . '****' . substr($digits, -4);
     }
 }

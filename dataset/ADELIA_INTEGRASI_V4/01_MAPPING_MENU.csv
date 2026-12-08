@@ -1,0 +1,214 @@
+﻿id_katalog,nama_katalog,nama_impor_unik,kategori_usulan,layanan_wsm,satuan,harga_min_rp,harga_max_rp,halaman_pdf,faktor_kapasitas,ada_hpp,baris_detail_v3,menu_id_db,status_mapping,status_sumber
+S001,Roti Konde,Roti Konde,Roti,snack,Unit katalog (verifikasi pcs),3500,3500,2,1,YA,9,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S002,Roti Boy Cup,Roti Boy Cup,Roti,snack,Unit katalog (verifikasi pcs),4900,4900,2,1,YA,7,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S003,Roti Bunga,Roti Bunga,Roti,snack,Unit katalog (verifikasi pcs),3500,3500,2,1,YA,33,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S004,Roti Pisang,Roti Pisang,Roti,snack,Unit katalog (verifikasi pcs),4300,4300,2,1,YA,38,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S005,Roti Gendon,Roti Gendon,Roti,snack,Unit katalog (verifikasi pcs),3500,3500,2,1,YA,2,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S006,Roti Buttercream,Roti Buttercream,Roti,snack,Unit katalog (verifikasi pcs),3700,3700,2,1,YA,34,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S007,Roti Sosis Besar,Roti Sosis Besar,Roti,snack,Unit katalog (verifikasi pcs),4500,4500,3,1,YA,24,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S008,Roti Cup Sosis,Roti Cup Sosis,Roti,snack,Unit katalog (verifikasi pcs),4500,4500,3,1,YA,16,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S009,Roti Kipas,Roti Kipas,Roti,snack,Unit katalog (verifikasi pcs),3800,3800,3,1,YA,9,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S010,Roti Gulung Abon,Roti Gulung Abon,Roti,snack,Unit katalog (verifikasi pcs),4900,4900,3,1,YA,7,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S011,Roti Boy,Roti Boy,Roti,snack,Unit katalog (verifikasi pcs),4000,4000,3,1,YA,3,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S012,Roti Daging,Roti Daging,Roti,snack,Unit katalog (verifikasi pcs),4900,4900,3,1,YA,10,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S013,Roti Cup Coklat,Roti Cup Coklat,Roti,snack,Unit katalog (verifikasi pcs),4000,4000,4,1,YA,9,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S014,Roti Goreng Coklat,Roti Goreng Coklat,Roti,snack,Unit katalog (verifikasi pcs),4200,4200,4,1,YA,11,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S015,Hot Dog,Hot Dog,Roti,snack,Unit katalog (verifikasi pcs),3900,3900,4,1,YA,6,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S016,Roti Pisang Mika,Roti Pisang Mika,Roti,snack,Unit katalog (verifikasi pcs),4800,4800,4,1,YA,15,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S017,Burger,Burger,Roti,snack,Unit katalog (verifikasi pcs),3900,3900,4,1,YA,11,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S018,Roti Pisang Mika Besar,Roti Pisang Mika Besar,Roti,snack,Unit katalog (verifikasi pcs),13000,13000,4,1,YA,18,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S019,Roti Coklat,Roti Coklat,Roti,snack,Unit katalog (verifikasi pcs),3500,3500,5,1,YA,5,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S020,Roti Fla Tengah,Roti Fla Tengah,Roti,snack,Unit katalog (verifikasi pcs),3700,3700,5,1,YA,8,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S021,Roti Full Cream,Roti Full Cream,Roti,snack,Unit katalog (verifikasi pcs),3900,3900,5,1,YA,10,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S022,Roti Fla Samping,Roti Fla Samping,Roti,snack,Unit katalog (verifikasi pcs),3700,3700,5,1,YA,4,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S023,Roti Selai,Roti Selai,Roti,snack,Unit katalog (verifikasi pcs),3200,3200,5,1,YA,8,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S024,Roti Pic Man,Roti Pic Man,Roti,snack,Unit katalog (verifikasi pcs),3700,3700,5,1,YA,19,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S025,Roti Kelapa,Roti Kelapa,Roti,snack,Unit katalog (verifikasi pcs),3700,3700,6,1,YA,6,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S026,Pizza,Pizza,Roti,snack,Unit katalog (verifikasi pcs),3500,3500,6,1,YA,13,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S027,Roti Sosis,Roti Sosis,Roti,snack,Unit katalog (verifikasi pcs),3500,3500,6,1,YA,11,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S028,Roti Sosis Bunga,Roti Sosis Bunga,Roti,snack,Unit katalog (verifikasi pcs),3800,3800,6,1,YA,9,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S029,Roti Abon,Roti Abon,Roti,snack,Unit katalog (verifikasi pcs),4000,4000,6,1,YA,7,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S030,Roti Ayam,Roti Ayam,Roti,snack,Unit katalog (verifikasi pcs),4000,4000,6,1,YA,32,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S031,Donat Blok Pink,Donat Blok Pink,Donat,snack,Unit katalog (verifikasi pcs),4500,4500,7,1,YA,3,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S032,Donat Blok Sate,Donat Blok Sate,Donat,snack,Unit katalog (verifikasi pcs),4600,4600,7,1,YA,4,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S033,Donat Blok Putih,Donat Blok Putih,Donat,snack,Unit katalog (verifikasi pcs),4500,4500,7,1,YA,9,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S034,Donat 3 Warna,Donat 3 Warna,Donat,snack,Unit katalog (verifikasi pcs),4500,4500,7,1,YA,4,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S035,Donat Blok Kacang,Donat Blok Kacang,Donat,snack,Unit katalog (verifikasi pcs),4700,4700,7,1,YA,11,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S036,Croissant Blok,Croissant Blok,Pastry,snack,Unit katalog (verifikasi pcs),3800,3800,7,1,YA,8,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S037,Roti Goreng Ayam,Roti Goreng Ayam,Roti,snack,Unit katalog (verifikasi pcs),4200,4200,8,1,YA,11,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S038,Donat Pink,Donat Pink,Donat,snack,Unit katalog (verifikasi pcs),4500,4500,8,1,YA,26,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S039,Donat Meses,Donat Meses,Donat,snack,Unit katalog (verifikasi pcs),4200,4200,8,1,YA,16,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S040,Donat Keju,Donat Keju,Donat,snack,Unit katalog (verifikasi pcs),4600,4600,8,1,YA,3,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S041,Donat Salju,Donat Salju,Donat,snack,Unit katalog (verifikasi pcs),3500,3500,8,1,YA,5,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S042,Donat Meses Keju,Donat Meses Keju,Donat,snack,Unit katalog (verifikasi pcs),4500,4500,8,1,YA,5,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S043,Croissant Sosis,Croissant Sosis,Pastry,snack,Unit katalog (verifikasi pcs),4000,4000,9,1,YA,10,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S044,Croissant Keju,Croissant Keju,Pastry,snack,Unit katalog (verifikasi pcs),3500,3500,9,1,YA,8,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S045,Pastry Pisang,Pastry Pisang,Pastry,snack,Unit katalog (verifikasi pcs),4200,4200,9,1,YA,14,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S046,Pastry Segitiga,Pastry Segitiga,Pastry,snack,Unit katalog (verifikasi pcs),3500,3500,9,1,YA,5,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S047,Pastry Isi Selai,Pastry Isi Selai,Pastry,snack,Unit katalog (verifikasi pcs),3300,3300,9,1,YA,1,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S048,Pastry Contong,Pastry Contong,Pastry,snack,Unit katalog (verifikasi pcs),3800,3800,9,1,YA,16,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S049,Bomboloni,Bomboloni,Donat,snack,Unit katalog (verifikasi pcs),4000,4000,10,1,YA,9,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S050,Donat Meses Warna,Donat Meses Warna,Donat,snack,Unit katalog (verifikasi pcs),4300,4300,10,1,YA,10,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S051,Donat Blok 3 Warna,Donat Blok 3 Warna,Donat,snack,Unit katalog (verifikasi pcs),4500,4500,10,1,YA,15,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S052,Donat Blok,Donat Blok,Donat,snack,Unit katalog (verifikasi pcs),4500,4500,10,1,YA,6,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S053,Donat Sate,Donat Sate,Donat,snack,Unit katalog (verifikasi pcs),4600,4600,10,1,YA,5,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S054,Bolu Gula Merah,Bolu Gula Merah,Cake dan bolu,snack,Unit katalog (verifikasi pcs),4000,4000,10,1,YA,1,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S055,Pisang Bolen,Pisang Bolen,Pastry,snack,Unit katalog (verifikasi pcs),4200,4200,11,1,YA,5,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S056,Pastry Apel,Pastry Apel,Pastry,snack,Unit katalog (verifikasi pcs),3700,3700,11,1,YA,24,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S057,Sus Fla,Sus Fla,Sus dan pie,snack,Unit katalog (verifikasi pcs),3700,3700,11,1,YA,22,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S058,Sus Coklat,Sus Coklat,Sus dan pie,snack,Unit katalog (verifikasi pcs),3700,3700,11,1,YA,20,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S059,Pie Susu,Pie Susu,Sus dan pie,snack,Unit katalog (verifikasi pcs),3500,3500,11,1,YA,0,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S060,Pie Nanas,Pie Nanas,Sus dan pie,snack,Unit katalog (verifikasi pcs),3500,3500,11,1,YA,10,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S061,Pie Buah,Pie Buah,Sus dan pie,snack,Unit katalog (verifikasi pcs),3500,3500,12,1,YA,1,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S062,Pie Brownies,Pie Brownies,Sus dan pie,snack,Unit katalog (verifikasi pcs),3500,3500,12,1,YA,4,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S063,Eclair,Eclair,Sus dan pie,snack,Unit katalog (verifikasi pcs),3700,3700,12,1,YA,7,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S064,Sus Fla Sate,Sus Fla Sate,Sus dan pie,snack,Unit katalog (verifikasi pcs),4000,4000,12,1,YA,4,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S065,Sus Ayam Selada,Sus Ayam Selada,Sus dan pie,snack,Unit katalog (verifikasi pcs),3800,3800,12,1,YA,5,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S066,Sus Buah Fla,Sus Buah Fla,Sus dan pie,snack,Unit katalog (verifikasi pcs),3900,3900,12,1,YA,9,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S067,Sus Pisang,Sus Pisang,Sus dan pie,snack,Unit katalog (verifikasi pcs),3800,3800,13,1,YA,4,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S068,Sus Gulung Rogut Besar,Sus Gulung Rogut Besar,Sus dan pie,snack,Unit katalog (verifikasi pcs),3900,3900,13,1,YA,8,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S069,Cake Pisang,Cake Pisang,Cake dan bolu,snack,Unit katalog (verifikasi pcs),3500,3500,13,1,YA,5,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S070,Cake Zebra,Cake Zebra,Cake dan bolu,snack,Unit katalog (verifikasi pcs),3700,3700,13,1,YA,14,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S071,Rainbow Cake,Rainbow Cake,Cake dan bolu,snack,Unit katalog (verifikasi pcs),3800,3800,13,1,YA,20,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S072,Cake Keju,Cake Keju [S072],Cake dan bolu,snack,Unit katalog (verifikasi pcs),4000,4000,13,1,YA,6,,PERLU_VERIFIKASI_VARIAN,KATALOG_DAN_ESTIMASI
+S073,Cake Keju,Cake Keju [S073],Cake dan bolu,snack,Unit katalog (verifikasi pcs),3900,3900,14,1,YA,50,,PERLU_VERIFIKASI_VARIAN,KATALOG_DAN_ESTIMASI
+S074,Cake Lapis Pelangi,Cake Lapis Pelangi,Cake dan bolu,snack,Unit katalog (verifikasi pcs),3700,3700,14,1,YA,8,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S075,Brownies Kukus,Brownies Kukus,Cake dan bolu,snack,Unit katalog (verifikasi pcs),3500,3500,14,1,YA,48,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S076,Brownies Keju,Brownies Keju,Cake dan bolu,snack,Unit katalog (verifikasi pcs),4800,4800,14,1,YA,22,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S077,Brownies Ketan Hitam,Brownies Ketan Hitam,Cake dan bolu,snack,Unit katalog (verifikasi pcs),4400,4400,14,1,YA,5,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S078,Bolu Ban,Bolu Ban,Cake dan bolu,snack,Unit katalog (verifikasi pcs),3500,3500,14,1,YA,0,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S079,Chiffon Cake,Chiffon Cake,Cake dan bolu,snack,Unit katalog (verifikasi pcs),3700,3700,15,1,YA,16,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S080,Bakpao,Bakpao,Roti,snack,Unit katalog (verifikasi pcs),3500,3500,15,1,YA,12,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S081,Bolu Gulung Pelangi,Bolu Gulung Pelangi,Cake dan bolu,snack,Unit katalog (verifikasi pcs),3500,3500,15,1,YA,0,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S082,Bolu Gulung Moca,Bolu Gulung Moca,Cake dan bolu,snack,Unit katalog (verifikasi pcs),3500,3500,15,1,YA,13,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S083,Bolu Gulung,Bolu Gulung [S083],Cake dan bolu,snack,Unit katalog (verifikasi pcs),3500,3500,15,1,YA,5,,PERLU_VERIFIKASI_VARIAN,KATALOG_DAN_ESTIMASI
+S084,Bolu Gulung Blok,Bolu Gulung Blok,Cake dan bolu,snack,Unit katalog (verifikasi pcs),3800,3800,15,1,YA,5,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S085,Bolu Gulung Ketan Hitam,Bolu Gulung Ketan Hitam,Cake dan bolu,snack,Unit katalog (verifikasi pcs),4900,4900,16,1,YA,15,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S086,Cake Marmer Kukus,Cake Marmer Kukus,Cake dan bolu,snack,Unit katalog (verifikasi pcs),3800,3800,16,1,YA,5,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S087,Bolu Gulung,Bolu Gulung [S087],Cake dan bolu,snack,Unit katalog (verifikasi pcs),3500,3500,16,1,YA,34,,PERLU_VERIFIKASI_VARIAN,KATALOG_DAN_ESTIMASI
+S088,Bolu Gulung Pandan,Bolu Gulung Pandan,Cake dan bolu,snack,Unit katalog (verifikasi pcs),3500,3500,16,1,YA,9,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S089,Bolu Gulung Moca Kukus,Bolu Gulung Moca Kukus,Cake dan bolu,snack,Unit katalog (verifikasi pcs),3500,3500,16,1,YA,3,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S090,Roll Pandan,Roll Pandan,Cake dan bolu,snack,Unit katalog (verifikasi pcs),3500,3500,16,1,YA,7,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S091,Cake Tutul,Cake Tutul,Cake dan bolu,snack,Unit katalog (verifikasi pcs),3600,3600,17,1,YA,4,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S092,Cake Tutul Hijau,Cake Tutul Hijau,Cake dan bolu,snack,Unit katalog (verifikasi pcs),3600,3600,17,1,YA,10,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S093,Black forest,Black forest,Cake dan bolu,snack,Unit katalog (verifikasi pcs),3500,3500,17,1,YA,10,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S094,Cake Gulung Zebra,Cake Gulung Zebra,Cake dan bolu,snack,Unit katalog (verifikasi pcs),3600,3600,17,1,YA,9,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S095,Black Forest Roll,Black Forest Roll,Cake dan bolu,snack,Unit katalog (verifikasi pcs),3900,3900,17,1,YA,6,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S096,Pelangi,Pelangi,Cake dan bolu,snack,Unit katalog (verifikasi pcs),3800,3800,17,1,YA,3,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S097,Lapis,Lapis,Jajanan lainnya,snack,Unit katalog (verifikasi pcs),4300,4300,18,1,YA,5,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S098,Bolu Gulung Keju,Bolu Gulung Keju,Cake dan bolu,snack,Unit katalog (verifikasi pcs),3900,3900,18,1,YA,5,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S099,Pudding Coklat,Pudding Coklat,Puding,snack,Unit katalog (verifikasi pcs),3500,3500,18,1,YA,1,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S100,Mandarin,Mandarin,Cake dan bolu,snack,Unit katalog (verifikasi pcs),3500,3500,18,1,YA,7,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S101,Putri Salju,Putri Salju,Snack kering,snack,Unit katalog (verifikasi pcs),3500,3500,18,1,YA,8,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S102,Bolu Lapis,Bolu Lapis,Cake dan bolu,snack,Unit katalog (verifikasi pcs),3500,3500,18,1,YA,11,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S103,Agar Agar Busa,Agar Agar Busa,Puding,snack,Unit katalog (verifikasi pcs),3500,3500,19,1,YA,10,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S104,Bolu Kukus,Bolu Kukus,Cake dan bolu,snack,Unit katalog (verifikasi pcs),4400,4400,19,1,YA,1,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S105,Pastel Pisang,Pastel Pisang,Snack gurih,snack,Unit katalog (verifikasi pcs),3700,3700,19,1,YA,8,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S106,Panada,Panada,Snack gurih,snack,Unit katalog (verifikasi pcs),3700,3700,19,1,YA,26,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S107,Pastel Sayur,Pastel Sayur,Snack gurih,snack,Unit katalog (verifikasi pcs),3500,3500,19,1,YA,14,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S108,Pastel Ayam,Pastel Ayam,Snack gurih,snack,Unit katalog (verifikasi pcs),3700,3700,19,1,YA,35,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S109,Samosa Sayur,Samosa Sayur,Snack gurih,snack,Unit katalog (verifikasi pcs),3500,3500,20,1,YA,15,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S110,Samosa Ayam,Samosa Ayam,Snack gurih,snack,Unit katalog (verifikasi pcs),3700,3700,20,1,YA,4,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S111,Pastel Daun Sayur,Pastel Daun Sayur,Snack gurih,snack,Unit katalog (verifikasi pcs),3800,3800,20,1,YA,17,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S112,Pastel Daun Ayam,Pastel Daun Ayam,Snack gurih,snack,Unit katalog (verifikasi pcs),4000,4000,20,1,YA,8,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S113,Pastel Sayur Bulat,Pastel Sayur Bulat,Snack gurih,snack,Unit katalog (verifikasi pcs),3700,3700,20,1,YA,8,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S114,Pastel Ayam Bulat,Pastel Ayam Bulat,Snack gurih,snack,Unit katalog (verifikasi pcs),4000,4000,20,1,YA,15,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S115,Schotel,Schotel,Snack gurih,snack,Unit katalog (verifikasi pcs),3700,3700,21,1,YA,19,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S116,Apem Inggris,Apem Inggris,Jajanan lainnya,snack,Unit katalog (verifikasi pcs),3500,3500,21,1,YA,14,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S117,Apem Jowo,Apem Jowo,Jajanan lainnya,snack,Unit katalog (verifikasi pcs),3500,3500,21,1,YA,4,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S118,Coro Bikang,Coro Bikang,Jajanan lainnya,snack,Unit katalog (verifikasi pcs),4300,4300,21,1,YA,7,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S119,Kue Lumpur,Kue Lumpur,Jajanan lainnya,snack,Unit katalog (verifikasi pcs),4000,4000,21,1,YA,7,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S120,Sosis isi Ayam,Sosis isi Ayam,Snack gurih,snack,Unit katalog (verifikasi pcs),3500,3500,21,1,YA,95,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S121,Lumpia Goreng,Lumpia Goreng,Snack gurih,snack,Unit katalog (verifikasi pcs),3500,3500,22,1,YA,16,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S122,Lumpia Rebung,Lumpia Rebung,Snack gurih,snack,Unit katalog (verifikasi pcs),3700,3700,22,1,YA,19,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S123,Risol Mayo,Risol Mayo,Snack gurih,snack,Unit katalog (verifikasi pcs),3700,3700,22,1,YA,20,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S124,Risoles,Risoles,Snack gurih,snack,Unit katalog (verifikasi pcs),3500,3500,22,1,YA,0,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S125,Lumpia Basah,Lumpia Basah,Snack gurih,snack,Unit katalog (verifikasi pcs),3200,3200,22,1,YA,19,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S126,Martabak,Martabak,Snack gurih,snack,Unit katalog (verifikasi pcs),4000,4000,22,1,YA,23,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S127,Kroket,Kroket,Snack gurih,snack,Unit katalog (verifikasi pcs),3700,3700,23,1,YA,21,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S128,Getuk Lindri,Getuk Lindri,Jajanan lainnya,snack,Unit katalog (verifikasi pcs),3700,3700,23,1,YA,1,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S129,Moto Belong,Moto Belong,Jajanan lainnya,snack,Unit katalog (verifikasi pcs),3600,3600,23,1,YA,14,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S130,Klepon,Klepon,Jajanan lainnya,snack,Unit katalog (verifikasi pcs),4000,4000,23,1,YA,15,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S131,Sentiling,Sentiling,Jajanan lainnya,snack,Unit katalog (verifikasi pcs),3700,3700,23,1,YA,11,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S132,Tiwul Singapore,Tiwul Singapore,Jajanan lainnya,snack,Unit katalog (verifikasi pcs),3500,3500,23,1,YA,17,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S133,Cantik Manis,Cantik Manis,Jajanan lainnya,snack,Unit katalog (verifikasi pcs),3600,3600,24,1,YA,4,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S134,Wajik,Wajik,Jajanan lainnya,snack,Unit katalog (verifikasi pcs),4000,4000,24,1,YA,6,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S135,Nagasari Daun,Nagasari Daun,Jajanan lainnya,snack,Unit katalog (verifikasi pcs),4000,4000,24,1,YA,9,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S136,Arem Arem Tahu,Arem Arem Tahu,Snack gurih,snack,Unit katalog (verifikasi pcs),4000,4000,24,1,YA,48,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S137,Arem Arem Ayam,Arem Arem Ayam,Snack gurih,snack,Unit katalog (verifikasi pcs),4500,4500,24,1,YA,32,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S138,Gemblong,Gemblong,Jajanan lainnya,snack,Unit katalog (verifikasi pcs),4000,4000,24,1,YA,19,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S139,Pankuk,Pankuk,Jajanan lainnya,snack,Unit katalog (verifikasi pcs),3800,3800,25,1,YA,9,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S140,Pankuk Pisang,Pankuk Pisang,Jajanan lainnya,snack,Unit katalog (verifikasi pcs),3800,3800,25,1,YA,1,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S141,Pankuk Kelapa,Pankuk Kelapa,Jajanan lainnya,snack,Unit katalog (verifikasi pcs),3500,3500,25,1,YA,5,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S142,Tahu Sayur Basah,Tahu Sayur Basah,Snack gurih,snack,Unit katalog (verifikasi pcs),3200,3200,25,1,YA,1,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S143,Tahu Isi Mie,Tahu Isi Mie,Snack gurih,snack,Unit katalog (verifikasi pcs),3200,3200,25,1,YA,7,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S144,Misoa,Misoa,Snack gurih,snack,Unit katalog (verifikasi pcs),3500,3500,25,1,YA,11,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S145,Sarang Burung,Sarang Burung,Snack gurih,snack,Unit katalog (verifikasi pcs),3500,3500,26,1,YA,11,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S146,Pisang Goreng Krispi,Pisang Goreng Krispi,Jajanan lainnya,snack,Unit katalog (verifikasi pcs),3700,3700,26,1,YA,14,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S147,Tahu Bakso,Tahu Bakso,Snack gurih,snack,Unit katalog (verifikasi pcs),4500,4500,26,1,YA,30,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S148,Tahu Susur Goreng,Tahu Susur Goreng,Snack gurih,snack,Unit katalog (verifikasi pcs),3600,3600,26,1,YA,26,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S149,Kura Kura,Kura Kura,Jajanan lainnya,snack,Unit katalog (verifikasi pcs),3600,3600,26,1,YA,9,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S150,Mendut,Mendut,Jajanan lainnya,snack,Unit katalog (verifikasi pcs),3600,3600,26,1,YA,8,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S151,Onde Onde,Onde Onde,Jajanan lainnya,snack,Unit katalog (verifikasi pcs),3500,3500,27,1,YA,4,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S152,Lemper,Lemper,Snack gurih,snack,Unit katalog (verifikasi pcs),4100,4100,27,1,YA,30,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S153,Semar Mendem,Semar Mendem,Snack gurih,snack,Unit katalog (verifikasi pcs),3800,3800,27,1,YA,6,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S154,Ketan Goreng,Ketan Goreng,Jajanan lainnya,snack,Unit katalog (verifikasi pcs),3700,3700,27,1,YA,2,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S155,Nagasari Bandung,Nagasari Bandung,Jajanan lainnya,snack,Unit katalog (verifikasi pcs),3600,3600,27,1,YA,1,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S156,Muffin,Muffin,Cake dan bolu,snack,Unit katalog (verifikasi pcs),4000,4000,27,1,YA,22,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S157,Cake Pyramid Gulung,Cake Pyramid Gulung,Cake dan bolu,snack,Unit katalog (verifikasi pcs),4600,4600,28,1,YA,18,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S158,Roti 3 Rasa,Roti 3 Rasa,Roti,snack,Unit katalog (verifikasi pcs),3800,3800,28,1,YA,8,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S159,Sus Gulung Rogut,Sus Gulung Rogut,Sus dan pie,snack,Unit katalog (verifikasi pcs),3500,3500,28,1,YA,3,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S160,Pudding Buah,Pudding Buah,Puding,snack,Unit katalog (verifikasi pcs),3600,3600,28,1,YA,20,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S161,Cake Pyramid,Cake Pyramid,Cake dan bolu,snack,Unit katalog (verifikasi pcs),4600,4600,28,1,YA,3,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S162,Rainbow Cake Gulung,Rainbow Cake Gulung,Cake dan bolu,snack,Unit katalog (verifikasi pcs),3800,3800,28,1,YA,30,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S163,Roti 5 Rasa,Roti 5 Rasa,Roti,snack,Unit katalog (verifikasi pcs),23000,23000,29,1,YA,7,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S164,Cheese Stick,Cheese Stick,Snack kering,snack,Unit katalog (verifikasi pcs),2000,2000,29,1,YA,0,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S165,Keripik Tempe,Keripik Tempe,Snack kering,snack,Unit katalog (verifikasi pcs),2000,2000,29,1,YA,8,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S166,Stik Bawang,Stik Bawang,Snack kering,snack,Unit katalog (verifikasi pcs),2000,2000,29,1,YA,1,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S167,Gado-Gado,Gado-Gado,Jajanan lainnya,snack,Unit katalog (verifikasi pcs),2000,2000,29,1,YA,7,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+S168,Tortila,Tortila,Snack kering,snack,Unit katalog (verifikasi pcs),2000,2000,29,1,YA,2,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+B01,20 x 20 x 9 cm,20 x 20 x 9 cm,Kemasan,,box,3000,3000,30,0,YA,0,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+B02,18 x 18 x 7 cm,18 x 18 x 7 cm,Kemasan,,box,2000,2000,30,0,YA,119,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+B03,15 x 15 x 7 cm,15 x 15 x 7 cm,Kemasan,,box,1800,1800,30,0,YA,313,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+B04,14 x 10 x 7 cm,14 x 10 x 7 cm [B04],Kemasan,,box,1300,1300,30,0,YA,0,,PERLU_VERIFIKASI_VARIAN,KATALOG_DAN_ESTIMASI
+B05,16 x 12 x 7 cm,16 x 12 x 7 cm,Kemasan,,box,1500,1500,30,0,YA,38,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+B06,25 x 15 x 6 cm,25 x 15 x 6 cm,Kemasan,,box,3000,3000,30,0,YA,0,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+B07,14 x 10 x 7 cm,14 x 10 x 7 cm [B07],Kemasan,,box,1000,1000,31,0,YA,0,,PERLU_VERIFIKASI_VARIAN,KATALOG_DAN_ESTIMASI
+P001,Hantaran Roti Pisang - kecil,Hantaran Roti Pisang - kecil,Hantaran,,box,70000,70000,32,25,YA,5,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+P002,Hantaran Roti Pisang - besar,Hantaran Roti Pisang - besar,Hantaran,,box,80000,80000,32,15,YA,4,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+P003,Hantaran Pastry Kacang Segitiga,Hantaran Pastry Kacang Segitiga,Hantaran,,box,115000,115000,32,30,YA,40,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+P004,Hantaran Pastry Pisang,Hantaran Pastry Pisang,Hantaran,,box,135000,135000,32,30,YA,6,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+P005,Hantaran Cake Keju,Hantaran Cake Keju,Hantaran,,box,80000,80000,32,30,YA,3,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+P006,Hantaran Brownies,Hantaran Brownies,Hantaran,,box,80000,80000,33,30,YA,1,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+P007,Hantaran Bakpao Mini,Hantaran Bakpao Mini,Hantaran,,box,65000,65000,33,25,YA,10,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+P008,Hantaran Bolu Gulung,Hantaran Bolu Gulung,Hantaran,,box,115000,115000,33,30,YA,6,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+P009,Nampan Transit,Nampan Transit,Transit,,nampan,80000,100000,34,,TIDAK,0,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+P010,Nasi Box Ayam Bakar,Nasi Box Ayam Bakar,Lunch,nasi_box,box,27000,27000,35,1,YA,11,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+P011,Nasi Box Rames,Nasi Box Rames,Lunch,nasi_box,box,25000,25000,35,1,YA,19,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+P012,Nasi Box Ayam Kremes,Nasi Box Ayam Kremes,Lunch,nasi_box,box,27000,27000,35,1,YA,24,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+P013,Nasi Box Rendang,Nasi Box Rendang,Lunch,nasi_box,box,27000,27000,36,1,YA,5,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+P014,Nasi Box Ikan Bakar,Nasi Box Ikan Bakar,Lunch,nasi_box,box,25000,25000,36,1,YA,34,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+P015,Nasi Box Ikan Pepes,Nasi Box Ikan Pepes,Lunch,nasi_box,box,25000,25000,36,1,YA,1,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+P016,Nasi Box Ikan Goreng,Nasi Box Ikan Goreng,Lunch,nasi_box,box,25000,25000,37,1,YA,46,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+P017,Nasi Box Udang Tempura,Nasi Box Udang Tempura,Lunch,nasi_box,box,25000,25000,37,1,YA,70,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+P018,Nasi Box Bandeng Presto,Nasi Box Bandeng Presto,Lunch,nasi_box,box,25000,25000,37,1,YA,39,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+P019,Nasi Box Ayam Katsu,Nasi Box Ayam Katsu,Lunch,nasi_box,box,25000,25000,38,1,YA,34,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+P020,Nasi Liwet Solo,Nasi Liwet Solo,Lunch,nasi_box,box,25000,25000,38,1,YA,18,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+P021,Nasi Kuning,Nasi Kuning,Lunch,nasi_box,box,25000,25000,38,1,YA,37,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+P022,Nasi Uduk,Nasi Uduk,Lunch,nasi_box,box,25000,25000,39,1,YA,48,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+P023,Nasi Uraban,Nasi Uraban,Lunch,nasi_box,box,25000,25000,39,1,YA,4,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+P024,Berkat Rames,Berkat Rames,Berkat,,box,49000,49000,40,4,YA,26,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+P025,Berkat Ayam Bakar,Berkat Ayam Bakar,Berkat,,box,49000,49000,40,4,YA,71,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+P026,Berkat Rames Ayam Bakar,Berkat Rames Ayam Bakar,Berkat,,box,51000,51000,40,4,YA,53,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+P027,Paket Mapati / Mitoni,Paket Mapati / Mitoni,Acara khusus,,paket,52000,52000,41,10,YA,30,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+P028,Tumpeng Nasi Kuning,Tumpeng Nasi Kuning,Tumpeng,,paket,300000,300000,41,30,YA,3,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+P029,Tumpeng Nasi Putih,Tumpeng Nasi Putih,Tumpeng,,paket,300000,300000,41,30,YA,4,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+P030,Dekem Ayam Jago,Dekem Ayam Jago,Dekem ayam,,ekor,150000,170000,42,,TIDAK,0,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+P031,Dekem Ayam Betina,Dekem Ayam Betina,Dekem ayam,,ekor,110000,125000,42,,TIDAK,0,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+P032,Paket Tumpeng Nasi Kuning,Paket Tumpeng Nasi Kuning,Tumpeng,,paket,450000,450000,42,40,YA,16,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+P033,Paket Tumpeng Nasi Putih,Paket Tumpeng Nasi Putih,Tumpeng,,paket,450000,450000,42,40,YA,22,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+P034,Paket Berkat Aqiqah,Paket Berkat Aqiqah,Aqiqah,,paket,40000,40000,43,4,YA,30,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+A01,Kambing Jantan,Kambing Jantan,Aqiqah / jasa,,ekor,3000000,3500000,43,,TIDAK,0,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+A02,Kambing Betina,Kambing Betina,Aqiqah / jasa,,ekor,2500000,3000000,43,,TIDAK,0,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+A03,Biaya Masak,Biaya Masak,Aqiqah / jasa,,jasa,175000,175000,43,,TIDAK,0,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI
+A04,Biaya Sembelih & Bedeki,Biaya Sembelih & Bedeki,Aqiqah / jasa,,jasa,160000,160000,43,,TIDAK,0,,BELUM_DIPETAKAN,KATALOG_DAN_ESTIMASI

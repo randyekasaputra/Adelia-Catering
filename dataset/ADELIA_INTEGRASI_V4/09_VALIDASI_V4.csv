@@ -1,0 +1,18 @@
+﻿pengujian,hasil,status
+Master: ID unik,213,LULUS
+Alias unik,213,LULUS
+HPP lengkap & estimasi,206,LULUS
+Header unik,1500,LULUS
+Distribusi tahunan,"{'2023': 450, '2024': 500, '2025': 550}",LULUS
+Detail unik & FK sumber,3198,LULUS
+Kunci nama importer unik setelah alias,3198,LULUS
+"Detail: harga, HPP, biaya, surplus, kapasitas",,LULUS
+Header = total detail,,LULUS
+Tanggal & lead time,,LULUS
+Kapasitas maksimal per tanggal acara,2450,LULUS
+Kalender 1096 hari dan rekonsiliasi,,LULUS
+Semua data transaksi ditandai sintetis/test,,LULUS
+Detail V3 tidak berubah (kecuali alias impor),,LULUS
+Header V3 tidak berubah,,LULUS
+"WSM independen: volume, frekuensi, normalisasi, utilitas",182,LULUS
+Paket sumber V1,34,LULUS

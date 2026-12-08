@@ -17,48 +17,75 @@ class Menu extends Model
         'calories'         => 'integer',
         'popularity_score' => 'double',
         'utility_score'    => 'double',
+        'is_active'        => 'boolean',
+        'is_demo'          => 'boolean',
     ];
 
     /**
-     * Harga Pokok Produksi (HPP) efektif:
-     * Jika kolom hpp > 0 gunakan nilai tersebut, jika belum diisi gunakan estimasi Full Costing (~68% harga jual, dibulatkan ratusan).
+     * Harga Pokok Produksi (HPP) aktual yang berlaku.
+     * Mengembalikan null jika HPP belum tersedia (tidak mengasumsikan persentase harga jual).
      */
-    public function getEffectiveHppAttribute(): int
+    public function getEffectiveHppAttribute(): ?int
     {
-        if (!empty($this->hpp) && $this->hpp > 0) {
+        if ($this->hpp !== null && $this->hpp > 0) {
             return (int) $this->hpp;
         }
-        return (int) (round(($this->price * 0.68) / 100) * 100);
+        return null;
     }
 
     /**
-     * Keuntungan per porsi (Harga Jual - HPP)
+     * Keuntungan per porsi (Harga Jual - HPP).
+     * Mengembalikan null jika HPP belum tersedia; mengizinkan nilai negatif jika HPP > Harga Jual.
      */
-    public function getProfitAttribute(): int
+    public function getProfitAttribute(): ?int
     {
-        return max(0, (int) $this->price - $this->effective_hpp);
+        $hpp = $this->effective_hpp;
+        if ($hpp === null) {
+            return null;
+        }
+        return (int) $this->price - $hpp;
     }
 
     /**
-     * Persentase margin keuntungan terhadap harga jual
+     * Persentase margin keuntungan terhadap harga jual.
      */
-    public function getProfitMarginPercentAttribute(): float
+    public function getProfitMarginPercentAttribute(): ?float
     {
-        if ($this->price <= 0) {
-            return 0.0;
+        if ($this->price <= 0 || $this->profit === null) {
+            return null;
         }
         return round(($this->profit / $this->price) * 100, 1);
     }
 
     /**
-     * Nilai utilitas gabungan (Weighted Sum Popularitas & Keuntungan)
+     * Nilai utilitas gabungan WSM (mengembalikan null jika belum dihitung).
      */
-    public function getEffectiveUtilityAttribute(): float
+    public function getEffectiveUtilityAttribute(): ?float
     {
-        if (!empty($this->utility_score) && $this->utility_score > 0) {
+        if ($this->utility_score !== null && $this->utility_score > 0) {
             return (float) $this->utility_score;
         }
-        return (float) ($this->popularity_score ?: 75.0);
+        return null;
+    }
+
+    public function menuCategory()
+    {
+        return $this->belongsTo(MenuCategory::class, 'menu_category_id');
+    }
+
+    public function priceHistories()
+    {
+        return $this->hasMany(MenuPriceHistory::class)->orderByDesc('effective_from');
+    }
+
+    public function hppHistories()
+    {
+        return $this->hasMany(MenuHppHistory::class)->orderByDesc('effective_from');
+    }
+
+    public function scopeActive($query)
+    {
+        return $query->where('is_active', true);
     }
 
     /**

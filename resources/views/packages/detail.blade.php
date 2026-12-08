@@ -101,7 +101,7 @@
 <script>
     function addFixedPackageToCart(pkgId, name, price) {
         const cart = getCart();
-        const existing = cart.find(i => i.id === pkgId);
+        const existing = cart.find(i => i.id === pkgId && i.type === 'package');
         if (existing) {
             existing.qty += 1;
         } else {
@@ -109,7 +109,8 @@
                 id: pkgId,
                 name: name,
                 price: price,
-                qty: 1
+                qty: 1,
+                type: 'package'
             });
         }
         saveCart(cart);

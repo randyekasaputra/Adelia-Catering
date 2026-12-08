@@ -1,0 +1,214 @@
+﻿id_katalog,nama_produk,kategori,satuan,harga_min_rp,harga_max_rp,halaman_pdf,bahan_pengadaan_rp,kemasan_rp,tenaga_kerja_rp,overhead_rp,hpp_estimasi_rp,laba_kotor_estimasi_rp,nonproduksi_estimasi_rp,surplus_estimasi_rp,status_sumber,catatan,faktor_kapasitas,masuk_simulasi
+S001,Roti Konde,Roti,Unit katalog (verifikasi pcs),3500,3500,2,2150,150,550,300,3150,350,100,250,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S002,Roti Boy Cup,Roti,Unit katalog (verifikasi pcs),4900,4900,2,3050,150,750,400,4350,550,200,350,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S003,Roti Bunga,Roti,Unit katalog (verifikasi pcs),3500,3500,2,2150,100,500,250,3000,500,150,350,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S004,Roti Pisang,Roti,Unit katalog (verifikasi pcs),4300,4300,2,2650,150,650,350,3800,500,150,350,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S005,Roti Gendon,Roti,Unit katalog (verifikasi pcs),3500,3500,2,1950,100,500,250,2800,700,150,550,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S006,Roti Buttercream,Roti,Unit katalog (verifikasi pcs),3700,3700,2,2300,150,550,300,3300,400,150,250,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S007,Roti Sosis Besar,Roti,Unit katalog (verifikasi pcs),4500,4500,3,2600,150,650,350,3750,750,150,600,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S008,Roti Cup Sosis,Roti,Unit katalog (verifikasi pcs),4500,4500,3,2850,150,700,350,4050,450,150,300,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S009,Roti Kipas,Roti,Unit katalog (verifikasi pcs),3800,3800,3,2150,100,550,300,3100,700,100,600,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S010,Roti Gulung Abon,Roti,Unit katalog (verifikasi pcs),4900,4900,3,3000,150,750,400,4300,600,150,450,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S011,Roti Boy,Roti,Unit katalog (verifikasi pcs),4000,4000,3,2200,150,550,300,3200,800,150,650,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S012,Roti Daging,Roti,Unit katalog (verifikasi pcs),4900,4900,3,2850,150,700,350,4050,850,150,700,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S013,Roti Cup Coklat,Roti,Unit katalog (verifikasi pcs),4000,4000,4,2250,150,550,300,3250,750,100,650,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S014,Roti Goreng Coklat,Roti,Unit katalog (verifikasi pcs),4200,4200,4,2450,150,600,300,3500,700,150,550,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S015,Hot Dog,Roti,Unit katalog (verifikasi pcs),3900,3900,4,2150,100,550,300,3100,800,150,650,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S016,Roti Pisang Mika,Roti,Unit katalog (verifikasi pcs),4800,4800,4,3000,150,750,400,4300,500,150,350,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S017,Burger,Roti,Unit katalog (verifikasi pcs),3900,3900,4,2350,150,550,300,3350,550,100,450,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S018,Roti Pisang Mika Besar,Roti,Unit katalog (verifikasi pcs),13000,13000,4,8100,450,1950,1050,11550,1450,500,950,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S019,Roti Coklat,Roti,Unit katalog (verifikasi pcs),3500,3500,5,2050,100,500,250,2900,600,150,450,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S020,Roti Fla Tengah,Roti,Unit katalog (verifikasi pcs),3700,3700,5,2200,150,550,300,3200,500,100,400,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S021,Roti Full Cream,Roti,Unit katalog (verifikasi pcs),3900,3900,5,2350,150,550,300,3350,550,150,400,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S022,Roti Fla Samping,Roti,Unit katalog (verifikasi pcs),3700,3700,5,2300,150,550,300,3300,400,100,300,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S023,Roti Selai,Roti,Unit katalog (verifikasi pcs),3200,3200,5,1800,100,450,250,2600,600,150,450,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S024,Roti Pic Man,Roti,Unit katalog (verifikasi pcs),3700,3700,5,2100,100,500,250,2950,750,150,600,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S025,Roti Kelapa,Roti,Unit katalog (verifikasi pcs),3700,3700,6,2300,150,550,300,3300,400,100,300,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S026,Pizza,Roti,Unit katalog (verifikasi pcs),3500,3500,6,2050,100,500,250,2900,600,150,450,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S027,Roti Sosis,Roti,Unit katalog (verifikasi pcs),3500,3500,6,2200,100,500,250,3050,450,150,300,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S028,Roti Sosis Bunga,Roti,Unit katalog (verifikasi pcs),3800,3800,6,2150,150,550,300,3150,650,150,500,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S029,Roti Abon,Roti,Unit katalog (verifikasi pcs),4000,4000,6,2200,150,550,300,3200,800,150,650,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S030,Roti Ayam,Roti,Unit katalog (verifikasi pcs),4000,4000,6,2500,150,600,300,3550,450,150,300,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S031,Donat Blok Pink,Donat,Unit katalog (verifikasi pcs),4500,4500,7,2500,150,700,400,3750,750,150,600,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S032,Donat Blok Sate,Donat,Unit katalog (verifikasi pcs),4600,4600,7,2500,150,700,350,3700,900,150,750,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S033,Donat Blok Putih,Donat,Unit katalog (verifikasi pcs),4500,4500,7,2500,150,700,350,3700,800,200,600,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S034,Donat 3 Warna,Donat,Unit katalog (verifikasi pcs),4500,4500,7,2500,150,700,400,3750,750,150,600,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S035,Donat Blok Kacang,Donat,Unit katalog (verifikasi pcs),4700,4700,7,2750,150,800,400,4100,600,150,450,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S036,Croissant Blok,Pastry,Unit katalog (verifikasi pcs),3800,3800,7,2200,150,450,350,3150,650,150,500,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S037,Roti Goreng Ayam,Roti,Unit katalog (verifikasi pcs),4200,4200,8,2600,150,650,350,3750,450,150,300,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S038,Donat Pink,Donat,Unit katalog (verifikasi pcs),4500,4500,8,2500,150,700,400,3750,750,150,600,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S039,Donat Meses,Donat,Unit katalog (verifikasi pcs),4200,4200,8,2500,150,700,400,3750,450,100,350,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S040,Donat Keju,Donat,Unit katalog (verifikasi pcs),4600,4600,8,2600,150,750,400,3900,700,200,500,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S041,Donat Salju,Donat,Unit katalog (verifikasi pcs),3500,3500,8,1950,100,550,300,2900,600,100,500,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S042,Donat Meses Keju,Donat,Unit katalog (verifikasi pcs),4500,4500,8,2500,150,700,350,3700,800,150,650,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S043,Croissant Sosis,Pastry,Unit katalog (verifikasi pcs),4000,4000,9,2450,200,550,400,3600,400,150,250,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S044,Croissant Keju,Pastry,Unit katalog (verifikasi pcs),3500,3500,9,1950,150,400,300,2800,700,100,600,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S045,Pastry Pisang,Pastry,Unit katalog (verifikasi pcs),4200,4200,9,2350,200,550,400,3500,700,200,500,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S046,Pastry Segitiga,Pastry,Unit katalog (verifikasi pcs),3500,3500,9,2100,150,450,350,3050,450,150,300,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S047,Pastry Isi Selai,Pastry,Unit katalog (verifikasi pcs),3300,3300,9,1950,150,450,300,2850,450,100,350,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S048,Pastry Contong,Pastry,Unit katalog (verifikasi pcs),3800,3800,9,2150,150,450,350,3100,700,150,550,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S049,Bomboloni,Donat,Unit katalog (verifikasi pcs),4000,4000,10,2150,150,600,350,3250,750,150,600,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S050,Donat Meses Warna,Donat,Unit katalog (verifikasi pcs),4300,4300,10,2200,150,650,350,3350,950,200,750,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S051,Donat Blok 3 Warna,Donat,Unit katalog (verifikasi pcs),4500,4500,10,2650,150,750,400,3950,550,150,400,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S052,Donat Blok,Donat,Unit katalog (verifikasi pcs),4500,4500,10,2750,150,750,400,4050,450,150,300,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S053,Donat Sate,Donat,Unit katalog (verifikasi pcs),4600,4600,10,2550,150,700,400,3800,800,100,700,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S054,Bolu Gula Merah,Cake dan bolu,Unit katalog (verifikasi pcs),4000,4000,10,2250,150,550,350,3300,700,200,500,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S055,Pisang Bolen,Pastry,Unit katalog (verifikasi pcs),4200,4200,11,2350,200,550,400,3500,700,200,500,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S056,Pastry Apel,Pastry,Unit katalog (verifikasi pcs),3700,3700,11,2050,150,450,350,3000,700,150,550,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S057,Sus Fla,Sus dan pie,Unit katalog (verifikasi pcs),3700,3700,11,2150,200,600,300,3250,450,150,300,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S058,Sus Coklat,Sus dan pie,Unit katalog (verifikasi pcs),3700,3700,11,2050,200,550,250,3050,650,100,550,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S059,Pie Susu,Sus dan pie,Unit katalog (verifikasi pcs),3500,3500,11,2050,200,550,250,3050,450,100,350,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S060,Pie Nanas,Sus dan pie,Unit katalog (verifikasi pcs),3500,3500,11,2050,200,550,250,3050,450,100,350,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S061,Pie Buah,Sus dan pie,Unit katalog (verifikasi pcs),3500,3500,12,2000,150,500,250,2900,600,100,500,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S062,Pie Brownies,Sus dan pie,Unit katalog (verifikasi pcs),3500,3500,12,1950,150,500,250,2850,650,150,500,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S063,Eclair,Sus dan pie,Unit katalog (verifikasi pcs),3700,3700,12,2200,200,600,300,3300,400,150,250,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S064,Sus Fla Sate,Sus dan pie,Unit katalog (verifikasi pcs),4000,4000,12,2400,200,650,300,3550,450,150,300,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S065,Sus Ayam Selada,Sus dan pie,Unit katalog (verifikasi pcs),3800,3800,12,2300,200,600,300,3400,400,150,250,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S066,Sus Buah Fla,Sus dan pie,Unit katalog (verifikasi pcs),3900,3900,12,2150,200,600,300,3250,650,150,500,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S067,Sus Pisang,Sus dan pie,Unit katalog (verifikasi pcs),3800,3800,13,2100,200,550,300,3150,650,100,550,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S068,Sus Gulung Rogut Besar,Sus dan pie,Unit katalog (verifikasi pcs),3900,3900,13,2200,200,600,300,3300,600,150,450,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S069,Cake Pisang,Cake dan bolu,Unit katalog (verifikasi pcs),3500,3500,13,2050,150,500,300,3000,500,150,350,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S070,Cake Zebra,Cake dan bolu,Unit katalog (verifikasi pcs),3700,3700,13,2100,150,500,300,3050,650,150,500,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S071,Rainbow Cake,Cake dan bolu,Unit katalog (verifikasi pcs),3800,3800,13,2250,150,550,350,3300,500,100,400,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S072,Cake Keju,Cake dan bolu,Unit katalog (verifikasi pcs),4000,4000,13,2300,150,550,350,3350,650,150,500,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S073,Cake Keju,Cake dan bolu,Unit katalog (verifikasi pcs),3900,3900,14,2250,150,550,350,3300,600,150,450,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S074,Cake Lapis Pelangi,Cake dan bolu,Unit katalog (verifikasi pcs),3700,3700,14,2250,150,500,300,3200,500,100,400,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S075,Brownies Kukus,Cake dan bolu,Unit katalog (verifikasi pcs),3500,3500,14,2050,150,450,300,2950,550,150,400,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S076,Brownies Keju,Cake dan bolu,Unit katalog (verifikasi pcs),4800,4800,14,2800,200,650,400,4050,750,100,650,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S077,Brownies Ketan Hitam,Cake dan bolu,Unit katalog (verifikasi pcs),4400,4400,14,2550,200,600,400,3750,650,100,550,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S078,Bolu Ban,Cake dan bolu,Unit katalog (verifikasi pcs),3500,3500,14,2000,150,450,300,2900,600,100,500,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S079,Chiffon Cake,Cake dan bolu,Unit katalog (verifikasi pcs),3700,3700,15,2150,150,500,300,3100,600,150,450,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S080,Bakpao,Roti,Unit katalog (verifikasi pcs),3500,3500,15,2150,100,550,300,3100,400,100,300,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S081,Bolu Gulung Pelangi,Cake dan bolu,Unit katalog (verifikasi pcs),3500,3500,15,2000,150,450,300,2900,600,100,500,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S082,Bolu Gulung Moca,Cake dan bolu,Unit katalog (verifikasi pcs),3500,3500,15,2000,150,450,300,2900,600,150,450,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S083,Bolu Gulung,Cake dan bolu,Unit katalog (verifikasi pcs),3500,3500,15,2050,150,500,300,3000,500,100,400,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S084,Bolu Gulung Blok,Cake dan bolu,Unit katalog (verifikasi pcs),3800,3800,15,2250,150,500,350,3250,550,100,450,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S085,Bolu Gulung Ketan Hitam,Cake dan bolu,Unit katalog (verifikasi pcs),4900,4900,16,2700,200,650,400,3950,950,200,750,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S086,Cake Marmer Kukus,Cake dan bolu,Unit katalog (verifikasi pcs),3800,3800,16,2250,150,500,350,3250,550,150,400,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S087,Bolu Gulung,Cake dan bolu,Unit katalog (verifikasi pcs),3500,3500,16,2150,150,500,300,3100,400,100,300,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S088,Bolu Gulung Pandan,Cake dan bolu,Unit katalog (verifikasi pcs),3500,3500,16,2050,150,450,300,2950,550,150,400,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S089,Bolu Gulung Moca Kukus,Cake dan bolu,Unit katalog (verifikasi pcs),3500,3500,16,2000,150,450,300,2900,600,100,500,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S090,Roll Pandan,Cake dan bolu,Unit katalog (verifikasi pcs),3500,3500,16,2200,150,500,300,3150,350,100,250,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S091,Cake Tutul,Cake dan bolu,Unit katalog (verifikasi pcs),3600,3600,17,2050,150,450,300,2950,650,100,550,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S092,Cake Tutul Hijau,Cake dan bolu,Unit katalog (verifikasi pcs),3600,3600,17,2250,150,500,300,3200,400,100,300,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S093,Black forest,Cake dan bolu,Unit katalog (verifikasi pcs),3500,3500,17,2050,150,450,300,2950,550,150,400,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S094,Cake Gulung Zebra,Cake dan bolu,Unit katalog (verifikasi pcs),3600,3600,17,2100,150,500,300,3050,550,150,400,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S095,Black Forest Roll,Cake dan bolu,Unit katalog (verifikasi pcs),3900,3900,17,2150,150,500,300,3100,800,150,650,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S096,Pelangi,Cake dan bolu,Unit katalog (verifikasi pcs),3800,3800,17,2250,150,500,300,3200,600,150,450,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S097,Lapis,Jajanan lainnya,Unit katalog (verifikasi pcs),4300,4300,18,2450,200,700,350,3700,600,150,450,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S098,Bolu Gulung Keju,Cake dan bolu,Unit katalog (verifikasi pcs),3900,3900,18,2150,150,500,300,3100,800,150,650,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S099,Pudding Coklat,Puding,Unit katalog (verifikasi pcs),3500,3500,18,2100,400,400,200,3100,400,150,250,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S100,Mandarin,Cake dan bolu,Unit katalog (verifikasi pcs),3500,3500,18,2100,150,500,300,3050,450,100,350,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S101,Putri Salju,Snack kering,Unit katalog (verifikasi pcs),3500,3500,18,2200,200,400,250,3050,450,150,300,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S102,Bolu Lapis,Cake dan bolu,Unit katalog (verifikasi pcs),3500,3500,18,2050,150,450,300,2950,550,150,400,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S103,Agar Agar Busa,Puding,Unit katalog (verifikasi pcs),3500,3500,19,2050,400,400,200,3050,450,100,350,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S104,Bolu Kukus,Cake dan bolu,Unit katalog (verifikasi pcs),4400,4400,19,2450,200,600,350,3600,800,200,600,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S105,Pastel Pisang,Snack gurih,Unit katalog (verifikasi pcs),3700,3700,19,2000,100,600,300,3000,700,100,600,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S106,Panada,Snack gurih,Unit katalog (verifikasi pcs),3700,3700,19,2100,100,600,300,3100,600,150,450,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S107,Pastel Sayur,Snack gurih,Unit katalog (verifikasi pcs),3500,3500,19,2000,100,600,300,3000,500,150,350,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S108,Pastel Ayam,Snack gurih,Unit katalog (verifikasi pcs),3700,3700,19,2050,150,650,300,3150,550,150,400,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S109,Samosa Sayur,Snack gurih,Unit katalog (verifikasi pcs),3500,3500,20,2100,100,600,300,3100,400,100,300,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S110,Samosa Ayam,Snack gurih,Unit katalog (verifikasi pcs),3700,3700,20,2100,150,650,350,3250,450,100,350,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S111,Pastel Daun Sayur,Snack gurih,Unit katalog (verifikasi pcs),3800,3800,20,2150,150,650,350,3300,500,150,350,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S112,Pastel Daun Ayam,Snack gurih,Unit katalog (verifikasi pcs),4000,4000,20,2200,150,650,350,3350,650,100,550,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S113,Pastel Sayur Bulat,Snack gurih,Unit katalog (verifikasi pcs),3700,3700,20,2000,100,600,300,3000,700,150,550,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S114,Pastel Ayam Bulat,Snack gurih,Unit katalog (verifikasi pcs),4000,4000,20,2400,150,700,350,3600,400,100,300,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S115,Schotel,Snack gurih,Unit katalog (verifikasi pcs),3700,3700,21,2150,150,650,350,3300,400,150,250,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S116,Apem Inggris,Jajanan lainnya,Unit katalog (verifikasi pcs),3500,3500,21,1850,150,500,250,2750,750,150,600,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S117,Apem Jowo,Jajanan lainnya,Unit katalog (verifikasi pcs),3500,3500,21,2050,150,550,250,3000,500,100,400,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S118,Coro Bikang,Jajanan lainnya,Unit katalog (verifikasi pcs),4300,4300,21,2400,200,700,300,3600,700,200,500,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S119,Kue Lumpur,Jajanan lainnya,Unit katalog (verifikasi pcs),4000,4000,21,2150,150,600,300,3200,800,150,650,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S120,Sosis isi Ayam,Snack gurih,Unit katalog (verifikasi pcs),3500,3500,21,2000,100,600,300,3000,500,150,350,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S121,Lumpia Goreng,Snack gurih,Unit katalog (verifikasi pcs),3500,3500,22,1900,100,600,300,2900,600,100,500,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S122,Lumpia Rebung,Snack gurih,Unit katalog (verifikasi pcs),3700,3700,22,1950,100,600,300,2950,750,150,600,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S123,Risol Mayo,Snack gurih,Unit katalog (verifikasi pcs),3700,3700,22,2000,100,600,300,3000,700,100,600,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S124,Risoles,Snack gurih,Unit katalog (verifikasi pcs),3500,3500,22,1850,100,550,300,2800,700,150,550,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S125,Lumpia Basah,Snack gurih,Unit katalog (verifikasi pcs),3200,3200,22,1800,100,550,300,2750,450,150,300,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S126,Martabak,Snack gurih,Unit katalog (verifikasi pcs),4000,4000,22,2100,150,650,350,3250,750,150,600,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S127,Kroket,Snack gurih,Unit katalog (verifikasi pcs),3700,3700,23,2050,150,650,300,3150,550,100,450,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S128,Getuk Lindri,Jajanan lainnya,Unit katalog (verifikasi pcs),3700,3700,23,2200,150,600,300,3250,450,100,350,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S129,Moto Belong,Jajanan lainnya,Unit katalog (verifikasi pcs),3600,3600,23,2150,150,600,300,3200,400,100,300,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S130,Klepon,Jajanan lainnya,Unit katalog (verifikasi pcs),4000,4000,23,2200,150,650,300,3300,700,150,550,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S131,Sentiling,Jajanan lainnya,Unit katalog (verifikasi pcs),3700,3700,23,2150,150,600,300,3200,500,150,350,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S132,Tiwul Singapore,Jajanan lainnya,Unit katalog (verifikasi pcs),3500,3500,23,2050,150,600,250,3050,450,100,350,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S133,Cantik Manis,Jajanan lainnya,Unit katalog (verifikasi pcs),3600,3600,24,2100,150,600,300,3150,450,100,350,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S134,Wajik,Jajanan lainnya,Unit katalog (verifikasi pcs),4000,4000,24,2200,150,600,300,3250,750,100,650,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S135,Nagasari Daun,Jajanan lainnya,Unit katalog (verifikasi pcs),4000,4000,24,2350,150,650,300,3450,550,100,450,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S136,Arem Arem Tahu,Snack gurih,Unit katalog (verifikasi pcs),4000,4000,24,2350,150,700,350,3550,450,150,300,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S137,Arem Arem Ayam,Snack gurih,Unit katalog (verifikasi pcs),4500,4500,24,2350,150,700,350,3550,950,200,750,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S138,Gemblong,Jajanan lainnya,Unit katalog (verifikasi pcs),4000,4000,24,2200,150,650,300,3300,700,150,550,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S139,Pankuk,Jajanan lainnya,Unit katalog (verifikasi pcs),3800,3800,25,2300,150,650,300,3400,400,100,300,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S140,Pankuk Pisang,Jajanan lainnya,Unit katalog (verifikasi pcs),3800,3800,25,2150,150,600,300,3200,600,100,500,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S141,Pankuk Kelapa,Jajanan lainnya,Unit katalog (verifikasi pcs),3500,3500,25,2000,150,550,250,2950,550,150,400,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S142,Tahu Sayur Basah,Snack gurih,Unit katalog (verifikasi pcs),3200,3200,25,1900,100,550,300,2850,350,100,250,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S143,Tahu Isi Mie,Snack gurih,Unit katalog (verifikasi pcs),3200,3200,25,1750,100,500,250,2600,600,100,500,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S144,Misoa,Snack gurih,Unit katalog (verifikasi pcs),3500,3500,25,1900,100,600,300,2900,600,100,500,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S145,Sarang Burung,Snack gurih,Unit katalog (verifikasi pcs),3500,3500,26,2050,150,650,300,3150,350,100,250,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S146,Pisang Goreng Krispi,Jajanan lainnya,Unit katalog (verifikasi pcs),3700,3700,26,2150,150,600,300,3200,500,100,400,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S147,Tahu Bakso,Snack gurih,Unit katalog (verifikasi pcs),4500,4500,26,2550,150,800,400,3900,600,100,500,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S148,Tahu Susur Goreng,Snack gurih,Unit katalog (verifikasi pcs),3600,3600,26,1950,100,600,300,2950,650,150,500,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S149,Kura Kura,Jajanan lainnya,Unit katalog (verifikasi pcs),3600,3600,26,2000,150,550,250,2950,650,100,550,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S150,Mendut,Jajanan lainnya,Unit katalog (verifikasi pcs),3600,3600,26,2150,150,600,300,3200,400,100,300,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S151,Onde Onde,Jajanan lainnya,Unit katalog (verifikasi pcs),3500,3500,27,1900,150,550,250,2850,650,100,550,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S152,Lemper,Snack gurih,Unit katalog (verifikasi pcs),4100,4100,27,2200,150,650,350,3350,750,150,600,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S153,Semar Mendem,Snack gurih,Unit katalog (verifikasi pcs),3800,3800,27,2050,150,650,300,3150,650,100,550,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S154,Ketan Goreng,Jajanan lainnya,Unit katalog (verifikasi pcs),3700,3700,27,2100,150,600,300,3150,550,150,400,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S155,Nagasari Bandung,Jajanan lainnya,Unit katalog (verifikasi pcs),3600,3600,27,2050,150,600,250,3050,550,100,450,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S156,Muffin,Cake dan bolu,Unit katalog (verifikasi pcs),4000,4000,27,2450,200,550,350,3550,450,150,300,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S157,Cake Pyramid Gulung,Cake dan bolu,Unit katalog (verifikasi pcs),4600,4600,28,2650,200,600,400,3850,750,200,550,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S158,Roti 3 Rasa,Roti,Unit katalog (verifikasi pcs),3800,3800,28,2150,150,550,300,3150,650,150,500,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S159,Sus Gulung Rogut,Sus dan pie,Unit katalog (verifikasi pcs),3500,3500,28,2100,200,550,300,3150,350,100,250,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S160,Pudding Buah,Puding,Unit katalog (verifikasi pcs),3600,3600,28,2150,400,400,200,3150,450,100,350,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S161,Cake Pyramid,Cake dan bolu,Unit katalog (verifikasi pcs),4600,4600,28,2650,200,600,400,3850,750,150,600,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S162,Rainbow Cake Gulung,Cake dan bolu,Unit katalog (verifikasi pcs),3800,3800,28,2350,150,550,350,3400,400,100,300,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S163,Roti 5 Rasa,Roti,Unit katalog (verifikasi pcs),23000,23000,29,14950,850,3600,1900,21300,1700,750,950,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S164,Cheese Stick,Snack kering,Unit katalog (verifikasi pcs),2000,2000,29,1250,150,250,150,1800,200,50,150,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S165,Keripik Tempe,Snack kering,Unit katalog (verifikasi pcs),2000,2000,29,1250,100,200,150,1700,300,100,200,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S166,Stik Bawang,Snack kering,Unit katalog (verifikasi pcs),2000,2000,29,1250,100,250,150,1750,250,50,200,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S167,Gado-Gado,Jajanan lainnya,Unit katalog (verifikasi pcs),2000,2000,29,1050,100,300,150,1600,400,100,300,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+S168,Tortila,Snack kering,Unit katalog (verifikasi pcs),2000,2000,29,1250,100,200,150,1700,300,100,200,ESTIMASI_SIMULASI,"Biaya estimasi agregat per unit, bukan resep aktual.",1,YA
+B01,20 x 20 x 9 cm,Kemasan,box,3000,3000,30,2700,0,0,0,2700,300,50,250,ESTIMASI_SIMULASI,Biaya beli kemasan; jangan hitung ganda.,0,YA
+B02,18 x 18 x 7 cm,Kemasan,box,2000,2000,30,1650,0,0,0,1650,350,50,300,ESTIMASI_SIMULASI,Biaya beli kemasan; jangan hitung ganda.,0,YA
+B03,15 x 15 x 7 cm,Kemasan,box,1800,1800,30,1550,0,0,0,1550,250,50,200,ESTIMASI_SIMULASI,Biaya beli kemasan; jangan hitung ganda.,0,YA
+B04,14 x 10 x 7 cm,Kemasan,box,1300,1300,30,1050,0,0,0,1050,250,50,200,ESTIMASI_SIMULASI,Biaya beli kemasan; jangan hitung ganda.,0,YA
+B05,16 x 12 x 7 cm,Kemasan,box,1500,1500,30,1250,0,0,0,1250,250,50,200,ESTIMASI_SIMULASI,Biaya beli kemasan; jangan hitung ganda.,0,YA
+B06,25 x 15 x 6 cm,Kemasan,box,3000,3000,30,2600,0,0,0,2600,400,50,350,ESTIMASI_SIMULASI,Biaya beli kemasan; jangan hitung ganda.,0,YA
+B07,14 x 10 x 7 cm,Kemasan,box,1000,1000,31,800,0,0,0,800,200,50,150,ESTIMASI_SIMULASI,Biaya beli kemasan; jangan hitung ganda.,0,YA
+P001,Hantaran Roti Pisang - kecil,Hantaran,box,70000,70000,32,45450,5350,10700,5350,66850,3150,2200,950,ESTIMASI_SIMULASI,"Asumsi paket utuh; tanpa opsi tambahan; margin sangat tipis, perlu verifikasi.",25,YA
+P002,Hantaran Roti Pisang - besar,Hantaran,box,80000,80000,32,52400,6150,12350,6150,77050,2950,2000,950,ESTIMASI_SIMULASI,"Asumsi paket utuh; tanpa opsi tambahan; margin sangat tipis, perlu verifikasi.",15,YA
+P003,Hantaran Pastry Kacang Segitiga,Hantaran,box,115000,115000,32,75400,8850,17750,8850,110850,4150,3200,950,ESTIMASI_SIMULASI,"Asumsi paket utuh; tanpa opsi tambahan; margin sangat tipis, perlu verifikasi.",30,YA
+P004,Hantaran Pastry Pisang,Hantaran,box,135000,135000,32,88850,10450,20900,10450,130650,4350,3400,950,ESTIMASI_SIMULASI,"Asumsi paket utuh; tanpa opsi tambahan; margin sangat tipis, perlu verifikasi.",30,YA
+P005,Hantaran Cake Keju,Hantaran,box,80000,80000,32,52050,6150,12250,6150,76600,3400,2450,950,ESTIMASI_SIMULASI,"Asumsi paket utuh; tanpa opsi tambahan; margin sangat tipis, perlu verifikasi.",30,YA
+P006,Hantaran Brownies,Hantaran,box,80000,80000,33,52300,6150,12300,6150,76900,3100,2150,950,ESTIMASI_SIMULASI,"Asumsi paket utuh; tanpa opsi tambahan; margin sangat tipis, perlu verifikasi.",30,YA
+P007,Hantaran Bakpao Mini,Hantaran,box,65000,65000,33,41550,4900,9800,4900,61150,3850,2900,950,ESTIMASI_SIMULASI,"Asumsi paket utuh; tanpa opsi tambahan; margin sangat tipis, perlu verifikasi.",25,YA
+P008,Hantaran Bolu Gulung,Hantaran,box,115000,115000,33,74500,8750,17550,8750,109550,5450,4500,950,ESTIMASI_SIMULASI,"Asumsi paket utuh; tanpa opsi tambahan; margin sangat tipis, perlu verifikasi.",30,YA
+P009,Nampan Transit,Transit,nampan,80000,100000,34,,,,,,,,,MENUNGGU_VALIDASI,Harga rentang: biaya aktual dan pilihan harga belum ditetapkan.,,TIDAK
+P010,Nasi Box Ayam Bakar,Lunch,box,27000,27000,35,17550,2000,3750,1750,25050,1950,1000,950,ESTIMASI_SIMULASI,"Harga dasar; komponen termasuk paket, jangan hitung ganda.",1,YA
+P011,Nasi Box Rames,Lunch,box,25000,25000,35,16300,1850,3500,1650,23300,1700,750,950,ESTIMASI_SIMULASI,"Harga dasar; komponen termasuk paket, jangan hitung ganda.",1,YA
+P012,Nasi Box Ayam Kremes,Lunch,box,27000,27000,35,17650,2000,3800,1750,25200,1800,850,950,ESTIMASI_SIMULASI,"Harga dasar; komponen termasuk paket, jangan hitung ganda.",1,YA
+P013,Nasi Box Rendang,Lunch,box,27000,27000,36,17750,2050,3800,1750,25350,1650,700,950,ESTIMASI_SIMULASI,"Harga dasar; komponen termasuk paket, jangan hitung ganda.",1,YA
+P014,Nasi Box Ikan Bakar,Lunch,box,25000,25000,36,16200,1850,3450,1600,23100,1900,950,950,ESTIMASI_SIMULASI,"Harga dasar; komponen termasuk paket, jangan hitung ganda.",1,YA
+P015,Nasi Box Ikan Pepes,Lunch,box,25000,25000,36,16150,1850,3450,1600,23050,1950,1000,950,ESTIMASI_SIMULASI,"Harga dasar; komponen termasuk paket, jangan hitung ganda.",1,YA
+P016,Nasi Box Ikan Goreng,Lunch,box,25000,25000,37,16400,1850,3500,1650,23400,1600,650,950,ESTIMASI_SIMULASI,"Harga dasar; komponen termasuk paket, jangan hitung ganda.",1,YA
+P017,Nasi Box Udang Tempura,Lunch,box,25000,25000,37,16250,1850,3500,1600,23200,1800,850,950,ESTIMASI_SIMULASI,"Harga dasar; komponen termasuk paket, jangan hitung ganda.",1,YA
+P018,Nasi Box Bandeng Presto,Lunch,box,25000,25000,37,16150,1850,3450,1600,23050,1950,1000,950,ESTIMASI_SIMULASI,"Harga dasar; komponen termasuk paket, jangan hitung ganda.",1,YA
+P019,Nasi Box Ayam Katsu,Lunch,box,25000,25000,38,16300,1850,3500,1650,23300,1700,750,950,ESTIMASI_SIMULASI,"Harga dasar; komponen termasuk paket, jangan hitung ganda.",1,YA
+P020,Nasi Liwet Solo,Lunch,box,25000,25000,38,16050,1850,3450,1600,22950,2050,1100,950,ESTIMASI_SIMULASI,"Harga dasar; komponen termasuk paket, jangan hitung ganda.",1,YA
+P021,Nasi Kuning,Lunch,box,25000,25000,38,16050,1850,3450,1600,22950,2050,1100,950,ESTIMASI_SIMULASI,"Harga dasar; komponen termasuk paket, jangan hitung ganda.",1,YA
+P022,Nasi Uduk,Lunch,box,25000,25000,39,16150,1850,3450,1600,23050,1950,1000,950,ESTIMASI_SIMULASI,"Harga dasar; komponen termasuk paket, jangan hitung ganda.",1,YA
+P023,Nasi Uraban,Lunch,box,25000,25000,39,16350,1850,3500,1650,23350,1650,700,950,ESTIMASI_SIMULASI,"Harga dasar; komponen termasuk paket, jangan hitung ganda.",1,YA
+P024,Berkat Rames,Berkat,box,49000,49000,40,32500,2800,7450,3700,46450,2550,1600,950,ESTIMASI_SIMULASI,"Harga dasar; komponen termasuk paket, jangan hitung ganda.",4,YA
+P025,Berkat Ayam Bakar,Berkat,box,49000,49000,40,32600,2800,7450,3700,46550,2450,1500,950,ESTIMASI_SIMULASI,"Harga dasar; komponen termasuk paket, jangan hitung ganda.",4,YA
+P026,Berkat Rames Ayam Bakar,Berkat,box,51000,51000,40,33650,2900,7700,3850,48100,2900,1950,950,ESTIMASI_SIMULASI,"Asumsi paket utuh; tanpa opsi tambahan; margin sangat tipis, perlu verifikasi.",4,YA
+P027,Paket Mapati / Mitoni,Acara khusus,paket,52000,52000,41,33600,2950,8400,4450,49400,2600,1650,950,ESTIMASI_SIMULASI,"Asumsi paket utuh; tanpa opsi tambahan; margin sangat tipis, perlu verifikasi.",10,YA
+P028,Tumpeng Nasi Kuning,Tumpeng,paket,300000,300000,41,202850,11450,48600,22850,285750,14250,13300,950,ESTIMASI_SIMULASI,"Asumsi paket utuh; tanpa opsi tambahan; margin sangat tipis, perlu verifikasi.",30,YA
+P029,Tumpeng Nasi Putih,Tumpeng,paket,300000,300000,41,203600,11450,48750,22950,286750,13250,12300,950,ESTIMASI_SIMULASI,"Asumsi paket utuh; tanpa opsi tambahan; margin sangat tipis, perlu verifikasi.",30,YA
+P030,Dekem Ayam Jago,Dekem ayam,ekor,150000,170000,42,,,,,,,,,MENUNGGU_VALIDASI,Harga rentang: biaya aktual dan pilihan harga belum ditetapkan.,,TIDAK
+P031,Dekem Ayam Betina,Dekem ayam,ekor,110000,125000,42,,,,,,,,,MENUNGGU_VALIDASI,Harga rentang: biaya aktual dan pilihan harga belum ditetapkan.,,TIDAK
+P032,Paket Tumpeng Nasi Kuning,Tumpeng,paket,450000,450000,42,309500,17450,74100,34850,435900,14100,13150,950,ESTIMASI_SIMULASI,"Asumsi paket utuh; tanpa opsi tambahan; margin sangat tipis, perlu verifikasi.",40,YA
+P033,Paket Tumpeng Nasi Putih,Tumpeng,paket,450000,450000,42,310200,17450,74250,34950,436850,13150,12200,950,ESTIMASI_SIMULASI,"Asumsi paket utuh; tanpa opsi tambahan; margin sangat tipis, perlu verifikasi.",40,YA
+P034,Paket Berkat Aqiqah,Aqiqah,paket,40000,40000,43,25950,2250,6400,3000,37600,2400,1450,950,ESTIMASI_SIMULASI,"Harga dasar; komponen termasuk paket, jangan hitung ganda.",4,YA
+A01,Kambing Jantan,Aqiqah / jasa,ekor,3000000,3500000,43,,,,,,,,,MENUNGGU_VALIDASI,Harga rentang: biaya aktual dan pilihan harga belum ditetapkan.,,TIDAK
+A02,Kambing Betina,Aqiqah / jasa,ekor,2500000,3000000,43,,,,,,,,,MENUNGGU_VALIDASI,Harga rentang: biaya aktual dan pilihan harga belum ditetapkan.,,TIDAK
+A03,Biaya Masak,Aqiqah / jasa,jasa,175000,175000,43,,,,,,,,,MENUNGGU_VALIDASI,Jasa aqiqah di luar estimasi biaya produk; perlu data pemilik.,,TIDAK
+A04,Biaya Sembelih & Bedeki,Aqiqah / jasa,jasa,160000,160000,43,,,,,,,,,MENUNGGU_VALIDASI,Jasa aqiqah di luar estimasi biaya produk; perlu data pemilik.,,TIDAK

@@ -1,0 +1,17 @@
+"Test ID","Fitur / Kondisi","Jenis Pengujian","Input / Skenario","Hasil Diharapkan","Hasil Aktual",Status
+BB-01,"Input anggaran valid","API/Service Test",budget=25000,"Rekomendasi valid <= 25000","Berhasil; total <= budget",PASS
+BB-02,"Input anggaran tidak valid (0 / negatif)","Unit/Service Test",budget=0,"Ditolak dengan pesan error",success=false,PASS
+BB-03,"Input jumlah porsi","Feature/Unit Test","total_budget=5000000, portions=100","budget_per_box=50000, total=4700000","Terverifikasi di SmckpAndDpTest",PASS
+BB-04,"Pemilihan jenis layanan","Feature/Service Test","snack vs nasi_box","Skor WSM & model terpisah","Snack 168, Nasi Box 14 terpisah",PASS
+BB-05,"Perhitungan WSM","Unit/Integration Test","0.60/0.40 & 0.55/0.45 pada V4","182 baris cocok <=0.01 vs referensi","182/182 cocok (max diff 0.0077)",PASS
+BB-06,"Perubahan bobot dinamis","Unit Test","w_pop=1.0, w_profit=0.0","Skor utilitas berubah sesuai bobot","Mengabaikan cache, util=110.0",PASS
+BB-07,"Rekomendasi Snack Box SMCKP","Integration Test","163 valid + 7 kemasan, B=20000","Maks 1/kategori, total <= B","Valid, total <= 20000",PASS
+BB-08,"Rekomendasi Nasi Box (Template/Katalog)","Unit/Audit Test","Template vs 34 paket V1","Template jalan; 34 paket V1 blocked tanpa harga komponen","Template pass; 34 paket V1 ditandai BLOCKED","PARTIAL (BLOCKED Business Data)"
+BB-09,"Validitas total harga","Unit/Integration Test","Semua 34 skenario optimalitas","total_price <= budget tanpa pembulatan","34/34 valid",PASS
+BB-10,"Validitas kategori SMCKP","Unit Test","Fixture A wajib + B opsional (B=5000)","B opsional dilewati demi A2","A2 terpilih, B dilewati, util=10",PASS
+BB-11,"Kondisi tidak ditemukan paket","Unit/Integration Test","B=2000 (hanya kemasan cukup)","Ditolak (kemasan saja tidak valid)",success=false,PASS
+BB-12,"Penanganan menu tanpa transaksi","Unit/Integration Test","5 menu WSM tanpa transaksi","data_status=no_transactions, utility=NULL","5 menu bernilai NULL & dikeluarkan",PASS
+BB-13,"Penanganan HPP kosong","Unit/Integration Test","7 item ada_hpp=TIDAK","Tidak diisi 0, tidak masuk WSM","7 item tanpa HPP, tidak masuk WSM",PASS
+BB-14,"Isolasi mode penelitian","Integration Test","researchMode=true pada research_v4","Cache menus & DB operasional tidak berubah","adelia_catering tetap 177/4/881",PASS
+BB-15,"Pencegahan penggunaan data operasional","Integration Test","fetchSalesStats mode penelitian","Hanya membaca is_test=1 & status_data=SINTETIS","Terisolasi penuh ke batch V4",PASS
+BB-16,"Pencegahan duplikasi impor","Integration Test","Commit V4 dijalankan 2x","0 baris baru pada commit ke-2","hdr_skip=1500, det_skip=3198",PASS

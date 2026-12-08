@@ -1,0 +1,8 @@
+﻿file,tabel_target,aturan
+01_MAPPING_MENU.csv,menu_categories; menus,ID katalog stabil; jangan gunakan ID numerik asumsi; varian perlu verifikasi; alias hanya untuk impor
+02_HPP_ESTIMASI.csv,menu_hpp_histories; menu_hpp_components,is_actual=0; mode penelitian eksplisit; jangan tulis sebagai HPP aktual
+03_HEADER_TRANSAKSI.csv,historical_import_batches; historical_transactions,transaction_date=tanggal_acara; is_test=1; simpan tanggal pesan terpisah
+04_DETAIL_IMPOR.csv,historical_transaction_details,FK ke header dan menu melalui id_katalog; unik invoice+tanggal+id_katalog
+05_PAKET_KATALOG.csv,package_templates; package_template_items; component_options,teks katalog untuk verifikasi; bukan komponen siap impor; jangan pecah harga tanpa data
+06_REFERENSI_WSM.csv,wsm_calculation_results,oracle pembanding saja; hitung ulang oleh service
+07_KALENDER_KAPASITAS.csv,staging penelitian / validasi kapasitas,2500 ekuivalen pada tanggal acara; bukan booking operasional

@@ -10,7 +10,7 @@ return new class extends Migration {
     {
         Schema::table('menus', function (Blueprint $table) {
             if (!Schema::hasColumn('menus', 'hpp')) {
-                $table->integer('hpp')->default(0)->after('price'); // Harga Pokok Produksi (bahan baku, packing, produksi)
+                $table->integer('hpp')->nullable()->after('price'); // Harga Pokok Produksi (NULL jika belum tersedia)
             }
             if (!Schema::hasColumn('menus', 'utility_score')) {
                 $table->double('utility_score', 8, 2)->default(0)->after('popularity_score'); // Nilai Utilitas Weighted Sum (Popularitas + Keuntungan)

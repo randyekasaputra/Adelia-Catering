@@ -9,7 +9,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('orders', function (Blueprint $table) {
-            $table->string('payment_type')->nullable()->after('status');
+            if (!Schema::hasColumn('orders', 'payment_type')) {
+                $table->string('payment_type')->nullable()->after('status');
+            }
         });
     }
 

@@ -1,0 +1,10 @@
+﻿pengujian,hasil,target_batas,status
+Transaksi unik,1500,1500,LULUS
+2023,450,450,LULUS
+2024,500,500,LULUS
+2025,550,550,LULUS
+Hari kalender,1096,1096,LULUS
+Beban puncak,2450,2500,LULUS
+Hari melebihi batas,0,0,LULUS
+Lead time minimum,3,3,LULUS
+Selisih omzet header/detail,0,0,LULUS

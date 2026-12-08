@@ -77,16 +77,16 @@
             <form method="POST" action="/admin/login" class="space-y-4">
                 @csrf
 
-                <!-- Email -->
+                <!-- Username -->
                 <div>
-                    <label class="block text-zinc-600 text-xs font-semibold uppercase tracking-wider mb-2">Email</label>
+                    <label class="block text-zinc-600 text-xs font-semibold uppercase tracking-wider mb-2">Username</label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-400 text-xs">
-                            <i class="fa-regular fa-envelope"></i>
+                            <i class="fa-regular fa-user"></i>
                         </span>
-                        <input type="email" name="email" value="{{ old('email', 'admin@admin.com') }}" required
+                        <input type="text" name="username" value="{{ old('username') }}" required autocomplete="username" autofocus
                             class="input-field w-full rounded-xl pl-10 pr-4 py-3 outline-none text-xs font-medium"
-                            placeholder="admin@email.com">
+                            placeholder="Masukkan username admin">
                     </div>
                 </div>
 
@@ -99,7 +99,7 @@
                         <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-400 text-xs">
                             <i class="fa-solid fa-lock"></i>
                         </span>
-                        <input type="password" name="password" id="passwordInput" value="password" required
+                        <input type="password" name="password" id="passwordInput" value="" required autocomplete="current-password"
                             class="input-field w-full rounded-xl pl-10 pr-10 py-3 outline-none text-xs font-medium tracking-wide"
                             placeholder="••••••••">
                         <button type="button" onclick="togglePassword()" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-zinc-400 hover:text-zinc-600">
